@@ -1,0 +1,52 @@
+  <!-- ── Bottom bar (phone tier, ≤600px only; display:none above) ──
+       ▤ Questions · 🔍 Search · ☰ Menu, each opening a bottom sheet. The menu holds
+       no state of its own: its rows click #roadmap-btn / #mode-toggle / #theme-toggle /
+       #reset-memory-btn and re-read their aria-checked (initBottomNav in view/app.js). -->
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Phone navigation">
+    <button type="button" class="bn-btn" id="bn-panes" aria-expanded="false" aria-label="Sections and questions">
+      <span class="bn-glyph" aria-hidden="true">
+        <svg class="bn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/>
+          <rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+      </span><span class="bn-label">Questions</span>
+    </button>
+    <button type="button" class="bn-btn" id="bn-search" aria-expanded="false" aria-label="Search all questions">
+      <span class="bn-glyph" aria-hidden="true">
+        <svg class="bn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.3-4.3"/>
+        </svg>
+      </span><span class="bn-label">Search</span>
+    </button>
+    <button type="button" class="bn-btn" id="bn-menu" aria-haspopup="true" aria-expanded="false" aria-controls="phone-menu">
+      <span class="bn-glyph" aria-hidden="true">
+        <svg class="bn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="6" x2="20" y2="6"/>
+          <line x1="4" y1="18" x2="20" y2="18"/>
+        </svg>
+      </span><span class="bn-label">Menu</span>
+    </button>
+
+    <div class="phone-menu" id="phone-menu" role="menu" aria-label="Menu" hidden>
+      <span class="sheet-handle" aria-hidden="true"></span>
+      <button type="button" class="pm-row pm-danger" role="menuitem" data-proxy="reset-memory-btn">
+        <span>Reset progress…</span>
+      </button>
+      <div class="pm-sep" role="separator"></div>
+      <div class="pm-head">View</div>
+      <button type="button" class="pm-row" role="menuitemcheckbox" aria-checked="false" data-proxy="roadmap-btn">
+        <span>Roadmap</span><span class="pm-switch" aria-hidden="true"></span>
+      </button>
+      <!-- Mirrors #mode-toggle as is: on = Quiz, off = Learn (the default). -->
+      <button type="button" class="pm-row" role="menuitemcheckbox" aria-checked="false" data-proxy="mode-toggle">
+        <span>Quiz mode</span><span class="pm-switch" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="pm-row" role="menuitemcheckbox" aria-checked="false" data-proxy="theme-toggle">
+        <span>Dark theme</span><span class="pm-switch" aria-hidden="true"></span>
+      </button>
+    </div>
+  </nav>
