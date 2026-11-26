@@ -120,6 +120,7 @@ function applyZoom(level) {
   const zoom = clampZoom(level);
   state.uiZoom = zoom;
   document.documentElement.style.setProperty('--z', String(zoom));
+  syncSidebarCollapse(); // the rem floors moved
   try {
     localStorage.setItem(ZOOM_STORAGE_KEY, String(zoom));
     localStorage.setItem(ZOOM_MIGRATION_KEY, '1');
@@ -1468,6 +1469,10 @@ function createDetailCard(q, values, key, width, rowStart) {
     // below the container query in style.css). No Final design → plain card.
     body.innerHTML = `<div class="hld-cols"><div class="hld-steps">${renderMarkdown(hldSplit[0].trim())}</div>`
       + `<div class="hld-diagram"><h3>Final design</h3>${renderMarkdown(hldSplit[1].trim())}</div></div>`;
+  } else if (key === 'api') {
+    body.innerHTML = renderMarkdown(expandApiBodies(cleanedRaw), 'api');
+  } else if (key === 'entities' && q.type === 'system-design') {
+    body.innerHTML = renderMarkdown(entitiesToKotlin(cleanedRaw));
   } else {
     body.innerHTML = renderMarkdown(cleanedRaw);
   }
@@ -3959,11 +3964,18 @@ function renderCmdResults() {
   container.innerHTML = '';
   cmdRowEls = [];
   const frag = document.createDocumentFragment();
+  // Each label and its rows share one .cmd-group, so the phone sheet can run the
+  // list bottom to top (best match nearest the input) and keep labels on their group.
+  let target = frag;
   const addGroupLabel = text => {
+    const group = document.createElement('div');
+    group.className = 'cmd-group';
     const label = document.createElement('div');
     label.className = 'cmd-group-label';
     label.textContent = text;
-    frag.appendChild(label);
+    group.appendChild(label);
+    frag.appendChild(group);
+    target = group;
   };
   if (cmdInvalidOperator) {
     // An unresolvable #/@ operator is a broken FILTER, not a title typo: it
@@ -3994,7 +4006,7 @@ function renderCmdResults() {
       count.className = 'cmd-row-tail';
       count.textContent = `${entry.suggest.count} question${entry.suggest.count === 1 ? '' : 's'}`;
       btn.appendChild(count);
-      frag.appendChild(btn);
+      target.appendChild(btn);
       cmdRowEls.push(btn);
       return;
     }
@@ -4004,7 +4016,7 @@ function renderCmdResults() {
       noteRow.dataset.cmdIndex = String(i);
       noteRow.setAttribute('role', 'option');
       noteRow.setAttribute('aria-selected', 'false');
-      frag.appendChild(noteRow);
+      target.appendChild(noteRow);
       cmdRowEls.push(noteRow);
       return;
     }
@@ -4033,7 +4045,7 @@ function renderCmdResults() {
       snip.innerHTML = entry.snippetHtml;
       body.appendChild(snip);
     }
-    frag.appendChild(card);
+    target.appendChild(card);
     cmdRowEls.push(card);
   });
   if (!cmdResultsList.length) {
@@ -4124,16 +4136,52 @@ function syncCmdAria() {
   else input.removeAttribute('aria-activedescendant');
 }
 
+/** Each open bumps a sheet's generation, so a close that is still animating can tell it was superseded. */
+function bumpSheetGeneration(el) {
+  el.dataset.sheetGen = String(Number(el.dataset.sheetGen || 0) + 1);
+}
+
+/**
+ * Run `done` when `el`'s closing animation `name` ends, or at once when no such
+ * animation runs (desktop, prefers-reduced-motion, a hidden element). A timeout
+ * backs up a lost animationend, and a reopen meanwhile cancels `done`.
+ */
+function afterSheetAnimation(el, name, done) {
+  const running = el && getComputedStyle(el).animationName.split(',').map(s => s.trim()).includes(name);
+  if (!running) { done(); return; }
+  const gen = el.dataset.sheetGen;
+  let settled = false;
+  const finish = () => {
+    if (settled) return;
+    settled = true;
+    el.removeEventListener('animationend', onEnd);
+    clearTimeout(timer);
+    if (el.dataset.sheetGen === gen) done();
+  };
+  const onEnd = e => { if (e.target === el && e.animationName === name) finish(); };
+  el.addEventListener('animationend', onEnd);
+  const timer = setTimeout(finish, 450);
+}
+
 function closeCmdPalette() {
   if (!cmdPaletteOpen) return;
   cmdPaletteOpen = false;
   const overlay = document.getElementById('cmd-overlay');
   const input = document.getElementById('cmd-input');
   const container = document.getElementById('cmd-results');
-  if (overlay) {
-    overlay.classList.add('hidden');
-    overlay.setAttribute('aria-hidden', 'true');
-  }
+  const panel = document.getElementById('cmd-panel');
+  const backdrop = overlay?.querySelector('.cmd-backdrop');
+  panel?.classList.remove('sheet-open');
+  panel?.classList.add('sheet-closing');
+  backdrop?.classList.remove('scrim-in');
+  backdrop?.classList.add('scrim-out');
+  // Desktop and reduced motion have no closing animation, so this hides at once.
+  afterSheetAnimation(panel, 'sheet-down', () => {
+    overlay?.classList.add('hidden');
+    overlay?.setAttribute('aria-hidden', 'true');
+    panel?.classList.remove('sheet-closing');
+    backdrop?.classList.remove('scrim-out');
+  });
   if (input) {
     input.value = '';
     input.removeAttribute('aria-activedescendant');
@@ -4150,16 +4198,28 @@ function closeCmdPalette() {
   if (back && back !== document.body && document.contains(back) && typeof back.focus === 'function') {
     back.focus();
   }
+  syncBottomNav();
 }
 
 function openCmdPalette() {
   const overlay = document.getElementById('cmd-overlay');
   const input = document.getElementById('cmd-input');
+  const panel = document.getElementById('cmd-panel');
+  const backdrop = overlay?.querySelector('.cmd-backdrop');
   if (!overlay || !input) return;
   cmdReturnFocus = document.activeElement;
   cmdPaletteOpen = true;
   overlay.classList.remove('hidden');
   overlay.setAttribute('aria-hidden', 'false');
+  if (panel) {
+    bumpSheetGeneration(panel); // a close still animating must not hide this open
+    panel.classList.remove('sheet-closing');
+    panel.classList.add('sheet-open');
+  }
+  if (backdrop) {
+    backdrop.classList.remove('scrim-out');
+    backdrop.classList.add('scrim-in');
+  }
   cmdSelectedIdx = 0;
   filterCmdPalette('');
   // Focus is synchronous on purpose: the old requestAnimationFrame deferred it
@@ -4168,6 +4228,7 @@ function openCmdPalette() {
   input.focus();
   input.select();
   input.setAttribute('aria-expanded', 'true');
+  syncBottomNav();
 }
 
 function toggleCmdPalette() {
@@ -4687,14 +4748,273 @@ async function init() {
  * index.template.html). If that CDN script failed to load, the content is
  * still this repo's own files, so rendering fails open rather than blank.
  */
-function renderMarkdown(md) {
+function renderMarkdown(md, bareLang) {
   const text = String(md);
   if (typeof marked === 'undefined') return `<p>${escapeHtml(text)}</p>`;
   const html = marked.parse(text);
   // Highlight before sanitising: DOMPurify allows span/class, so the token
   // spans survive it.
-  const highlighted = applySyntaxHighlight(html);
+  const highlighted = applySyntaxHighlight(html, bareLang);
   return typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(highlighted) : highlighted;
+}
+
+/**
+ * API sketches write bodies on one line (`→ 200 { items: [{ id, name }], next }`).
+ * Spread every `{ … }` holding two or more top-level fields over one line per
+ * field, indented under the line it sits on, so the card uses the height the
+ * Core Entities block beside it already takes. Single-field braces, `[ … ]`
+ * scalar lists and anything in quotes or `( … )` stay inline. Only bare,
+ * ```http and ```api fences are touched; Kotlin/TS/JSON keep their own shape.
+ */
+const API_OPEN = { '{': '}', '[': ']', '(': ')' };
+
+/**
+ * True when the group opened at `line[i]` holds a comma anywhere inside it
+ * (nested `{}`/`[]` included, so `{ changed: [{ a, b }] }` spreads its outer
+ * brace too) — except inside quotes or `( … )` asides.
+ */
+function apiGroupHasComma(line, i) {
+  let depth = 0;
+  let parens = 0;
+  let inStr = false;
+  for (let j = i + 1; j < line.length; j++) {
+    const ch = line[j];
+    if (inStr) {
+      if (ch === '"') inStr = false;
+    } else if (ch === '"') {
+      inStr = true;
+    } else if (ch === '(') {
+      parens++;
+    } else if (ch === ')') {
+      parens = Math.max(0, parens - 1);
+    } else if (ch === '{' || ch === '[') {
+      depth++;
+    } else if (ch === '}' || ch === ']') {
+      if (depth === 0) return false;
+      depth--;
+    } else if (ch === ',' && parens === 0) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function expandApiLine(line) {
+  if (!/\{[^}]*,/.test(line)) return line;
+  const base = /^\s*/.exec(line)[0];
+  const stack = []; // one entry per open group: true = spread over lines
+  let depth = 0;
+  let inStr = false;
+  let out = '';
+  const pad = () => '\n' + base + '  '.repeat(depth);
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (inStr) {
+      out += ch;
+      if (ch === '"') inStr = false;
+      continue;
+    }
+    if (ch === '"') {
+      inStr = true;
+      out += ch;
+    } else if (API_OPEN[ch]) {
+      const spread = ch === '{' && apiGroupHasComma(line, i);
+      stack.push(spread);
+      if (spread) {
+        depth++;
+        out += ch + pad();
+        while (line[i + 1] === ' ') i++;
+      } else {
+        out += ch;
+      }
+    } else if (ch === '}' || ch === ']' || ch === ')') {
+      if (stack.pop()) {
+        depth--;
+        out = out.trimEnd() + pad() + ch;
+      } else {
+        out += ch;
+      }
+    } else if (ch === ',' && stack[stack.length - 1] === true) {
+      out += ',' + pad();
+      while (line[i + 1] === ' ') i++;
+    } else {
+      out += ch;
+    }
+  }
+  return out;
+}
+
+function expandApiBodies(md) {
+  return String(md).replace(/```(\w*)\n([\s\S]*?)```/g, (block, lang, code) =>
+    (!lang || lang === 'http' || lang === 'api')
+      ? '```' + lang + '\n' + code.split('\n').map(expandApiLine).join('\n') + '```'
+      : block);
+}
+
+/**
+ * System-design API sketches: `METHOD /path` lines, `→ status` replies,
+ * headers, `{ field }` bodies and `#` / `(…)` asides. Bare ``` fences in the
+ * `api` card and ```http fences use it — Prism's own `http` grammar needs a
+ * full `HTTP/1.1` request line, which these sketches never write.
+ */
+if (typeof Prism !== 'undefined') {
+  Prism.languages.api = {
+    comment: [/#.*/, /\/\/.*/, { pattern: /(\s)\((?:[^()\n]|\([^()\n]*\))*\)/, lookbehind: true }],
+    string: /"[^"\n]*"/,
+    // url before keyword: its lookbehind needs the method still in the text.
+    url: {
+      pattern: /(\b(?:GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS|WSS?)\s+)[^\s]+/,
+      lookbehind: true,
+      alias: 'function', // the palette paints .url as plain ink
+      inside: { variable: /\{[^}]*\}|<[^>]*>/, operator: /[?&=]/ },
+    },
+    keyword: { pattern: /(^[ \t]*)(?:GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS|WSS?)\b/m, lookbehind: true },
+    number: { pattern: /(→\s*)\d{3}\b/, lookbehind: true },
+    'attr-name': /\b[A-Z][A-Za-z]*(?:-[A-Z0-9][A-Za-z0-9]*)+\b/,
+    property: /\b[\w.-]+(?=:\s)/,
+    operator: /→|←|↔|\|/,
+    punctuation: /[{}[\],]/,
+  };
+  Prism.languages.http = Prism.languages.api;
+
+  // Prism's Kotlin grammar leaves type names untokenized (String, Long, a
+  // data class name reads as a function call). Mark capitalised identifiers
+  // as types, ALL_CAPS enum constants excluded (they need a lowercase letter).
+  if (Prism.languages.kotlin) {
+    Prism.languages.insertBefore('kotlin', 'keyword', {
+      'class-name': /\b[A-Z][A-Za-z0-9_]*[a-z][A-Za-z0-9_]*\b/,
+    });
+  }
+}
+
+/**
+ * Core Entities as Kotlin. The data writes each entity as a bullet,
+ * `- **Name**: field, field (note), status (A, B); prose`, with no types, so
+ * the leading run of those bullets becomes one ```kotlin block of
+ * `data class`es: types are guessed from field names (entityFieldType), an
+ * all-caps or one-word list in parens becomes an `enum class`, other parens a
+ * trailing comment, prose after `;` a KDoc. Whatever follows the run (a
+ * **Storage** note, a table) stays markdown. Render-only: the palette still
+ * indexes the source text.
+ * shortcut: types are name heuristics, not data; give entities real types in
+ * data/system-design.js if a wrong guess starts to mislead.
+ */
+function entityFieldType(name) {
+  const n = name.toLowerCase();
+  if (/^(is|has|can|should)[A-Z]/.test(name) || /(ByMe|Liked|Enabled|Seen|Deleted|Muted|Pinned)$/.test(name)
+    || ['deleted', 'trusted', 'dirty', 'enabled', 'active', 'read', 'pinned', 'muted', 'halted', 'instock'].includes(n)) return 'Boolean';
+  if (n === 'id' || /Id$/.test(name)) return 'String';
+  if (/Ids$/.test(name)) return 'List<String>';
+  if (n === 'ts' || /(At|Time|Timestamp)$/.test(name) || ['timestamp', 'expiry', 'createdat'].includes(n)) return 'Instant';
+  if (['lat', 'lng', 'lon', 'latitude', 'longitude'].includes(n) || /(Score|Rate|Ratio|Percent)$/.test(name) || ['score', 'rate', 'ratio'].includes(n)) return 'Double';
+  if (/(Count|Minor|Bytes|Ms|Seconds|Seq|Version|Size|Length|Offset|Position|Attempts|Revision|Index|Limit|Total|Number|Ttl)$/.test(name)
+    || ['count', 'seq', 'version', 'revision', 'attempts', 'size', 'position', 'offset', 'priority', 'weight', 'quantity', 'qty', 'width', 'height', 'bytecount'].includes(n)) return 'Long';
+  if (['ciphertext', 'nonce', 'salt', 'payload', 'blob', 'bytes'].includes(n) || /^wrapped|Blob$|Bytes$/.test(name)) return 'ByteArray';
+  if (/(Params|Map|Headers|Properties|Metadata)$/.test(name) || ['params', 'headers', 'properties', 'metadata'].includes(n)) return 'Map<String, String>';
+  if (/(Url|Uri|Key|Token|Hash|Ref|Name|Body|Text|Status|Address)$/.test(name)) return 'String';
+  if (/[^s]s$/.test(n) && n.length > 3) return 'List<String>';
+  return 'String';
+}
+
+/** Split on `sep` characters that sit outside parentheses. */
+function splitTopLevel(text, sep) {
+  const out = [];
+  let depth = 0;
+  let cur = '';
+  for (const ch of text) {
+    if (ch === '(') depth++;
+    else if (ch === ')') depth = Math.max(0, depth - 1);
+    if (depth === 0 && sep.includes(ch)) {
+      out.push(cur);
+      cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  out.push(cur);
+  return out;
+}
+
+const pascal = (s) => s.replace(/[^A-Za-z0-9]+(.)?/g, (m, c) => (c ? c.toUpperCase() : '')).replace(/^./, (c) => c.toUpperCase());
+const plainText = (s) => s.replace(/\*\*|`/g, '').replace(/\s+/g, ' ').trim();
+
+/** Wrap prose into `/** … *\/` lines of at most ~64 characters. */
+function kdoc(text, indent = '') {
+  const words = plainText(text).split(' ');
+  const lines = [];
+  let line = '';
+  for (const w of words) {
+    if (line && (line + ' ' + w).length > 64) {
+      lines.push(line);
+      line = w;
+    } else {
+      line = line ? line + ' ' + w : w;
+    }
+  }
+  if (line) lines.push(line);
+  if (lines.length === 1) return `${indent}/** ${lines[0]} */`;
+  return [`${indent}/**`, ...lines.map((l) => `${indent} * ${l}`), `${indent} */`].join('\n');
+}
+
+function entityToKotlin(rawName, rest) {
+  const name = pascal(plainText(rawName));
+  const [fieldsPart, ...noteParts] = splitTopLevel(rest, ';');
+  const note = noteParts.join(';').trim();
+  const ident = /^[a-z][A-Za-z0-9_]*$/;
+  const lines = [];
+  const enums = [];
+  for (const raw of splitTopLevel(fieldsPart, ',')) {
+    const item = plainText(raw);
+    if (!item) continue;
+    const m = /^(.*?)\s*(?:\((.*)\))?$/.exec(item);
+    const names = m[1].split(/\s+(?:or|and)\s+/);
+    if (!names.every((w) => ident.test(w))) {
+      lines.push(`    // ${item}`);
+      continue;
+    }
+    const paren = (m[2] || '').trim();
+    const choices = paren.split(/\s*,\s*(?:or\s+)?|\s+or\s+/);
+    const isEnum = choices.length >= 2 && choices.every((c) => /^[A-Za-z][A-Za-z_]*$/.test(c));
+    const either = names.length > 1 && /\sor\s/.test(m[1]);
+    names.forEach((field, i) => {
+      let type = entityFieldType(field);
+      if (isEnum) {
+        type = name + pascal(field);
+        enums.push(`enum class ${type} { ${choices.map((c) => c.toUpperCase()).join(', ')} }`);
+      }
+      if (either) type += '?';
+      const comments = [];
+      if (paren && !isEnum && i === 0) comments.push(paren);
+      if (either && i === 0) comments.push(`one of ${names.join(' / ')}`);
+      lines.push(`    val ${field}: ${type},` + (comments.length ? ` // ${comments.join('; ')}` : ''));
+    });
+  }
+  const out = [];
+  if (lines.some((l) => l.trimStart().startsWith('val '))) {
+    if (note) out.push(kdoc(note));
+    out.push(`data class ${name}(`, ...lines, ')');
+  } else {
+    // Nothing field-shaped: the bullet is prose, so it reads as a KDoc'd type.
+    const prose = lines.map((l) => l.replace(/^\s*\/\/\s*/, '')).join(', ');
+    const doc = [prose, note].filter(Boolean).join('; ');
+    if (doc) out.push(kdoc(doc));
+    out.push(`class ${name}`);
+  }
+  return [...out, ...enums].join('\n');
+}
+
+/** Leading `- **Name**: …` bullets → one ```kotlin fence; the rest untouched. */
+function entitiesToKotlin(md) {
+  const lines = String(md).split('\n');
+  const blocks = [];
+  let i = 0;
+  for (; i < lines.length; i++) {
+    const m = /^\s*[-*]\s+\*\*([^*]+)\*\*\s*:?\s*(.*)$/.exec(lines[i]);
+    if (!m) break;
+    blocks.push(entityToKotlin(m[1].replace(/:$/, ''), m[2]));
+  }
+  if (!blocks.length) return md;
+  return '```kotlin\n' + blocks.join('\n\n') + '\n```\n' + lines.slice(i).join('\n');
 }
 
 /** Language a marked code fence declares, or '' when it has none. */
@@ -4712,14 +5032,15 @@ function codeFenceLanguage(codeClass) {
  * for the rendered diagram. An unregistered language or a missing Prism
  * returns the block verbatim, which is the plain rendering.
  */
-function applySyntaxHighlight(html) {
+function applySyntaxHighlight(html, bareLang) {
   if (typeof Prism === 'undefined' || html.indexOf('<pre>') === -1) return html;
   return html.replace(
     /<pre><code(?:\s+class="([^"]*)")?>([\s\S]*?)<\/code><\/pre>/g,
     (block, cls, code) => {
-      const lang = codeFenceLanguage(cls);
+      let lang = codeFenceLanguage(cls);
       // Prism has no `plaintext`, and marked emits that for a bare ``` fence.
-      if (!lang || lang === 'mermaid' || lang === 'plaintext') return block;
+      if (!lang || lang === 'plaintext') lang = bareLang || '';
+      if (!lang || lang === 'mermaid') return block;
       const grammar = Prism.languages[lang];
       if (!grammar) return block;
       // marked HTML-escaped the source; decode once so Prism re-escapes it.
@@ -4747,6 +5068,7 @@ function escapeHtml(str) {
 // workspace. Only the layout changes: ↑/↓ still walk the hidden feed, and the
 // palette, history and roadmap behave as before. Persisted per viewer.
 function setFocusMode(on, { moveFocus = false } = {}) {
+  if (on) document.body.classList.remove('panes-open');
   document.body.classList.toggle('focus-mode', on);
   const btn = document.getElementById('focus-btn');
   const rail = document.getElementById('focus-rail');
@@ -4769,6 +5091,258 @@ function loadFocusMode() {
     on = localStorage.getItem(FOCUS_MODE_STORAGE_KEY) === '1';
   } catch (e) {}
   setFocusMode(on);
+}
+
+// ── Panes overlay (narrow windows) ─────────────────────────────
+// The sidebar collapses (body.sb-collapsed) as soon as the detail pane would be
+// no wider than the feed, and style.css drops the feed at ≤1000px; one pane
+// button shows at a time. While the feed is visible it is the feed header's
+// #focus-btn: ⇤ (focus mode) on a wide window, ⇥ (open the sections overlay)
+// once the sidebar has collapsed. Once the feed is gone the ⇥ rail takes over:
+// it leaves focus mode and overlays whatever still does not fit. `panes-open`
+// is inert while nothing is collapsed.
+const FEED_NARROW = window.matchMedia('(max-width: 1000px)');
+/** Phone tier: the bottom bar replaces the rail and the topbar (style.css "Phone tier"). */
+const PHONE = window.matchMedia('(max-width: 600px)');
+const sidebarCollapsed = () => document.body.classList.contains('sb-collapsed');
+
+/**
+ * Collapse the sidebar once the detail pane would be no wider than the feed.
+ * Computed from the flex bases rather than measured, so the answer does not
+ * depend on whether the sidebar is currently shown (no flip-flop at the edge),
+ * and it follows the in-app zoom because the floors and caps are rem.
+ * shortcut: mirrors the .sidebar / .feed clamp() bases in style.css by hand;
+ * read them from CSS if they start changing often.
+ */
+function syncSidebarCollapse() {
+  const ws = document.querySelector('.workspace');
+  if (!ws) return;
+  const w = ws.clientWidth;
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const clamp = (lo, v, hi) => Math.min(hi, Math.max(lo, v));
+  const sidebar = clamp(11 * rem, 0.15 * w, 18 * rem);
+  const feed = clamp(16 * rem, Math.min(0.42 * w, 0.134 * w + 19.7 * rem), 34 * rem);
+  const collapse = FEED_NARROW.matches || w - sidebar - feed <= feed;
+  if (collapse === sidebarCollapsed()) return;
+  document.body.classList.toggle('sb-collapsed', collapse);
+  if (!collapse) document.body.classList.remove('panes-open');
+  syncPaneButton();
+}
+
+function setPanesOpen(open) {
+  document.body.classList.toggle('panes-open', open);
+  document.getElementById('focus-rail')?.setAttribute('aria-expanded', String(open || !document.body.classList.contains('focus-mode')));
+  syncPaneButton();
+  syncBottomNav();
+  if (open) revealCurrentCard();
+}
+
+/** The feed header button's glyph and label follow what a click will do. */
+function syncPaneButton() {
+  const btn = document.getElementById('focus-btn');
+  if (!btn) return;
+  const open = document.body.classList.contains('panes-open');
+  const label = open ? 'Hide sections' : sidebarCollapsed() ? 'Show sections' : 'Hide sections and feed (F)';
+  btn.textContent = sidebarCollapsed() && !open ? '⇥' : '⇤';
+  btn.title = label;
+  btn.setAttribute('aria-label', label.replace(' (F)', ''));
+}
+
+function showPanes() {
+  if (document.body.classList.contains('panes-open')) return setPanesOpen(false);
+  setFocusMode(false, { moveFocus: !sidebarCollapsed() });
+  if (sidebarCollapsed()) setPanesOpen(true);
+}
+
+function hidePanes() {
+  if (document.body.classList.contains('panes-open')) setPanesOpen(false);
+  else if (sidebarCollapsed()) setPanesOpen(true); // sidebar collapsed, feed still here
+  else toggleFocusMode(true);
+}
+
+function initPanesOverlay() {
+  syncSidebarCollapse();
+  syncPaneButton();
+  window.addEventListener('resize', syncSidebarCollapse);
+  document.addEventListener('click', e => {
+    if (!document.body.classList.contains('panes-open') || e.target.closest('#focus-rail, #focus-btn, #bn-panes')) return;
+    // On a phone the topbar only shows inside the overlay, so a tab pick stays in it.
+    const inPanes = e.target.closest('.sidebar, .feed') || (PHONE.matches && e.target.closest('.topbar'));
+    // A question card is the end of the trip; a section pick only when the feed
+    // is not in the overlay (otherwise the user still has to pick from it).
+    const done = e.target.closest('.qcard') || (!FEED_NARROW.matches && e.target.closest('.sb-item'));
+    if (!inPanes || done) setPanesOpen(false);
+  }, true); // capture: a section click re-renders the list and detaches e.target
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && document.body.classList.contains('panes-open')) setPanesOpen(false);
+  });
+}
+
+// ── Phone tier: bottom bar, menu, gestures ─────────────────────
+// ▤ Questions · 🔍 Search · ☰ Menu. Each opens as an Android modal bottom
+// sheet — rounded top corners, a drag handle, a scrim — and closes on the
+// scrim, Esc, its bar button or a swipe down. The menu owns no state: its
+// rows click the real #roadmap-btn / #mode-toggle / #theme-toggle /
+// #reset-memory-btn controls, then re-read their aria-checked.
+// The logical state, not `hidden`: `hidden` only flips after the closing
+// animation, and the bar must stop highlighting Menu the moment it closes.
+const phoneMenuOpen = () => document.body.classList.contains('menu-open');
+
+function syncBottomNav() {
+  const set = (id, on) => {
+    const btn = document.getElementById(id);
+    if (!btn) return;
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-expanded', String(on));
+  };
+  set('bn-menu', phoneMenuOpen());
+  set('bn-panes', document.body.classList.contains('panes-open'));
+  set('bn-search', cmdPaletteOpen);
+}
+
+/** Scroll the selected question card into view at the bottom of the feed. */
+function revealCurrentCard() {
+  if (!state.selectedId) return;
+  const card = document.querySelector(`.qcard[data-id="${state.selectedId}"]`);
+  if (!card) return;
+  card.scrollIntoView({ block: 'end', behavior: 'instant' });
+}
+
+function renderPhoneMenu() {
+  document.querySelectorAll('#phone-menu .pm-row[data-proxy]').forEach(row => {
+    const src = document.getElementById(row.dataset.proxy);
+    if (!src || !src.hasAttribute('aria-checked')) return;
+    const checked = src.getAttribute('aria-checked') === 'true';
+    row.setAttribute('aria-checked', String(checked));
+  });
+}
+
+function setPhoneMenuOpen(open) {
+  const menu = document.getElementById('phone-menu');
+  if (!menu) return;
+  if (open) {
+    renderPhoneMenu();
+    if (document.body.classList.contains('panes-open')) setPanesOpen(false);
+    if (cmdPaletteOpen) closeCmdPalette();
+    bumpSheetGeneration(menu);
+    menu.hidden = false;
+    menu.classList.remove('sheet-closing');
+    menu.classList.add('sheet-open');
+  } else if (!menu.hidden) {
+    menu.classList.remove('sheet-open');
+    menu.classList.add('sheet-closing');
+    afterSheetAnimation(menu, 'sheet-down', () => {
+      menu.hidden = true;
+      menu.classList.remove('sheet-closing');
+    });
+  }
+  document.body.classList.toggle('menu-open', open);
+  syncBottomNav();
+  if (open) menu.querySelector('.pm-row')?.focus();
+}
+
+function initBottomNav() {
+  const menu = document.getElementById('phone-menu');
+  if (!menu) return;
+  document.getElementById('bn-menu')?.addEventListener('click', () => setPhoneMenuOpen(!phoneMenuOpen()));
+  document.getElementById('bn-panes')?.addEventListener('click', () => {
+    setPhoneMenuOpen(false);
+    showPanes();
+  });
+  document.getElementById('bn-search')?.addEventListener('click', () => {
+    setPhoneMenuOpen(false);
+    if (document.body.classList.contains('panes-open')) setPanesOpen(false);
+    toggleCmdPalette();
+  });
+  document.getElementById('cmd-close')?.addEventListener('click', () => closeCmdPalette());
+
+  menu.addEventListener('click', e => {
+    const row = e.target.closest('.pm-row');
+    if (!row) return;
+    const src = document.getElementById(row.dataset.proxy);
+    if (!src) return;
+    src.click();
+    if (row.dataset.proxy === 'reset-memory-btn' || row.dataset.proxy === 'roadmap-btn') setPhoneMenuOpen(false);
+    else renderPhoneMenu();
+  });
+  document.addEventListener('click', e => {
+    if (phoneMenuOpen() && !e.target.closest('#phone-menu, #bn-menu')) setPhoneMenuOpen(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && phoneMenuOpen()) {
+      setPhoneMenuOpen(false);
+      document.getElementById('bn-menu')?.focus();
+    }
+  });
+  PHONE.addEventListener('change', () => { if (!PHONE.matches) setPhoneMenuOpen(false); });
+  syncBottomNav();
+}
+
+/** Track the on-screen keyboard height so the search sheet's input row sits
+ *  above it (visualViewport). Sets --kb on <html>. */
+function trackKeyboard() {
+  const vv = window.visualViewport;
+  if (!vv) return;
+  // Only a focused text field can raise a keyboard; browser chrome and pinch-zoom
+  // also shrink the visual viewport and must not lift the Search sheet off the bar.
+  const update = () => {
+    const typing = document.activeElement?.matches?.('input, textarea, [contenteditable="true"]');
+    const gap = Math.round(window.innerHeight - vv.height - vv.offsetTop);
+    document.documentElement.style.setProperty('--kb', (typing && gap > 120 ? gap : 0) + 'px');
+  };
+  document.addEventListener('focusin', update);
+  document.addEventListener('focusout', () => setTimeout(update, 50));
+  vv.addEventListener('resize', update);
+  update();
+}
+
+/** True when `el` sits inside something that scrolls sideways (code, tables, the roadmap). */
+function inHorizontalScroller(el) {
+  for (let n = el; n && n !== document.body; n = n.parentElement) {
+    if (n.id === 'detail-roadmap') return true;
+    if (n.scrollWidth > n.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(n).overflowX)) return true;
+  }
+  return false;
+}
+
+/**
+ * Touch only (touch events never fire for a mouse): a horizontal swipe on the
+ * detail pane steps previous/next like ‹ ›, and a swipe in from the left edge
+ * opens the sections + questions overlay. Swiping down does NOT dismiss sheets
+ * — use the sheet's own close controls instead.
+ */
+function initTouchGestures() {
+  const EDGE = 24, MIN_DX = 60, MAX_MS = 700;
+  let start = null;
+  document.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) { start = null; return; }
+    const t = e.touches[0];
+    start = { x: t.clientX, y: t.clientY, at: Date.now(), target: e.target };
+  }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (!start) return;
+    const s = start;
+    start = null;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - s.x;
+    const dy = t.clientY - s.y;
+    const adx = Math.abs(dx), ady = Math.abs(dy);
+    if (Date.now() - s.at > MAX_MS) return;
+    if (adx < MIN_DX || adx < 1.5 * ady) return;
+    if (cmdPaletteOpen || phoneMenuOpen()) return;
+    if (document.body.classList.contains('panes-open')) {
+      if (dx < 0 && s.target.closest('.sidebar, .feed')) setPanesOpen(false);
+      return;
+    }
+    if (s.x <= EDGE && dx > 0 && sidebarCollapsed()) {
+      showPanes();
+      return;
+    }
+    if (!s.target.closest('#main-panel') || inHorizontalScroller(s.target)) return;
+    const delta = dx < 0 ? 1 : -1;
+    if (state.notesSelected && state.activeNoteId) stepNote(delta);
+    else if (!state.showRoadmap && state.selectedId) stepQuestion(delta);
+  }, { passive: true });
 }
 
 // ── Resizable Sidebar ──────────────────────────────────────────
@@ -4905,5 +5479,9 @@ async function importLocalStorageToServer() {
 // ── Boot ───────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
   initResize();
+  initPanesOverlay();
+  initBottomNav();
+  trackKeyboard();
+  initTouchGestures();
   init().catch(err => console.error('Interview Prep failed to start:', err));
 });
