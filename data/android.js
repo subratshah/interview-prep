@@ -705,6 +705,80 @@ WorkManager.getInstance(context)
     redFlags: `- Has only used one-off \`enqueue\`, never chained`,
   },
   {
+    id: 'tech-230',
+    num: 230,
+    difficulty: 'M',
+    star: true,
+    section: 'Jetpack',
+    title: 'How do you sync local data to the server in the background with WorkManager?',
+    tags: ['background', 'workmanager', 'sync', 'offline-first', 'room', 'truecaller'],
+    related: ['tech-30', 'tech-31', 'tech-95', 'tech-82', 'sd-18', 'sd-158'],
+    keyPoints: `**The pieces**
+- **Request**: \`OneTimeWorkRequestBuilder<SyncWorker>()\` with constraints (\`NetworkType.CONNECTED\`) and \`setBackoffCriteria(EXPONENTIAL, 30s)\`
+- **Unique name**: \`enqueueUniqueWork("sync", policy, request)\` so repeated saves never stack duplicate syncs
+- **Worker**: \`CoroutineWorker.doWork()\` reads what to sync from Room, calls the API, returns a \`Result\`
+- **Outbox**: the rows to sync carry a \`syncState\` (DIRTY / DELETED); the worker drains them, it is never handed the data
+
+\`\`\`kotlin
+// On every save (repository)
+WorkManager.getInstance(ctx).enqueueUniqueWork(
+  "note-sync", ExistingWorkPolicy.APPEND_OR_REPLACE,
+  OneTimeWorkRequestBuilder<SyncWorker>()
+    .setConstraints(Constraints(requiredNetworkType = NetworkType.CONNECTED))
+    .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS)
+    .build(),
+)
+
+@HiltWorker
+class SyncWorker @AssistedInject constructor(
+  @Assisted ctx: Context, @Assisted params: WorkerParameters,
+  private val dao: NoteDao, private val api: NotesApi,
+) : CoroutineWorker(ctx, params) {
+  override suspend fun doWork(): Result {
+    for (n in dao.pending()) {
+      try {
+        val res = api.put(n.id, n.toDto())            // idempotent: id made on the device
+        dao.markClean(n.id, res.version, n.updatedAt) // guard: an edit made mid-upload stays DIRTY
+      } catch (e: IOException) {
+        return Result.retry()                         // backoff, then run again
+      } catch (e: HttpException) {
+        if (e.code() >= 500) return Result.retry()    // 4xx: log, skip this row
+      }
+    }
+    return Result.success()
+  }
+}
+\`\`\`
+
+**How the scheduler and the worker meet**
+1. \`enqueue\` stores the request in WorkManager's own database and returns at once, so it survives process death and reboot
+2. WorkManager hands it to JobScheduler (API 23+), or runs it in-process at once when the app is alive and constraints hold
+3. When the constraints are met, \`WorkerFactory\` (Hilt: \`HiltWorkerFactory\`) builds the worker and calls \`doWork()\` off the main thread
+4. \`success()\` removes it; \`retry()\` reschedules with backoff; \`failure()\` stops it and cancels any chained work
+
+**Policy choice**
+- \`KEEP\`: ignore the new request if one is pending; an edit made during a running sync can wait for the next trigger
+- \`APPEND_OR_REPLACE\`: queue a fresh pass after the running one, so that edit is synced too
+- \`REPLACE\`: cancels a sync mid-upload; avoid for uploads
+
+**Pull and periodic**
+- A \`PeriodicWorkRequest\` (minimum 15 minutes) plus app start acts as a safety net for anything missed
+- For changes made elsewhere, an FCM push enqueues the same unique work instead of polling`,
+    answer: `- Save to Room as DIRTY, then \`enqueueUniqueWork\` a one-time \`SyncWorker\` with a network constraint and exponential backoff
+- WorkManager persists the request and runs \`doWork()\` once there is network, surviving process death and reboot
+- The worker reads pending rows, pushes them idempotently, marks them clean, and returns \`success()\` or \`retry()\``,
+    followUp: `**Follow-up:** Why not pass the note to the worker as input \`Data\`?
+> Input data is size-capped (about 10 KB) and becomes stale if the note is edited again before the worker runs. The database is the source of truth, so the worker reads the pending rows itself.
+
+**Follow-up:** What happens if the user edits a note while the sync is uploading it?
+> \`markClean\` is guarded by \`updatedAt\`, so the newer edit stays DIRTY, and \`APPEND_OR_REPLACE\` (or the next trigger) pushes it.`,
+    redFlags: `- Syncing from \`viewModelScope\` or a plain coroutine, which dies with the process
+- Passing the whole object to the worker instead of reading pending rows from the database
+- Plain \`enqueue\` on every save, which stacks duplicate syncs
+- Returning \`failure()\` on a network error instead of \`retry()\`
+- Polling with \`PeriodicWorkRequest\` alone and expecting it to run faster than every 15 minutes`,
+  },
+  {
     id: 'tech-32',
     type: 'technical',
     num: 32,
