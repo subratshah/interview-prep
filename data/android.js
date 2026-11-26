@@ -26,7 +26,7 @@ QuestionDB.register('android',
     difficulty: 'M',
     star: true,
     section: 'Kotlin',
-    title: 'Explain `data class` vs a regular class. When would you use each?',
+    title: '`data class` vs regular class: when do you use each?',
     tags: [ 'kotlin', 'classes' ],
     related: [ 'tech-1', 'tech-4' ],
     keyPoints: `- Generated from the **primary constructor** properties: \`equals()\`/\`hashCode()\`, \`toString()\`, \`copy()\` and \`componentN()\` (destructuring)
@@ -55,7 +55,7 @@ val next = state.copy(loading = true)   // new instance, items list shared
     difficulty: 'M',
     star: true,
     section: 'Kotlin',
-    title: 'What do `apply`, `let`, `run`, `also`, `with` do? When do you reach for each?',
+    title: 'When do you use `apply`, `let`, `run`, `also` and `with`?',
     tags: [ 'kotlin', 'functional', 'null-safety' ],
     related: [ 'tech-5', 'tech-40' ],
     keyPoints: `| Function | Receiver | Returns | Typical use |
@@ -71,7 +71,9 @@ val next = state.copy(loading = true)   // new instance, items list shared
     followUp: `**Follow-up:** Show me how you'd use \`let\` for null safety.
 \`\`\`kotlin
 user?.let { sendEmail(it.email) }
-\`\`\``,
+\`\`\`
+
+**Follow-up:** When would you reach for run over let?`,
     redFlags: `- Can only name 2-3, can't explain the receiver/return distinction
 - Uses \`!!\` instead of \`let\` for null handling`,
   },
@@ -82,7 +84,7 @@ user?.let { sendEmail(it.email) }
     difficulty: 'M',
     star: false,
     section: 'Kotlin',
-    title: 'Explain sealed classes. How are they different from enums?',
+    title: 'Sealed classes vs enums: what is the difference?',
     tags: [ 'kotlin', 'classes', 'state', 'palo-alto' ],
     related: [ 'tech-2', 'tech-138' ],
     keyPoints: `- \`sealed class\` = closed type hierarchy; direct subclasses must be in the same package and module (Kotlin 1.5+; earlier, the same file)
@@ -103,7 +105,7 @@ user?.let { sendEmail(it.email) }
     difficulty: 'E',
     star: false,
     section: 'Kotlin',
-    title: 'Explain Kotlin null safety — `?.`, `!!`, `?:`.',
+    title: 'Explain Kotlin null safety.',
     tags: [ 'kotlin', 'null-safety' ],
     related: [ 'tech-1', 'tech-3' ],
     keyPoints: `- Types are non-null by default; \`String?\` opts into null and the compiler forces you to handle it before use
@@ -134,8 +136,8 @@ val token = requireNotNull(session.token) { "token missing after login" }
     difficulty: 'M',
     star: true,
     section: 'Android Core',
-    title: 'Walk me through the Activity lifecycle. What happens on screen rotation?',
-    tags: [ 'lifecycle', 'activity' ],
+    title: 'What happens in the Activity lifecycle on screen rotation?',
+    tags: [ 'lifecycle', 'activity', 'truecaller' ],
     related: [ 'tech-75', 'tech-119' ],
     keyPoints: `- States: Created (\`onCreate\`), Started = visible (\`onStart\`), Resumed = interactive (\`onResume\`); back down through \`onPause\` (may still be partly visible: multi-window, a translucent activity on top), \`onStop\` (not visible), \`onDestroy\`. \`onRestart\` precedes \`onStart\` when returning from stopped
 - Rotation (any unhandled configuration change — locale, dark mode, window resize): \`onPause → onStop → onSaveInstanceState → onDestroy → onCreate(bundle) → onStart → onRestoreInstanceState → onResume\`. From API 28, \`onSaveInstanceState\` runs after \`onStop\`; before that it ran before it
@@ -159,7 +161,7 @@ val token = requireNotNull(session.token) { "token missing after login" }
     difficulty: 'M',
     star: false,
     section: 'Android Core',
-    title: 'What is `RecyclerView` recycling? How does `ViewHolder` help?',
+    title: 'How does `RecyclerView` recycling work?',
     tags: [ 'ui', 'recyclerview', 'performance' ],
     related: [ 'tech-35', 'tech-101', 'tech-184' ],
     keyPoints: `- Lookup order when a row is needed: scrap (views being re-laid out) → view cache (\`setItemViewCacheSize\`, default 2, same position needs no rebind) → \`RecycledViewPool\` (per view type, default 5 each, needs rebind) → \`onCreateViewHolder\` (inflate)
@@ -174,7 +176,9 @@ val token = requireNotNull(session.token) { "token missing after login" }
 - The ViewHolder caches view references; \`ListAdapter\`/\`DiffUtil\` turn list updates into minimal, animated changes
 - Keep \`onBindViewHolder\` cheap and reset every property it sets, because recycled holders carry the previous item's state`,
     followUp: `**Follow-up:** What's the difference between \`notifyDataSetChanged()\` and \`DiffUtil\`?
-> \`notifyDataSetChanged\` redraws everything (no animations, poor performance). \`DiffUtil\` computes the diff and animates only changed rows.`,
+> \`notifyDataSetChanged\` redraws everything (no animations, poor performance). \`DiffUtil\` computes the diff and animates only changed rows.
+
+**Follow-up:** How does the ViewHolder help avoid repeated findViewById calls?`,
     redFlags: `- Decodes images or formats heavy text inside \`onBindViewHolder\`
 - Stores per-item state in the ViewHolder and sees it reappear on recycled rows`,
   },
@@ -185,7 +189,7 @@ val token = requireNotNull(session.token) { "token missing after login" }
     difficulty: 'E',
     star: false,
     section: 'Android Core',
-    title: 'What is an ANR? How do you investigate one?',
+    title: 'How do you investigate an ANR?',
     tags: [ 'performance', 'threading' ],
     related: [ 'tech-15', 'tech-35' ],
     keyPoints: `- ANR = Application Not Responding: an input event not handled within 5s, a foreground \`BroadcastReceiver.onReceive\` running past ~10s (background ~60s), or a service start/\`startForeground\` deadline missed
@@ -225,7 +229,7 @@ val token = requireNotNull(session.token) { "token missing after login" }
     difficulty: 'H',
     star: false,
     section: 'Jetpack',
-    title: 'Which Compose side-effect API when: `LaunchedEffect`, `DisposableEffect`, `SideEffect`, `rememberCoroutineScope` or `produceState`?',
+    title: 'Which Compose side-effect API do you use, and when?',
     tags: [ 'compose', 'effects', 'coroutines' ],
     related: [ 'tech-138', 'tech-14', 'tech-207' ],
     keyPoints: `| Effect | Runs | Cleanup | Use case |
@@ -266,7 +270,7 @@ DisposableEffect(lifecycleOwner) {
     difficulty: 'M',
     star: true,
     section: 'Concurrency',
-    title: 'What does `suspend` actually mean? What happens when a coroutine suspends?',
+    title: 'What does `suspend` actually mean?',
     tags: [ 'coroutines', 'concurrency' ],
     related: [ 'tech-15', 'tech-16', 'tech-17' ],
     keyPoints: `- \`suspend\` marks a function that can be paused without blocking the thread
@@ -276,7 +280,9 @@ DisposableEffect(lifecycleOwner) {
 - The compiler achieves this with a continuation-passing style (CPS) rewrite
 - On resume the thread may be a different one, depending on the dispatcher`,
     followUp: `**Follow-up:** Does suspending a coroutine block the thread?
-> No — that's the entire point. Thread is free to do other work.`,
+> No — that's the entire point. Thread is free to do other work.
+
+**Follow-up:** What happens to the thread when a coroutine suspends?`,
     redFlags: `- Thinks \`suspend\` = runs on background thread automatically
 - Confuses blocking with suspending`,
   },
@@ -287,8 +293,8 @@ DisposableEffect(lifecycleOwner) {
     difficulty: 'M',
     star: true,
     section: 'Concurrency',
-    title: '`Dispatchers.IO` vs `Dispatchers.Default` vs `Dispatchers.Main` — when do you use each?',
-    tags: [ 'coroutines', 'threading', 'palo-alto' ],
+    title: 'Which coroutine Dispatcher do you use, and when?',
+    tags: [ 'coroutines', 'threading', 'palo-alto', 'truecaller' ],
     related: [ 'tech-14', 'tech-16' ],
     keyPoints: `- \`Dispatchers.Main\`: the UI thread (a Handler on the main Looper). \`Main.immediate\` skips the re-dispatch when already on main — \`viewModelScope\` and \`lifecycleScope\` use it
 - \`Dispatchers.IO\`: blocking calls — file streams, raw SQLite/JDBC, legacy blocking SDKs. Up to max(64, cores) threads, and it shares threads with Default, so \`withContext(IO)\` from Default often doesn't even switch thread
@@ -727,7 +733,7 @@ WorkManager.getInstance(context)
     difficulty: 'E',
     star: false,
     section: 'Android Core',
-    title: 'What is a BroadcastReceiver? What are the two ways to register one?',
+    title: 'What is a BroadcastReceiver?',
     tags: [ 'broadcast', 'android-components', 'palo-alto' ],
     related: [ 'tech-32', 'tech-70' ],
     keyPoints: `- \`BroadcastReceiver\`: responds to system-wide or app-level broadcast events (network change, boot completed, battery low)
@@ -737,7 +743,9 @@ WorkManager.getInstance(context)
 - Pair every \`registerReceiver\` with an unregister in the mirror callback
 - For "run something when X happens in the background", reach for WorkManager constraints instead`,
     followUp: `**Follow-up:** What did Android 8 change about broadcast receivers?
-> Manifest-registered receivers for implicit broadcasts are mostly blocked. Apps must use dynamic registration or JobScheduler/WorkManager.`,
+> Manifest-registered receivers for implicit broadcasts are mostly blocked. Apps must use dynamic registration or JobScheduler/WorkManager.
+
+**Follow-up:** What are the two ways to register a BroadcastReceiver, and which one is tied to the component lifecycle?`,
     redFlags: `- Doesn't unregister dynamically registered receivers
 - Registers a manifest receiver for \`CONNECTIVITY_ACTION\` on Android 8+ and wonders why it never fires`,
   },
@@ -769,8 +777,8 @@ WorkManager.getInstance(context)
     difficulty: 'M',
     star: true,
     section: 'Performance & Security',
-    title: 'What is jank? How do you detect and fix it?',
-    tags: [ 'performance', 'rendering', 'profiling' ],
+    title: 'How do you detect and fix jank?',
+    tags: [ 'performance', 'rendering', 'profiling', 'truecaller' ],
     related: [ 'tech-34', 'tech-9' ],
     keyPoints: `- Jank = frames that miss the display deadline and are shown late or dropped; the budget is 1000 / refresh rate — 16.7 ms at 60 Hz, 11.1 ms at 90 Hz, 8.3 ms at 120 Hz — shared between the main thread and RenderThread (pipeline: tech-54)
 - **Lab tools**: Perfetto / system trace with your own \`Trace.beginSection\` labels, the Android Studio CPU profiler, "Profile HWUI rendering" bars, Layout Inspector recomposition counts for Compose; Macrobenchmark \`FrameTimingMetric\` (\`frameDurationCpuMs\`, \`frameOverrunMs\`) to catch regressions in CI
@@ -814,7 +822,7 @@ WorkManager.getInstance(context)
     difficulty: 'M',
     star: true,
     section: 'Kotlin',
-    title: 'What is an inline function? When would you use `reified`?',
+    title: 'Inline functions and `reified`: when do you use them?',
     tags: [ 'kotlin', 'advanced', 'generics' ],
     related: [ 'tech-1', 'tech-4' ],
     keyPoints: `- Inline functions have their bytecode copied to call sites — no lambda allocation overhead
@@ -925,8 +933,8 @@ class GetCartTotalUseCase(private val cart: CartRepository, private val promos: 
     difficulty: 'M',
     star: true,
     section: 'Architecture',
-    title: 'What is Unidirectional Data Flow (UDF)? How does MVI implement it strictly?',
-    tags: [ 'architecture', 'udf', 'mvi', 'state', 'compose' ],
+    title: 'How does MVI enforce unidirectional data flow?',
+    tags: [ 'architecture', 'udf', 'mvi', 'state', 'compose', 'truecaller' ],
     related: [ 'tech-75', 'tech-45', 'tech-157' ],
     keyPoints: `- **UDF (Unidirectional Data Flow)**: state flows down, events flow up — one direction, no bidirectional binding loops
 - **Jetpack UDF**: a state holder exposes one immutable UI-state stream (StateFlow) and receives events as plain function calls
@@ -941,7 +949,9 @@ class GetCartTotalUseCase(private val cart: CartRepository, private val promos: 
 > A pure function: \`(currentState, intent) → newState\`. No side effects.
 
 **Follow-up:** What is a Side Effect in MVI and how do you handle it?
-> One-shot events that shouldn't be replayed (navigation, snackbar). Use a separate \`SharedFlow<Effect>\` alongside the \`StateFlow<State>\`.`,
+> One-shot events that shouldn't be replayed (navigation, snackbar). Use a separate \`SharedFlow<Effect>\` alongside the \`StateFlow<State>\`.
+
+**Follow-up:** How does MVI implement unidirectional data flow strictly, and what breaks if a ViewModel exposes mutable state?`,
     redFlags: `- Two-way binds a text field to ViewModel state and the value ping-pongs (a UDF loop)
 - Puts side effects (navigation) in the State object
 - Mutates state directly instead of emitting new state
@@ -954,8 +964,8 @@ class GetCartTotalUseCase(private val cart: CartRepository, private val promos: 
     difficulty: 'M',
     star: true,
     section: 'Engineering',
-    title: 'How do you test Compose UI? What is the `ComposeTestRule`?',
-    tags: [ 'testing', 'compose', 'ui' ],
+    title: 'How do you test Compose UI?',
+    tags: [ 'testing', 'compose', 'ui', 'composetestrule' ],
     related: [ 'tech-23', 'tech-24' ],
     keyPoints: `- **Rules**: \`createComposeRule()\` hosts content with no Activity of yours; \`createAndroidComposeRule<MainActivity>()\` when you need the real Activity, its resources or Hilt. Tests run as instrumented tests, or on the JVM under Robolectric
 - **Finders work on the semantics tree**: \`onNodeWithText\`, \`onNodeWithContentDescription\`, \`onNodeWithTag\` (\`Modifier.testTag\`), \`onAllNodes(hasText("x") and hasClickAction())\`; merged semantics hide children unless you pass \`useUnmergedTree = true\`
@@ -979,7 +989,9 @@ class GetCartTotalUseCase(private val cart: CartRepository, private val promos: 
 - The rule syncs with recomposition and animations; control time with \`mainClock\`, wait for async data with \`waitUntil\`
 - Test stateless composables directly, screens with DI fakes, and visuals with screenshot tests (Paparazzi/Roborazzi)`,
     followUp: `**Follow-up:** How do you wait for async operations in Compose tests?
-> \`rule.mainClock.advanceTimeBy(ms)\` to advance the clock manually, or \`rule.waitUntil { condition }\` to poll.`,
+> \`rule.mainClock.advanceTimeBy(ms)\` to advance the clock manually, or \`rule.waitUntil { condition }\` to poll.
+
+**Asked as: How do you test Compose UI? What is the \`ComposeTestRule\`?**`,
     redFlags: `- Has only ever tested ViewModels
 - No UI testing experience at all`,
   },
@@ -1038,7 +1050,7 @@ class GetCartTotalUseCase(private val cart: CartRepository, private val promos: 
     difficulty: 'H',
     star: true,
     section: 'Performance & Security',
-    title: 'What is the Android rendering pipeline? What causes dropped frames at each stage?',
+    title: 'What causes dropped frames in the rendering pipeline?',
     tags: [ 'performance', 'rendering', 'advanced', 'profiling', 'pipeline' ],
     related: [ 'tech-34', 'tech-35', 'tech-8' ],
     keyPoints: `- Pipeline stages: Input → Animation → Measure → Layout → Draw → GPU (RenderThread) → Display
@@ -1082,7 +1094,7 @@ class GetCartTotalUseCase(private val cart: CartRepository, private val promos: 
     difficulty: 'E',
     star: false,
     section: 'Android Core',
-    title: 'What is a `ContentProvider`? When would you use one?',
+    title: 'When would you use a ContentProvider?',
     tags: [ 'android-components', 'storage', 'security' ],
     related: [ 'tech-19', 'tech-37' ],
     keyPoints: `- \`ContentProvider\` exposes structured data to other apps via a content URI (\`content://authority/table\`)
@@ -1130,7 +1142,7 @@ class GetCartTotalUseCase(private val cart: CartRepository, private val promos: 
     difficulty: 'M',
     star: false,
     section: 'Engineering',
-    title: 'What is a fake vs a mock? When do you use each in Android tests?',
+    title: 'Fake vs mock: when do you use each in Android tests?',
     tags: [ 'testing', 'mocking', 'architecture' ],
     related: [ 'tech-23', 'tech-24' ],
     keyPoints: `- Mock: generated object (MockK/Mockito) where you define return values per call. Tight coupling to method calls — fragile if internals change.
@@ -1151,7 +1163,7 @@ class GetCartTotalUseCase(private val cart: CartRepository, private val promos: 
     difficulty: 'H',
     star: false,
     section: 'Performance & Security',
-    title: 'How does the Android Keystore work? What guarantees does it provide?',
+    title: 'How does the Android Keystore protect keys?',
     tags: [ 'security', 'keystore', 'biometric', 'advanced', 'palo-alto', 'encryption' ],
     related: [ 'tech-37', 'tech-164', 'tech-58' ],
     keyPoints: `- Android Keystore stores cryptographic keys in a secure hardware enclave (TEE or StrongBox) — keys never leave hardware in plaintext
@@ -1162,7 +1174,9 @@ class GetCartTotalUseCase(private val cart: CartRepository, private val promos: 
 - Add constraints (user auth, biometric-enrollment invalidation, validity window) to match the threat model
 - Plan for key loss — design data so a wiped key means re-login, not a crash`,
     followUp: `**Follow-up:** What happens to a Keystore key if the user enrolls a new fingerprint?
-> If \`invalidatedByBiometricEnrollment = true\`, the key is permanently deleted — prevents an attacker adding a fingerprint to bypass auth.`,
+> If \`invalidatedByBiometricEnrollment = true\`, the key is permanently deleted — prevents an attacker adding a fingerprint to bypass auth.
+
+**Follow-up:** What guarantees does the Android Keystore provide, and how does it work with hardware-backed keys?`,
     redFlags: `- Stores encrypted keys in SharedPreferences (no hardware protection)
 - Assumes Keystore keys survive app uninstall, or migrate to a new device through backup/restore`,
   },
@@ -1173,7 +1187,7 @@ class GetCartTotalUseCase(private val cart: CartRepository, private val promos: 
     difficulty: 'M',
     star: true,
     section: 'Performance & Security',
-    title: 'How do Baseline Profiles improve app startup? How do you generate one?',
+    title: 'How do Baseline Profiles speed up startup?',
     tags: [ 'performance', 'startup', 'profiling', 'advanced', 'baseline-profile' ],
     related: [ 'tech-35', 'tech-114', 'tech-111', 'tech-110' ],
     keyPoints: `- Baseline Profiles pre-compile a subset of app bytecode to native (AOT) at install time, reducing JIT compilation during first run
@@ -1187,7 +1201,9 @@ class GetCartTotalUseCase(private val cart: CartRepository, private val promos: 
 - Profile the journeys users actually hit first — anything you don't record gets no benefit
 - Regenerate it whenever those journeys change; a stale profile silently stops paying off`,
     followUp: `**Follow-up:** What is the difference between a Baseline Profile and a Startup Profile?
-> Same rule format, different consumer. A Baseline Profile tells ART which methods to AOT-compile at install. A Startup Profile (generated with \`includeInStartupProfile = true\`) is consumed by R8 at build time to lay out DEX files so startup classes sit together in the primary DEX, cutting class-loading and page-fault cost on cold start. Apps typically ship both.`,
+> Same rule format, different consumer. A Baseline Profile tells ART which methods to AOT-compile at install. A Startup Profile (generated with \`includeInStartupProfile = true\`) is consumed by R8 at build time to lay out DEX files so startup classes sit together in the primary DEX, cutting class-loading and page-fault cost on cold start. Apps typically ship both.
+
+**Follow-up:** How do you measure whether a Baseline Profile can improve startup, and how do you generate one?`,
     redFlags: `- Thinks Baseline Profiles are only for library code
 - Expects R8 alone to fix startup — R8 shrinks and optimizes bytecode but does nothing about interpreting/JIT-compiling it on first run`,
   },
@@ -1223,7 +1239,7 @@ class GetCartTotalUseCase(private val cart: CartRepository, private val promos: 
     difficulty: 'H',
     star: false,
     section: 'Engineering',
-    title: 'Hilt vs Koin — architecture, tradeoffs, when to pick each.',
+    title: 'Hilt vs Koin: which do you pick, and why?',
     tags: [ 'di', 'hilt', 'koin', 'architecture' ],
     related: [ 'tech-25', 'tech-26', 'tech-27' ],
     keyPoints: `- The safety difference (build-time graph validation vs failure on first \`get()\`) is covered in tech-51 and tech-168; this is the team/project decision around it
@@ -1238,6 +1254,9 @@ class GetCartTotalUseCase(private val cart: CartRepository, private val promos: 
     answer: `- Choose on team and platform, not taste: Android-only and many contributors → Hilt
 - Kotlin Multiplatform shared code or a small, fast-moving team → Koin
 - Whichever you pick, keep classes on constructor injection so switching later is a wiring change`,
+    followUp: `**Follow-up:** What are the tradeoffs of Koin's runtime resolution compared with Hilt's compile-time graph?
+
+**Asked as: Hilt vs Koin — architecture, tradeoffs, when to pick each.**`,
     redFlags: `- Proposes migrating a working codebase from one to the other with no concrete pain point driving it
 - Uses Hilt without understanding the Dagger component hierarchy underneath`,
   },
@@ -1248,7 +1267,7 @@ class GetCartTotalUseCase(private val cart: CartRepository, private val promos: 
     difficulty: 'M',
     star: true,
     section: 'Android Core',
-    title: 'Walk me through the Fragment lifecycle. What\'s the difference between `onCreateView` and `onViewCreated`?',
+    title: 'Walk me through the Fragment lifecycle.',
     tags: [ 'fragments', 'lifecycle' ],
     related: [ 'tech-6', 'tech-53' ],
     keyPoints: `- \`onAttach\` → \`onCreate\` → \`onCreateView\` → \`onViewCreated\` → \`onStart\` → \`onResume\`
@@ -1260,7 +1279,9 @@ class GetCartTotalUseCase(private val cart: CartRepository, private val promos: 
 - Remember the fragment outlives its view on the back stack — never hold view references past it
 - Observe with \`viewLifecycleOwner\`, not the fragment itself`,
     followUp: `**Follow-up:** What survives a config change in a Fragment?
-> A \`ViewModel\` scoped to the Fragment survives. Fragment arguments (\`setArguments\`) survive as they're in the Bundle.`,
+> A \`ViewModel\` scoped to the Fragment survives. Fragment arguments (\`setArguments\`) survive as they're in the Bundle.
+
+**Follow-up:** What is the difference between onCreateView and onViewCreated?`,
     redFlags: `- Sets up observers or click listeners in \`onCreateView\` instead of \`onViewCreated\`
 - Holds a ViewBinding reference past \`onDestroyView\` (memory leak)`,
   },
@@ -1316,7 +1337,7 @@ class GetCartTotalUseCase(private val cart: CartRepository, private val promos: 
     difficulty: 'M',
     star: false,
     section: 'Android Core',
-    title: 'What is an Intent Filter? How does Android resolve implicit intents?',
+    title: 'How does Android resolve implicit intents?',
     tags: [ 'intents', 'android-components', 'manifest' ],
     related: [ 'tech-69', 'tech-33' ],
     keyPoints: `- \`<intent-filter>\` declared in \`AndroidManifest.xml\` — tells the system "my component handles intents with this action, category, and data"
@@ -1338,7 +1359,7 @@ class GetCartTotalUseCase(private val cart: CartRepository, private val promos: 
     difficulty: 'M',
     star: true,
     section: 'Android Core',
-    title: 'What is a Task and Back Stack? What does `launchMode` do?',
+    title: 'How do tasks, the back stack and `launchMode` work?',
     tags: [ 'lifecycle', 'activity', 'navigation' ],
     related: [ 'tech-6', 'tech-28', 'tech-29' ],
     keyPoints: `- **Task**: a stack of Activities the user navigates through. Back press pops the stack.
@@ -1364,7 +1385,7 @@ class GetCartTotalUseCase(private val cart: CartRepository, private val promos: 
     difficulty: 'M',
     star: true,
     section: 'Networking & Data',
-    title: 'Explain Room\'s key components: `@Entity`, `@Dao`, `@Database`, `@TypeConverter`. How do you handle schema migrations?',
+    title: 'How do Room\'s components and schema migrations work?',
     tags: [ 'storage', 'room', 'data', 'palo-alto', 'migration' ],
     related: [ 'sd-8', 'tech-19', 'sd-18' ],
     keyPoints: `- \`@Entity\`: maps a Kotlin class to a DB table. Fields map to columns; use \`@PrimaryKey\`, \`@ColumnInfo\`, \`@Embedded\`, \`@Relation\`.
@@ -1376,7 +1397,9 @@ class GetCartTotalUseCase(private val cart: CartRepository, private val promos: 
 - Treat every schema version bump as a release item: migration plus test, never a destructive fallback in production
 - Add a \`@TypeConverter\` only for simple value types; model real relationships with tables`,
     followUp: `**Follow-up:** What happens if you bump the DB version without providing a migration?
-> Room throws \`IllegalStateException\` at runtime — you must provide a migration or use \`fallbackToDestructiveMigration()\` (wipes all data).`,
+> Room throws \`IllegalStateException\` at runtime — you must provide a migration or use \`fallbackToDestructiveMigration()\` (wipes all data).
+
+**Follow-up:** What are the key rules to handle a schema change safely with a Room migration?`,
     redFlags: `- Makes network calls inside a DAO
 - Uses \`fallbackToDestructiveMigration()\` in production
 - Serializes whole object graphs into a JSON column through a TypeConverter instead of modelling tables`,
@@ -1388,7 +1411,7 @@ class GetCartTotalUseCase(private val cart: CartRepository, private val promos: 
     difficulty: 'E',
     star: true,
     section: 'Android Core',
-    title: 'What is ViewBinding? How does it compare to `findViewById` and DataBinding?',
+    title: 'How does ViewBinding compare to `findViewById` and DataBinding?',
     tags: [ 'ui', 'viewbinding', 'fragments' ],
     related: [ 'tech-67', 'tech-8' ],
     keyPoints: `- **ViewBinding**: generates a binding class per XML layout at compile time — type-safe, null-safe view access. Enable with \`buildFeatures { viewBinding = true }\`.
@@ -1417,7 +1440,7 @@ override fun onDestroyView() { super.onDestroyView(); _binding = null }
     difficulty: 'M',
     star: true,
     section: 'Architecture',
-    title: 'What is the Repository Pattern? Why does it sit between ViewModel and data sources?',
+    title: 'What is the Repository pattern for?',
     tags: [ 'architecture', 'repository', 'mvvm', 'clean-architecture' ],
     related: [ 'tech-75', 'tech-45', 'sd-18' ],
     keyPoints: `- Repository abstracts all data access behind a single API — ViewModel doesn't know whether data comes from network, cache, or DB
@@ -1427,7 +1450,9 @@ override fun onDestroyView() { super.onDestroyView(); _binding = null }
 - Expose domain types and \`Flow\`/\`suspend\` APIs — nothing Retrofit- or Room-shaped leaks upward
 - If a ViewModel can tell whether data came from cache, the abstraction has failed`,
     followUp: `**Follow-up:** Network and Room both have the data — which one does the UI read?
-> Room only. The network response is written into the DB and the UI observes the DAO \`Flow\` through the repository, so there is a single source of truth and online/offline states can't diverge. Offline-first sync and conflict handling build on this (sd-18).`,
+> Room only. The network response is written into the DB and the UI observes the DAO \`Flow\` through the repository, so there is a single source of truth and online/offline states can't diverge. Offline-first sync and conflict handling build on this (sd-18).
+
+**Asked as: What is the Repository Pattern? Why does it sit between ViewModel and data sources?**`,
     redFlags: `- ViewModel calls Retrofit or Room directly
 - Repository mixes network, DB, and UI logic in one class`,
   },
@@ -1438,7 +1463,7 @@ override fun onDestroyView() { super.onDestroyView(); _binding = null }
     difficulty: 'M',
     star: true,
     section: 'Architecture',
-    title: 'Compare MVC, MVP, and MVVM architecture patterns in Android — what are the key differences and when to use each?',
+    title: 'MVC vs MVP vs MVVM: what are the differences?',
     tags: [ 'architecture', 'mvc', 'mvp', 'mvvm', 'viewmodel', 'palo-alto' ],
     related: [ 'tech-46', 'tech-45', 'ds-1', 'tech-6' ],
     keyPoints: `- **MVC (Model-View-Controller)**:
@@ -1464,7 +1489,9 @@ override fun onDestroyView() { super.onDestroyView(); _binding = null }
 - Pick MVVM for new Android work: Jetpack's lifecycle support removes the Presenter's attach/detach bookkeeping
 - Meet MVP in legacy code with respect — its View-interface contract is still perfectly testable`,
     followUp: `**Follow-up:** How does Jetpack Compose influence the choice between these patterns?
-> Compose encourages MVVM or MVI due to its declarative nature and state hoisting principles. ViewModel works naturally with Compose's state management (remember, collectAsStateWithLifecycle)`,
+> Compose encourages MVVM or MVI due to its declarative nature and state hoisting principles. ViewModel works naturally with Compose's state management (remember, collectAsStateWithLifecycle)
+
+**Asked as: Compare MVC, MVP, and MVVM architecture patterns in Android — what are the key differences and when to use each?**`,
     redFlags: `- Thinks MVC is obsolete for all Android development
 - Believes MVP requires no interfaces or contracts
 - Puts network calls directly in the Activity/Fragment and calls it "MVC"`,
@@ -1476,7 +1503,7 @@ override fun onDestroyView() { super.onDestroyView(); _binding = null }
     difficulty: 'M',
     star: true,
     section: 'Kotlin',
-    title: 'What are Kotlin property delegates? Explain `by lazy`, `by Delegates.observable`, and custom delegates.',
+    title: 'How do Kotlin property delegates work?',
     tags: [ 'kotlin', 'delegates', 'advanced' ],
     related: [ 'tech-1', 'tech-40' ],
     keyPoints: `- The \`by\` keyword delegates property \`get()\`/\`set()\` to a delegate object implementing \`getValue\`/\`setValue\`
@@ -1498,7 +1525,7 @@ override fun onDestroyView() { super.onDestroyView(); _binding = null }
     difficulty: 'H',
     star: true,
     section: 'Concurrency',
-    title: 'How does exception handling differ between `launch` and `async`? What is `CoroutineExceptionHandler`?',
+    title: 'How do exceptions propagate in `launch` vs `async`?',
     tags: [ 'coroutines', 'concurrency', 'advanced', 'palo-alto' ],
     related: [ 'tech-14', 'tech-16', 'tech-17' ],
     keyPoints: `- \`launch\`: uncaught exceptions propagate immediately to the parent scope — crash the app or trigger \`CoroutineExceptionHandler\`
@@ -1516,7 +1543,9 @@ try { d.await() } catch (e: IOException) { }  // caught here
 - \`async\` parks the failure in the \`Deferred\`; \`.await()\` rethrows it, so guard that call with try/catch
 - The handler is a context element on a root coroutine and never sees failures coming from \`async\``,
     followUp: `**Follow-up:** What happens to siblings when one \`launch\` throws?
-> With a regular \`Job\`, failure cancels the parent and all siblings. With \`SupervisorJob\`, siblings are independent.`,
+> With a regular \`Job\`, failure cancels the parent and all siblings. With \`SupervisorJob\`, siblings are independent.
+
+**Follow-up:** How does exception handling differ between a child of supervisorScope and a child of a plain scope?`,
     redFlags: `- Wraps the \`launch\` body in try/catch and assumes all exceptions are handled
 - Attaches \`CoroutineExceptionHandler\` to \`async\` expecting it to catch the exception`,
   },
@@ -1547,7 +1576,7 @@ try { d.await() } catch (e: IOException) { }  // caught here
     difficulty: 'M',
     star: true,
     section: 'Engineering',
-    title: 'What is Espresso? What can you test with it vs unit tests?',
+    title: 'What do you test with Espresso vs unit tests?',
     tags: [ 'testing', 'espresso', 'ui' ],
     related: [ 'tech-23', 'tech-47' ],
     keyPoints: `- Espresso: Android UI testing framework — runs on a real device or emulator and drives actual UI interactions
@@ -1575,7 +1604,7 @@ try { d.await() } catch (e: IOException) { }  // caught here
     difficulty: 'E',
     star: false,
     section: 'Engineering',
-    title: 'What does JUnit 4 provide in Android? Explain `@Test`, `@Before`, `@After`, and `@Rule`.',
+    title: 'What does JUnit 4 provide in Android tests?',
     tags: [ 'testing', 'junit' ],
     related: [ 'tech-23', 'tech-24' ],
     keyPoints: `- \`@Test\`: marks a method as a test case — JUnit runs it
@@ -1600,7 +1629,7 @@ try { d.await() } catch (e: IOException) { }  // caught here
     difficulty: 'M',
     star: true,
     section: 'Jetpack',
-    title: 'How does Firebase Cloud Messaging (FCM) work? How do foreground vs background delivery differ?',
+    title: 'How does Firebase Cloud Messaging work?',
     tags: [ 'firebase', 'push-notifications', 'background' ],
     related: [ 'tech-30', 'tech-32' ],
     keyPoints: `- FCM delivery: your backend → FCM servers → Google Play Services → your app
@@ -1613,7 +1642,9 @@ try { d.await() } catch (e: IOException) { }  // caught here
 - Upload the token from \`onNewToken()\` every time — it changes on reinstall, restore and data clear
 - Don't treat push as guaranteed delivery; sync real state on app open`,
     followUp: `**Follow-up:** What happens to data messages when the app is force-killed?
-> High-priority data messages may wake the app. Normal priority may be delayed or dropped — not guaranteed.`,
+> High-priority data messages may wake the app. Normal priority may be delayed or dropped — not guaranteed.
+
+**Follow-up:** How do foreground and background FCM messages differ in delivery?`,
     redFlags: `- Sends notification messages and is surprised \`onMessageReceived()\` never runs in the background
 - Uses FCM as a reliable queue for business-critical state`,
   },
@@ -1624,7 +1655,7 @@ try { d.await() } catch (e: IOException) { }  // caught here
     difficulty: 'E',
     star: false,
     section: 'Jetpack',
-    title: 'What is Firebase Crashlytics? How do you log non-fatal issues?',
+    title: 'How do you log non-fatal issues to Crashlytics?',
     tags: [ 'firebase', 'debugging', 'monitoring' ],
     related: [ 'sd-15', 'tech-35', 'tech-9' ],
     keyPoints: `- Crashlytics: crash reporting SDK — automatically captures uncaught exceptions with stack trace, device info, and OS version
@@ -1635,7 +1666,9 @@ try { d.await() } catch (e: IOException) { }  // caught here
 - For a caught problem use \`recordException(throwable)\` — tracked without any crash
 - \`.log(...)\` adds timeline breadcrumbs; \`.setCustomKey(...)\` attaches context to later reports`,
     followUp: `**Follow-up:** When would you use \`recordException\` instead of letting it crash?
-> Caught exceptions you handle gracefully but want visibility into: network errors you retry silently, JSON parsing fallbacks, optional feature failures.`,
+> Caught exceptions you handle gracefully but want visibility into: network errors you retry silently, JSON parsing fallbacks, optional feature failures.
+
+**Asked as: What is Firebase Crashlytics? How do you log non-fatal issues?**`,
     redFlags: `- Swallows exceptions in catch blocks without any logging`,
   },
   {
@@ -1645,7 +1678,7 @@ try { d.await() } catch (e: IOException) { }  // caught here
     difficulty: 'E',
     star: false,
     section: 'Performance & Security',
-    title: 'What is ktlint? How does detekt differ?',
+    title: 'ktlint vs detekt: what is the difference?',
     tags: [ 'code-quality', 'linting', 'build' ],
     related: [ 'tech-111', 'tech-116' ],
     keyPoints: `- **ktlint**: enforces Kotlin code *formatting* — indentation, spacing, import ordering, brace placement. Auto-fixes with \`ktlintFormat\`.
@@ -1656,7 +1689,9 @@ try { d.await() } catch (e: IOException) { }  // caught here
 - Auto-fix formatting so humans never discuss whitespace in review
 - Baseline detekt on legacy code, then fail CI only on new issues`,
     followUp: `**Follow-up:** How do you auto-format on commit?
-> Use the ktlint Gradle plugin's \`addKtlintCheckGitPreCommitHook\` task or a tool like \`lefthook\` to format staged files before each commit.`,
+> Use the ktlint Gradle plugin's \`addKtlintCheckGitPreCommitHook\` task or a tool like \`lefthook\` to format staged files before each commit.
+
+**Follow-up:** How does detekt differ from ktlint in what it checks?`,
     redFlags: `- Thinks formatting and static analysis are the same thing
 - Suppresses detekt rules wholesale instead of tuning or baselining them`,
   },
@@ -1667,7 +1702,7 @@ try { d.await() } catch (e: IOException) { }  // caught here
     difficulty: 'M',
     star: false,
     section: 'Android Core',
-    title: 'What problems does ConstraintLayout solve? Explain chains, barriers, and guidelines.',
+    title: 'What problems does ConstraintLayout solve?',
     tags: [ 'ui', 'layouts', 'performance' ],
     related: [ 'tech-8', 'tech-34' ],
     keyPoints: `- ConstraintLayout creates a flat view hierarchy for complex layouts — avoids nested \`LinearLayout\`/\`RelativeLayout\` which cause multiple measure passes
@@ -1713,7 +1748,7 @@ try { d.await() } catch (e: IOException) { }  // caught here
     difficulty: 'M',
     star: true,
     section: 'Concurrency',
-    title: 'What are `Handler`, `Looper`, and `MessageQueue`? How do they relate to the main thread?',
+    title: 'How do `Handler`, `Looper` and `MessageQueue` work together?',
     tags: [ 'threading', 'handler', 'looper', 'fundamentals' ],
     related: [ 'tech-13', 'tech-89' ],
     keyPoints: `- **Looper**: a thread-local infinite loop that continuously reads from a \`MessageQueue\`. The main thread has one by default (\`Looper.getMainLooper()\`). Background threads don't — you must call \`Looper.prepare()\` + \`Looper.loop()\` to add one.
@@ -1730,7 +1765,9 @@ Handler(Looper.getMainLooper()).post { updateUI() }
 - Give a background thread one via \`Looper.prepare()\` plus \`Looper.loop()\`
 - A \`Handler\` posts to its thread queue; \`Handler(Looper.getMainLooper()).post { }\` reaches UI`,
     followUp: `**Follow-up:** Why are coroutines preferred over \`Handler\` for async work today?
-> \`Handler\` is low-level and verbose. Coroutines with \`withContext(Dispatchers.Main)\` achieve the same thread switch with structured concurrency, cancellation, and cleaner syntax.`,
+> \`Handler\` is low-level and verbose. Coroutines with \`withContext(Dispatchers.Main)\` achieve the same thread switch with structured concurrency, cancellation, and cleaner syntax.
+
+**Follow-up:** How do Handler, Looper and MessageQueue relate to the main thread?`,
     redFlags: `- Confuses \`Handler\` (dispatcher) with \`Looper\` (loop mechanism)
 - Would call \`Handler\` on a background thread without \`Looper.prepare()\``,
   },
@@ -1774,7 +1811,7 @@ lifecycleScope.launch {
     difficulty: 'H',
     star: true,
     section: 'Kotlin',
-    title: 'Explain key Flow operators: `map`, `debounce`, `flatMapLatest`, `combine`, `zip`, `buffer`, and `conflate`. When do you use each?',
+    title: 'Which Flow operators do you use, and when?',
     tags: [ 'flow', 'operators', 'coroutines', 'advanced', 'palo-alto' ],
     related: [ 'tech-136', 'tech-117', 'tech-140' ],
     keyPoints: `- **\`map\` / \`filter\` / \`onEach\`**: per-value transforms and side effects; \`distinctUntilChanged\` drops consecutive duplicates (StateFlow already does this)
@@ -1799,7 +1836,9 @@ searchQuery
 > \`flatMapLatest\`: a dependent request where only the newest input matters (search query → results). \`combine\`: independent state streams merged into one UI state (filters + items + loading flag).
 
 **Follow-up:** When would you use \`conflate\` vs \`buffer\`?
-> \`conflate\` drops intermediate values — fine for UI state where only the latest matters. \`buffer\` keeps all values but decouples producer from consumer speed.`,
+> \`conflate\` drops intermediate values — fine for UI state where only the latest matters. \`buffer\` keeps all values but decouples producer from consumer speed.
+
+**Follow-up:** What are the key Flow operators for handling bursts of input?`,
     redFlags: `- Only knows \`map\` and \`filter\`
 - Uses \`flatMapMerge\`/\`flatMapConcat\` for search and shows results for a stale query
 - Confuses \`zip\` (1:1 pairing) with \`combine\` (latest from all)`,
@@ -1844,7 +1883,7 @@ val showScrollToTop by remember {
     difficulty: 'M',
     star: true,
     section: 'Jetpack',
-    title: 'What is `CompositionLocal`? How and when do you use it?',
+    title: 'When do you use `CompositionLocal`?',
     tags: [ 'compose', 'compositionlocal', 'theming', 'state' ],
     related: [ 'tech-108', 'tech-92', 'tech-13' ],
     keyPoints: `- \`CompositionLocal\`: implicit data-passing mechanism in Compose — provides a value at a point in the tree that any descendant can read without explicit parameter passing.
@@ -1878,7 +1917,7 @@ CompositionLocalProvider(LocalUserPrefs provides prefs) {
     difficulty: 'M',
     star: true,
     section: 'Android Core',
-    title: 'How do you create a custom View? Explain `onMeasure`, `onLayout`, and `onDraw`.',
+    title: 'How do you build a custom View?',
     tags: [ 'custom-view', 'canvas', 'ui', 'drawing' ],
     related: [ 'tech-85', 'tech-34', 'tech-208' ],
     keyPoints: `- Extend \`View\` (or a subclass), then override the three key callbacks:
@@ -1891,7 +1930,9 @@ CompositionLocalProvider(LocalUserPrefs provides prefs) {
 - \`onLayout\` positions children (ViewGroups only); \`onDraw\` renders onto a \`Canvas\`
 - \`invalidate()\` re-draws; \`requestLayout()\` re-runs measure, layout, and draw`,
     followUp: `**Follow-up:** What's the difference between \`invalidate()\` and \`requestLayout()\`?
-> \`invalidate()\` only redraws — runs \`onDraw\` without re-measuring. Use when visual state changes but size doesn't (color change). \`requestLayout()\` forces full re-measure — use when size could change.`,
+> \`invalidate()\` only redraws — runs \`onDraw\` without re-measuring. Use when visual state changes but size doesn't (color change). \`requestLayout()\` forces full re-measure — use when size could change.
+
+**Follow-up:** How do you create a custom View that avoids allocations in onDraw?`,
     redFlags: `- Allocates \`Paint\` or \`Bitmap\` objects inside \`onDraw\` — GC pressure every frame
 - Calls \`requestLayout()\` when \`invalidate()\` would suffice`,
   },
@@ -1902,7 +1943,7 @@ CompositionLocalProvider(LocalUserPrefs provides prefs) {
     difficulty: 'H',
     star: true,
     section: 'Android Core',
-    title: 'What is process death, what survives it, and how do you restore state with `SavedStateHandle`?',
+    title: 'What is process death, and how do you restore state?',
     tags: [ 'process-death', 'state', 'savedstatehandle', 'lifecycle', 'viewmodel', 'advanced', 'notion' ],
     related: [ 'tech-6', 'tech-12', 'tech-155', 'tech-53' ],
     keyPoints: `- Android can kill an app's process at any time when backgrounded (to reclaim memory). When the user returns, Android recreates the Activity stack from scratch using the saved instance state.
@@ -1949,7 +1990,7 @@ class SearchViewModel(private val state: SavedStateHandle) : ViewModel() {
     difficulty: 'M',
     star: true,
     section: 'Networking & Data',
-    title: 'What are OkHttp Interceptors? Explain Application vs Network interceptors.',
+    title: 'Application vs network interceptors in OkHttp: what is the difference?',
     tags: [ 'networking', 'okhttp', 'retrofit', 'interceptor' ],
     related: [ 'tech-19', 'tech-20', 'tech-164' ],
     keyPoints: `- OkHttp interceptors form a chain applied to every request/response: each link can rewrite the request, call \`chain.proceed()\` to hand it on (or short-circuit with its own response), then inspect or rewrite the response on the way back. Two types:
@@ -1983,7 +2024,7 @@ val client = OkHttpClient.Builder()
     difficulty: 'M',
     star: false,
     section: 'Networking & Data',
-    title: 'How does Coil (or Glide) handle image loading, caching, and memory? What are the caching layers?',
+    title: 'How does Coil or Glide load and cache images?',
     tags: [ 'coil', 'glide', 'images', 'caching', 'performance' ],
     related: [ 'ds-23', 'sd-3', 'tech-34', 'tech-98' ],
     keyPoints: `- Image loading libraries (Coil, Glide, Picasso) handle: async download, decoding, resizing to display size, and multi-level caching.
@@ -2019,7 +2060,7 @@ AsyncImage(
     difficulty: 'M',
     star: true,
     section: 'Performance & Security',
-    title: 'What causes `OutOfMemoryError` with bitmaps? How do you load large images efficiently?',
+    title: 'How do you load large bitmaps without an `OutOfMemoryError`?',
     tags: [ 'memory', 'bitmap', 'oom', 'performance' ],
     related: [ 'tech-34', 'tech-97' ],
     keyPoints: `- Bitmaps are large: a 12MP photo = 12M × 4 bytes (ARGB_8888) ≈ 48MB in RAM — far larger than most heap budgets.
@@ -2036,7 +2077,9 @@ AsyncImage(
 - Let an image library (Coil/Glide) own decoding, pooling and caching instead of hand-rolling it
 - Size in-memory caches from available memory, and profile native memory for bitmap OOMs`,
     followUp: `**Follow-up:** How does Android's memory model handle bitmaps since Android 8.0?
-> Since Oreo, Bitmap pixel data is allocated in native memory (not Java heap). Bitmaps are still GC'd when the Java object is collected. This reduces Java heap pressure but native heap is still bounded — OOM is still possible.`,
+> Since Oreo, Bitmap pixel data is allocated in native memory (not Java heap). Bitmaps are still GC'd when the Java object is collected. This reduces Java heap pressure but native heap is still bounded — OOM is still possible.
+
+**Follow-up:** How do you decode a large bitmap efficiently with inSampleSize?`,
     redFlags: `- Loads full-resolution images directly into an \`ImageView\` without sampling
 - Thinks \`bitmap.recycle()\` is required for every bitmap in modern Android`,
   },
@@ -2047,7 +2090,7 @@ AsyncImage(
     difficulty: 'M',
     star: false,
     section: 'Android Core',
-    title: 'What is the difference between Activity Context and Application Context? When does it matter?',
+    title: 'Activity Context vs Application Context: when does it matter?',
     tags: [ 'context', 'memory-leak', 'fundamentals' ],
     related: [ 'tech-85', 'tech-95' ],
     keyPoints: `- Android has a hierarchy of \`Context\` objects: \`Application\` → \`Activity\` → \`Service\`.
@@ -2067,7 +2110,9 @@ AsyncImage(
 - Activity context carries window, theme, view tree — required for inflating or dialogs
 - An Activity leaked into a singleton pins its view tree; Room/SharedPrefs prefer Application`,
     followUp: `**Follow-up:** Can you get \`ApplicationContext\` inside a ViewModel?
-> Yes — inject \`Application\` or use \`AndroidViewModel\` which provides it. Never reference Activity from ViewModel — ViewModel outlives Activity on config changes.`,
+> Yes — inject \`Application\` or use \`AndroidViewModel\` which provides it. Never reference Activity from ViewModel — ViewModel outlives Activity on config changes.
+
+**Follow-up:** What is the difference between Activity Context and Application Context for leak risk?`,
     redFlags: `- Passes Activity context to a singleton
 - Uses Activity context for long-lived objects like Room database or image loading singletons`,
   },
@@ -2078,7 +2123,7 @@ AsyncImage(
     difficulty: 'M',
     star: true,
     section: 'Networking & Data',
-    title: 'What is Jetpack DataStore? How does Preferences DataStore differ from Proto DataStore?',
+    title: 'Preferences DataStore vs Proto DataStore: when do you use each?',
     tags: [ 'datastore', 'preferences', 'storage', 'coroutines', 'palo-alto' ],
     related: [ 'tech-19', 'tech-101' ],
     keyPoints: `- DataStore: Jetpack replacement for \`SharedPreferences\`. Two variants:
@@ -2103,7 +2148,9 @@ val isDark: Flow<Boolean> = context.dataStore.data.map { it[DARK_MODE] ?: false 
 - Proto variant: schema comes from Protocol Buffers, typed and versioned, for structured data
 - Against \`SharedPreferences\`: coroutine + \`Flow\` reads, atomic writes, no \`apply()\` corruption`,
     followUp: `**Follow-up:** When would you still use SharedPreferences over DataStore?
-> Only in legacy code where async migration isn't worth the churn, or when integrating with libraries that require SharedPreferences directly. All new code should use DataStore.`,
+> Only in legacy code where async migration isn't worth the churn, or when integrating with libraries that require SharedPreferences directly. All new code should use DataStore.
+
+**Follow-up:** How does Preferences DataStore differ from Proto DataStore in type safety?`,
     redFlags: `- Still creates new \`SharedPreferences\` usage in modern code
 - Uses \`commit()\` on the main thread`,
   },
@@ -2114,7 +2161,7 @@ val isDark: Flow<Boolean> = context.dataStore.data.map { it[DARK_MODE] ?: false 
     difficulty: 'M',
     star: true,
     section: 'Networking & Data',
-    title: 'What is the Paging 3 library? Explain `Pager`, `PagingSource`, `RemoteMediator`, `cachedIn` and how Compose consumes it.',
+    title: 'How does Paging 3 work?',
     tags: [ 'paging', 'jetpack', 'recycler', 'compose' ],
     related: [ 'tech-8', 'tech-72', 'tech-19' ],
     keyPoints: `- Paging 3: Jetpack library for loading large datasets incrementally. Kotlin coroutines + Flow based. Three layers: **repository** (\`PagingSource\`, \`RemoteMediator\`), **ViewModel** (\`Pager\` → \`Flow<PagingData>\`), **UI** (\`LazyPagingItems\` / \`PagingDataAdapter\`).
@@ -2148,7 +2195,9 @@ fun FeedScreen(vm: FeedViewModel) {
 - Network-only list → a \`PagingSource\`; offline-capable list → Room \`PagingSource\` + \`RemoteMediator\`
 - Always render \`LoadState\` (loading, error, retry) — the library hands it to you`,
     followUp: `**Follow-up:** With \`RemoteMediator\`, what must you persist besides the items themselves?
-> Remote keys — the next/previous network page key per item or per query (typically a \`RemoteKeys\` table written in the same transaction). Without them the mediator cannot know which network page follows the last cached row after process death, and APPEND/PREPEND breaks.`,
+> Remote keys — the next/previous network page key per item or per query (typically a \`RemoteKeys\` table written in the same transaction). Without them the mediator cannot know which network page follows the last cached row after process death, and APPEND/PREPEND breaks.
+
+**Follow-up:** How does a Compose screen that consumes PagingData recompose when items refresh?`,
     redFlags: `- Implements manual pagination with a scroll listener and offset counter
 - Doesn't handle \`LoadState\` in the UI — no loading spinner or error message`,
   },
@@ -2159,7 +2208,7 @@ fun FeedScreen(vm: FeedViewModel) {
     difficulty: 'H',
     star: true,
     section: 'Architecture',
-    title: 'What is multi-module Android architecture? What are the benefits and how do you structure modules?',
+    title: 'How do you structure a multi-module Android app?',
     tags: [ 'multi-module', 'architecture', 'gradle', 'modularization' ],
     related: [ 'sd-20', 'sd-23', 'tech-53', 'tech-54', 'tech-46', 'tech-157' ],
     keyPoints: `- Multi-module: splitting the app into separate Gradle modules (\`:app\`, \`:feature:feed\`, \`:core:network\`, \`:core:ui\`, etc.) instead of one monolithic \`:app\`.
@@ -2181,7 +2230,9 @@ fun FeedScreen(vm: FeedViewModel) {
 - Wins: incremental and parallel builds, boundaries a compiler enforces, clear module owners
 - \`:core:domain\` is pure Kotlin; features expose routes, \`NavHost\` sits in \`:app\` or \`:core:navigation\``,
     followUp: `**Follow-up:** How do you share a ViewModel across feature modules?
-> Scope it to a \`NavGraph\` (\`navGraphViewModel()\`) or use an application-level state holder in a shared \`:core\` module. Feature modules must not directly import each other.`,
+> Scope it to a \`NavGraph\` (\`navGraphViewModel()\`) or use an application-level state holder in a shared \`:core\` module. Feature modules must not directly import each other.
+
+**Asked as: What is multi-module Android architecture? What are the benefits and how do you structure modules?**`,
     redFlags: `- Everything in one \`:app\` module
 - Circular dependencies between modules
 - Feature modules that import other feature modules directly`,
@@ -2193,7 +2244,7 @@ fun FeedScreen(vm: FeedViewModel) {
     difficulty: 'M',
     star: false,
     section: 'Android Core',
-    title: 'What is Android Accessibility? How do you make a Compose UI accessible?',
+    title: 'How do you make a Compose UI accessible?',
     tags: [ 'accessibility', 'a11y', 'compose', 'talkback' ],
     related: [ 'tech-119', 'tech-85' ],
     keyPoints: `- Android Accessibility enables users with disabilities to use apps via assistive technologies like **TalkBack** (screen reader) and **Switch Access** (motor impairment).
@@ -2236,7 +2287,7 @@ Box(
     difficulty: 'M',
     star: false,
     section: 'Android Core',
-    title: 'What is a Gradle build variant? Explain build types, product flavors, and `BuildConfig`.',
+    title: 'What are Gradle build variants?',
     tags: [ 'gradle', 'build-variants', 'build-types', 'flavors' ],
     related: [ 'tech-84', 'tech-163', 'tech-106' ],
     keyPoints: `- **Build Types**: define build behavior. Defaults: \`debug\` (debuggable, no minification) and \`release\` (minified, signed). Can add custom types like \`staging\` or \`benchmark\`.
@@ -2273,7 +2324,7 @@ productFlavors {
     difficulty: 'M',
     star: false,
     section: 'Android Core',
-    title: 'What is a Gradle version catalog? What problem does it solve?',
+    title: 'What problem does a Gradle version catalog solve?',
     tags: [ 'gradle', 'version-catalog', 'dependency-management', 'build' ],
     related: [ 'tech-84', 'tech-105' ],
     keyPoints: `- **Version Catalog** (\`gradle/libs.versions.toml\`): a centralized dependency declaration file — defines versions, libraries, and plugins once, referenced by type-safe accessors in all \`build.gradle.kts\` files.
@@ -2310,7 +2361,7 @@ android-application = { id = "com.android.application", version = "8.4.0" }
     difficulty: 'H',
     star: true,
     section: 'Kotlin',
-    title: 'How does the Kotlin compiler implement `suspend` functions? Explain CPS transform and the state machine.',
+    title: 'How does Kotlin compile `suspend` functions?',
     tags: [ 'coroutines', 'kotlin', 'internals', 'advanced', 'cps' ],
     related: [ 'tech-13', 'tech-14', 'tech-112' ],
     keyPoints: `- The Kotlin compiler transforms every \`suspend\` function using **Continuation Passing Style (CPS)**: the function receives an additional \`Continuation<T>\` parameter — a callback invoked when the function completes or resumes.
@@ -2340,7 +2391,9 @@ fun fetchUser(cont: Continuation<User>): Any? {
 - Body becomes a state machine; \`label\` marks where \`resumeWith()\` re-enters
 - Suspending moves the frame into a heap Continuation, returns \`COROUTINE_SUSPENDED\`, frees the thread`,
     followUp: `**Follow-up:** Why are coroutines far cheaper than threads?
-> A suspended coroutine is just a heap object. No OS thread is blocked. Millions of coroutines can coexist where only thousands of threads are feasible.`,
+> A suspended coroutine is just a heap object. No OS thread is blocked. Millions of coroutines can coexist where only thousands of threads are feasible.
+
+**Follow-up:** How does the compiler implement the CPS transform for a suspend function?`,
     redFlags: `- Thinks coroutines are syntactic sugar with no runtime machinery
 - Believes a thread is blocked during \`delay()\` or network IO`,
   },
@@ -2351,7 +2404,7 @@ fun fetchUser(cont: Continuation<User>): Any? {
     difficulty: 'H',
     star: true,
     section: 'Jetpack',
-    title: 'Compose internals: how do the compiler plugin, slot table and snapshot system decide what recomposes and what is skipped?',
+    title: 'How does Compose decide what recomposes?',
     tags: [ 'compose', 'internals', 'recomposition', 'slot-table', 'stability', 'compiler' ],
     related: [ 'tech-120', 'tech-138', 'tech-198', 'tech-92', 'tech-207' ],
     keyPoints: `- **Compiler plugin**: every \`@Composable\` function is rewritten to take a hidden \`Composer\` plus \`$changed\` bitmask parameters, and its body is wrapped in **groups**. The bitmask lets a caller tell a callee "this argument is known unchanged/static" so the callee can skip without re-comparing.
@@ -2383,7 +2436,9 @@ fun fetchUser(cont: Continuation<User>): Any? {
 > Two instances that compare equal produce equal composition results, and public property changes always trigger recomposition. The compiler can then trust those properties won't silently change without notifying Compose.
 
 **Follow-up:** What does "restartable but not skippable" mean in a compiler report?
-> The function is its own recompose scope, but some parameter is unstable so it must re-run whenever its caller does. Under strong skipping this mostly disappears; without it, the fix is a stable parameter type.`,
+> The function is its own recompose scope, but some parameter is unstable so it must re-run whenever its caller does. Under strong skipping this mostly disappears; without it, the fix is a stable parameter type.
+
+**Asked as: Compose internals: how do the compiler plugin, slot table and snapshot system decide what recomposes and what is skipped?**`,
     redFlags: `- Thinks all composables always recompose when parent recomposes, or that Compose redraws everything like \`View.invalidate()\`
 - Mutates a \`mutableListOf()\` held in state and wonders why the UI never updates — the snapshot system only sees writes to \`State\` objects
 - Argues about stability from intuition instead of reading the compiler reports`,
@@ -2395,7 +2450,7 @@ fun fetchUser(cont: Continuation<User>): Any? {
     difficulty: 'H',
     star: false,
     section: 'Android Core',
-    title: 'How does Android Binder IPC work? What are its limits and how does AIDL fit in?',
+    title: 'How does Binder IPC work?',
     tags: [ 'binder', 'ipc', 'aidl', 'internals', 'android' ],
     related: [ 'tech-86', 'tech-95' ],
     keyPoints: `- **Binder**: Android's primary IPC kernel driver. Transfers data between processes using a shared kernel buffer mapped into both processes via \`mmap\` — avoids a double copy (unlike socket/pipe IPC).
@@ -2408,7 +2463,9 @@ fun fetchUser(cont: Continuation<User>): Any? {
 - Move bulk data by file descriptor, not by value in a Parcel
 - Check the caller's UID in any exported Binder service; never trust arguments alone`,
     followUp: `**Follow-up:** How does \`ContentProvider\` avoid the 1MB Binder limit?
-> It returns a \`ParcelFileDescriptor\` over Binder — just the file descriptor, not the data. The client reads from the file/pipe directly, bypassing the Binder transaction buffer entirely.`,
+> It returns a \`ParcelFileDescriptor\` over Binder — just the file descriptor, not the data. The client reads from the file/pipe directly, bypassing the Binder transaction buffer entirely.
+
+**Follow-up:** What are the limits of Binder transactions, and where does AIDL fit in?`,
     redFlags: `- Thinks Binder is just RPC with no understanding of the kernel mechanism
 - Passes bitmaps or large lists through Intent extras or saved state and ships \`TransactionTooLargeException\``,
   },
@@ -2419,7 +2476,7 @@ fun fetchUser(cont: Continuation<User>): Any? {
     difficulty: 'H',
     star: true,
     section: 'Performance & Security',
-    title: 'How does the ART runtime work? Explain AOT, JIT, and profile-guided optimization.',
+    title: 'How does the ART runtime execute code?',
     tags: [ 'art', 'runtime', 'jit', 'aot', 'performance', 'internals', 'baseline-profile' ],
     related: [ 'tech-34', 'tech-114' ],
     keyPoints: `- **Dalvik** (pre-Android 5): JIT-only interpreter. Bytecode compiled to native at runtime, fresh every launch.
@@ -2439,7 +2496,9 @@ Install → JIT (collect profile) → background dex2oat → AOT compiled method
 - That AOT ran fast but installed slowly and ate storage, so Android 7+ mixes JIT with a hot \`.prof\`
 - Android 9+ is profile-guided: a shipped Baseline Profile means first launch is already optimized`,
     followUp: `**Follow-up:** Why does ART recompile after an OTA update?
-> The OTA may change the ART runtime itself. On the first boot post-OTA, ART recompiles apps in the background using their saved profiles — users get fast execution after the first boot without reinstalling.`,
+> The OTA may change the ART runtime itself. On the first boot post-OTA, ART recompiles apps in the background using their saved profiles — users get fast execution after the first boot without reinstalling.
+
+**Follow-up:** How does the ART runtime work with AOT-compiled and JIT-compiled code?`,
     redFlags: `- Thinks ART is AOT-only (ignores the JIT + profile hybrid since Android 7)`,
   },
   {
@@ -2449,7 +2508,7 @@ Install → JIT (collect profile) → background dex2oat → AOT compiled method
     difficulty: 'H',
     star: true,
     section: 'Performance & Security',
-    title: 'What is R8 (vs ProGuard), how does it shrink and obfuscate code, what does full mode change, and how do you debug release-only crashes?',
+    title: 'How does R8 shrink and obfuscate your app?',
     tags: [ 'r8', 'proguard', 'obfuscation', 'shrinking', 'build', 'security', 'notion', 'palo-alto' ],
     related: [ 'tech-84', 'tech-163', 'tech-63', 'tech-210' ],
     keyPoints: `- **R8 vs ProGuard**: ProGuard is a separate, general-purpose Java bytecode tool; R8 is Google's replacement built into AGP (the default since AGP 3.4). It shrinks, optimizes, obfuscates **and** dexes/desugars in one step instead of ProGuard-then-D8, reads the same \`proguard-rules.pro\` syntax, and usually produces smaller output. Enabled per build type with \`isMinifyEnabled = true\` (plus \`isShrinkResources = true\` for unused resources).
@@ -2474,7 +2533,9 @@ Install → JIT (collect profile) → background dex2oat → AOT compiled method
 > \`-keep\` preserves the class AND its members. \`-keepclassmembers\` preserves members of a class but still allows the class itself to be removed if unused. Use \`-keepclassmembers\` for serialization fields to avoid accidental class removal.
 
 **Follow-up:** A crash only reproduces in the release build, never in debug. Where do you start?
-> Retrace the stack against that build's \`mapping.txt\`, then assume R8 stripped or renamed something reached by reflection — check rules around serialized models first, and use \`-whyareyoukeeping\` / \`-printusage\` to confirm.`,
+> Retrace the stack against that build's \`mapping.txt\`, then assume R8 stripped or renamed something reached by reflection — check rules around serialized models first, and use \`-whyareyoukeeping\` / \`-printusage\` to confirm.
+
+**Follow-up:** What does R8 full mode change, and how do you debug release-only crashes?`,
     redFlags: `- Adds \`-keep class ** { *; }\` to "fix" crashes — disables all R8 shrinking
 - Publishes a library without \`consumer-rules.pro\`, pushing its keep-rule work onto every consuming app
 - Treats obfuscation as a security control for API keys or secrets
@@ -2487,7 +2548,7 @@ Install → JIT (collect profile) → background dex2oat → AOT compiled method
     difficulty: 'H',
     star: true,
     section: 'Concurrency',
-    title: 'How does coroutine cancellation work internally? What does "cooperative" mean and what are the pitfalls?',
+    title: 'How does coroutine cancellation work internally?',
     tags: [ 'coroutines', 'cancellation', 'advanced', 'internals', 'structured-concurrency' ],
     related: [ 'tech-13', 'tech-14', 'tech-107' ],
     keyPoints: `- Coroutine cancellation is **cooperative**: a coroutine is only cancelled at **suspension points**. A CPU-bound loop with no \`suspend\` calls will run to completion even after its scope is cancelled.
@@ -2516,7 +2577,9 @@ try { delay(1000) } catch (e: CancellationException) { /* ignore */ }  // breaks
 - Put must-run cleanup in \`finally\`, wrapped in \`NonCancellable\` if it has to suspend
 - Rethrow \`CancellationException\` wherever you catch broadly`,
     followUp: `**Follow-up:** What happens to sibling coroutines when one throws a non-cancellation exception?
-> Under a regular \`Job\`, the exception cancels the parent, which then cancels all siblings. Under \`SupervisorJob\`, sibling failure is isolated — the parent and siblings continue. Use \`supervisorScope {}\` for independent child tasks.`,
+> Under a regular \`Job\`, the exception cancels the parent, which then cancels all siblings. Under \`SupervisorJob\`, sibling failure is isolated — the parent and siblings continue. Use \`supervisorScope {}\` for independent child tasks.
+
+**Follow-up:** What does cooperative mean for a loop that never calls a suspend function, and what are the pitfalls?`,
     redFlags: `- Wraps suspend calls in \`runCatching { }\` or \`catch (e: Exception)\` and swallows cancellation by accident
 - Doesn't use \`ensureActive()\` in CPU-bound work`,
   },
@@ -2527,7 +2590,7 @@ try { delay(1000) } catch (e: CancellationException) { /* ignore */ }  // breaks
     difficulty: 'H',
     star: false,
     section: 'Concurrency',
-    title: 'How do you write thread-safe code in Android? Explain `Mutex`, `AtomicReference`, and common race condition patterns.',
+    title: 'How do you write thread-safe code on Android?',
     tags: [ 'threading', 'thread-safety', 'mutex', 'race-conditions', 'concurrency' ],
     related: [ 'tech-13', 'tech-14', 'tech-112' ],
     keyPoints: `- Race conditions occur when multiple threads access shared mutable state without synchronization.
@@ -2559,7 +2622,9 @@ class Counter {
 - \`Mutex.withLock { }\` suspends instead of blocking, which makes it the coroutine-correct guard
 - \`synchronized\` blocks the thread, risky on Main; atoms fit counters, \`ConcurrentHashMap\` fits maps`,
     followUp: `**Follow-up:** Is a coroutine \`Mutex\` reentrant?
-> No. Calling \`mutex.withLock { }\` again from inside a block that already holds the same \`Mutex\` suspends forever — a self-deadlock — whereas \`synchronized\` is reentrant. Keep the locked section small and never call back into code that takes the same lock.`,
+> No. Calling \`mutex.withLock { }\` again from inside a block that already holds the same \`Mutex\` suspends forever — a self-deadlock — whereas \`synchronized\` is reentrant. Keep the locked section small and never call back into code that takes the same lock.
+
+**Asked as: How do you write thread-safe code in Android? Explain \`Mutex\`, \`AtomicReference\`, and common race condition patterns.**`,
     redFlags: `- Uses \`synchronized\` inside a \`Dispatchers.Main\` coroutine
 - Accesses a \`HashMap\` from multiple threads
 - Thinks \`val\` makes an object thread-safe (the reference is immutable; the object may not be)`,
@@ -2571,7 +2636,7 @@ class Counter {
     difficulty: 'H',
     star: true,
     section: 'Performance & Security',
-    title: 'How do you optimize Android app startup? Explain cold vs warm launch, App Startup library, and key bottlenecks.',
+    title: 'How do you optimize app startup?',
     tags: [ 'performance', 'startup', 'app-startup', 'cold-start', 'baseline-profile' ],
     related: [ 'tech-34', 'tech-110', 'tech-35', 'tech-63', 'tech-146' ],
     keyPoints: `- **Launch types:**
@@ -2605,7 +2670,7 @@ class Counter {
     difficulty: 'H',
     star: false,
     section: 'Performance & Security',
-    title: 'What is Jetpack Macrobenchmark? How does it differ from Microbenchmark and what can it measure?',
+    title: 'Macrobenchmark vs Microbenchmark: what does each measure?',
     tags: [ 'macrobenchmark', 'performance', 'benchmarking', 'testing', 'startup' ],
     related: [ 'tech-34', 'tech-114', 'tech-110' ],
     keyPoints: `- **Macrobenchmark**: measures whole-app, user-facing performance from outside the app process — startup time, scrolling jank, interaction latency. Runs on a real device.
@@ -2635,7 +2700,9 @@ class Counter {
 - Microbenchmark (\`androidx.benchmark\`) instead times isolated code inside the process
 - Needs a profileable, non-debuggable \`benchmark\` variant; see \`measureRepeated\`, \`StartupMode.COLD\``,
     followUp: `**Follow-up:** Why can't you run Macrobenchmark against a debuggable build?
-> Debuggable builds have JIT overhead, extra validations, and aren't eligible for ART profile-guided compilation. Results are artificially slower and don't represent production behavior.`,
+> Debuggable builds have JIT overhead, extra validations, and aren't eligible for ART profile-guided compilation. Results are artificially slower and don't represent production behavior.
+
+**Follow-up:** How does Jetpack Macrobenchmark differ from Microbenchmark in what it measures?`,
     redFlags: `- Uses \`System.currentTimeMillis()\` to measure startup
 - Tries to run benchmarks in a debug build`,
   },
@@ -2646,7 +2713,7 @@ class Counter {
     difficulty: 'H',
     star: true,
     section: 'Engineering',
-    title: 'How do you write a custom Android Lint rule? What are `Detector`, `Issue`, and `IssueRegistry`?',
+    title: 'How do you write a custom Lint rule?',
     tags: [ 'lint', 'custom-lint', 'static-analysis', 'code-quality', 'build' ],
     related: [ 'tech-84', 'tech-111' ],
     keyPoints: `- Android Lint is extensible — you can write project-specific rules (e.g., "never use \`GlobalScope\`", "all \`Toast\` calls must use extension function", "don't call \`Log.d\` in release").
@@ -2692,7 +2759,7 @@ class GlobalScopeDetector : Detector(), SourceCodeScanner {
     difficulty: 'H',
     star: true,
     section: 'Kotlin',
-    title: 'How does Flow handle backpressure? Explain cold-stream suspension, `buffer`, `conflate`, `collectLatest`, and how hot flows differ.',
+    title: 'How does Flow handle backpressure?',
     tags: [ 'flow', 'coroutines', 'cold-stream', 'backpressure', 'advanced' ],
     related: [ 'tech-136', 'tech-91', 'tech-112', 'tech-140' ],
     keyPoints: `- **Cold Flow**: each \`collect {}\` call starts the producer from scratch in the same coroutine. The producer and collector are in the same call stack — producer suspends at each \`emit()\` until the collector processes it. This is **built-in backpressure**: producer can never outrun consumer.
@@ -2719,7 +2786,9 @@ searchQuery.collectLatest { query -> delay(300); search(query) }  // cancels old
 - \`conflate()\` delivers only the newest to a busy collector; \`collectLatest\` cancels stale blocks
 - Hot \`SharedFlow\` backpressure is its buffer config (\`onBufferOverflow\`); cancellation flows upstream into \`emit()\``,
     followUp: `**Follow-up:** What happens if you \`collect\` a cold Flow from two coroutines simultaneously?
-> Each \`collect\` gets an independent producer — the flow runs twice, completely separately. For shared execution (one producer, many consumers), use \`shareIn()\` to convert to a \`SharedFlow\`.`,
+> Each \`collect\` gets an independent producer — the flow runs twice, completely separately. For shared execution (one producer, many consumers), use \`shareIn()\` to convert to a \`SharedFlow\`.
+
+**Asked as: How does Flow handle backpressure? Explain cold-stream suspension, \`buffer\`, \`conflate\`, \`collectLatest\`, and how hot flows differ.**`,
     redFlags: `- Thinks cold Flow has SharedFlow's sharing semantics
 - Claims hot \`SharedFlow\` "has no backpressure" — with the default \`SUSPEND\` policy a full buffer suspends the emitter
 - Adds \`buffer()\` to every cold Flow by reflex, removing the natural backpressure instead of choosing it
@@ -2732,7 +2801,7 @@ searchQuery.collectLatest { query -> delay(300); search(query) }  // cancels old
     difficulty: 'H',
     star: false,
     section: 'Performance & Security',
-    title: 'What is the Play Integrity API? How do you implement root/tamper detection and what are its limits?',
+    title: 'What is the Play Integrity API, and what are its limits?',
     tags: [ 'security', 'play-integrity', 'root-detection', 'tampering', 'attestation' ],
     related: [ 'tech-37', 'tech-164', 'tech-42' ],
     keyPoints: `- **Play Integrity API** (replaced SafetyNet Attestation): lets an app ask Google to attest that it runs on a genuine Android device, with an unmodified app binary, installed from the Play Store.
@@ -2756,7 +2825,9 @@ searchQuery.collectLatest { query -> delay(300); search(query) }  // cancels old
 - Verdict fields: \`deviceIntegrity\` level, \`appIntegrity\` signature match, \`accountDetails\` license
 - Verify the token server-side against a one-time nonce; \`MEETS_STRONG_INTEGRITY\` is hardware-backed`,
     followUp: `**Follow-up:** What are the privacy considerations of Play Integrity?
-> Requests are tied to the Google account. Avoid storing full verdict payloads long-term. Don't silently deny service for \`MEETS_BASIC_INTEGRITY\` failures without clear user communication — many legitimate users on custom ROMs would be affected.`,
+> Requests are tied to the Google account. Avoid storing full verdict payloads long-term. Don't silently deny service for \`MEETS_BASIC_INTEGRITY\` failures without clear user communication — many legitimate users on custom ROMs would be affected.
+
+**Follow-up:** How would you implement root and tamper detection with Play Integrity?`,
     redFlags: `- Relies solely on client-side \`su\` binary checks (trivially bypassed)
 - Verifies the integrity token on the client (defeats the purpose — token must go to YOUR server)`,
   },
@@ -2767,7 +2838,7 @@ searchQuery.collectLatest { query -> delay(300); search(query) }  // cancels old
     difficulty: 'H',
     star: true,
     section: 'Performance & Security',
-    title: 'How do memory leaks happen in Android? How does LeakCanary detect them and what patterns should you know?',
+    title: 'How does LeakCanary detect memory leaks?',
     tags: [ 'memory-leak', 'leakcanary', 'heap-dump', 'performance', 'gc' ],
     related: [ 'tech-9', 'tech-34', 'tech-98', 'tech-99' ],
     keyPoints: `- A memory leak is an object the GC cannot collect because something still holds a reference to it — even though the app no longer needs it.
@@ -2785,7 +2856,9 @@ searchQuery.collectLatest { query -> delay(300); search(query) }  // cancels old
 - Fix leaks at the owner: whoever registers or captures must release at the matching lifecycle event
 - Judge severity by retained size, not by the number of leak reports`,
     followUp: `**Follow-up:** What's the difference between shallow size and retained size in a heap dump?
-> **Shallow size**: the memory consumed by the object itself (its fields only). **Retained size**: the total memory that would be freed if this object were GC'd — includes all objects exclusively reachable through it. Retained size identifies the real impact of a leak.`,
+> **Shallow size**: the memory consumed by the object itself (its fields only). **Retained size**: the total memory that would be freed if this object were GC'd — includes all objects exclusively reachable through it. Retained size identifies the real impact of a leak.
+
+**Follow-up:** How do memory leaks happen with static references, and which patterns should you know?`,
     redFlags: `- Stores Activity context in a singleton or companion object
 - Doesn't unregister listeners in \`onPause\`/\`onDestroy\`
 - Treats every LeakCanary report as noise and never reads the reference chain`,
@@ -2797,7 +2870,7 @@ searchQuery.collectLatest { query -> delay(300); search(query) }  // cancels old
     difficulty: 'H',
     star: true,
     section: 'Jetpack',
-    title: 'Code-level techniques: how do you cut unnecessary recomposition in Compose (stability, deferred reads, `derivedStateOf`, lambdas)?',
+    title: 'How do you cut unnecessary recomposition in Compose?',
     tags: [ 'compose', 'performance', 'recomposition', 'stability', 'remember', 'advanced' ],
     related: [ 'tech-108', 'tech-138', 'tech-198', 'tech-92' ],
     keyPoints: `- **Read state as late and as low as possible**: a recompose scope is invalidated by the reads it performs, so pass a lambda (\`() -> Float\`) or a \`State\` down instead of the value, and read it in the child that needs it.
@@ -2823,7 +2896,9 @@ Header(offset = { scrollState.value })
 - Use \`derivedStateOf\` for coarse results, stable keys in lazy lists, and immutable/annotated UI models
 - Under strong skipping (default since Kotlin 2.0.20) lambdas are auto-remembered — manual \`remember\` around them is mostly noise`,
     followUp: `**Follow-up:** Why does \`Modifier.offset { }\` beat \`Modifier.offset(x.dp)\` for an animated value?
-> The lambda form is read during the layout phase, so a changing value only re-runs placement. The value form is read during composition, so every frame recomposes the caller and rebuilds the modifier chain.`,
+> The lambda form is read during the layout phase, so a changing value only re-runs placement. The value form is read during composition, so every frame recomposes the caller and rebuilds the modifier chain.
+
+**Follow-up:** Beyond stability, which code-level techniques cut recomposition, such as deferred state reads?`,
     redFlags: `- Passes a raw per-frame value (scroll offset, animation fraction) down the tree as a parameter
 - Still wraps every lambda in \`remember\` by reflex without knowing strong skipping already memoizes them
 - Uses a \`LazyColumn\` without item keys and wonders why inserting at the top recomposes every row`,
@@ -2854,7 +2929,7 @@ Header(offset = { scrollState.value })
     difficulty: 'M',
     star: true,
     section: 'Architecture',
-    title: 'Is the domain layer (use cases) in Clean Architecture worth it on Android? Argue both sides.',
+    title: 'Is a domain layer (use cases) worth it on Android?',
     tags: [ 'walmart', 'architecture', 'clean-architecture', 'palo-alto' ],
     related: [ 'tech-46', 'tech-74', 'tech-157' ],
     keyPoints: `- For: beyond the textbook reuse/testability case (tech-45), a domain layer decouples ViewModels from repository shape — repositories can be split, merged or re-cached without touching presentation code
@@ -2864,7 +2939,11 @@ Header(offset = { scrollState.value })
 - Add a use case the moment logic spans repositories or is shared by screens; skip it for one-line delegation
 - Say the cost out loud in the interview — the all-or-nothing answer is the weak one`,
     followUp: `**Follow-up:** Where does mapping live?
-> At layer boundaries; DTOs never leak past the data layer, domain models never carry Retrofit/Room annotations`,
+> At layer boundaries; DTOs never leak past the data layer, domain models never carry Retrofit/Room annotations
+
+**Follow-up:** Argue both sides: when does a domain layer pay off, and when is it overkill?
+
+**Asked as: Is the domain layer (use cases) in Clean Architecture worth it on Android? Argue both sides.**`,
     redFlags: `- All-or-nothing stance with no cost acknowledgment
 - Lets Room entities reach the UI layer`,
   },
@@ -2875,7 +2954,7 @@ Header(offset = { scrollState.value })
     difficulty: 'M',
     star: true,
     section: 'Architecture',
-    title: 'Explain Hilt\'s component hierarchy and scoping. What breaks if you put things in the wrong scope?',
+    title: 'How do Hilt components and scopes work?',
     tags: [ 'walmart', 'hilt', 'dagger', 'dependency-injection', 'di', 'advanced' ],
     related: [ 'tech-102', 'tech-75', 'tech-155', 'tech-25', 'tech-51' ],
     keyPoints: `- SingletonComponent (app) → ActivityRetainedComponent (survives config change) → two child branches: ViewModelComponent (one per @HiltViewModel) and ActivityComponent → FragmentComponent → ViewComponent — ViewModelComponent is a sibling of ActivityComponent under ActivityRetainedComponent, not a link between them
@@ -2888,7 +2967,9 @@ Header(offset = { scrollState.value })
 - Anything a ViewModel consumes must be bound at \`ViewModelComponent\` or an ancestor of it
 - If a \`@Singleton\` needs a \`Context\`, it gets \`@ApplicationContext\` — nothing else`,
     followUp: `**Follow-up:** What does @ViewModelScoped give you over @Singleton?
-> Instance shared within one ViewModel's graph, recreated with the VM — right lifetime for per-screen use-case state`,
+> Instance shared within one ViewModel's graph, recreated with the VM — right lifetime for per-screen use-case state
+
+**Follow-up:** What breaks when you put things in the wrong component of the hierarchy, and how does scoping prevent it?`,
     redFlags: `- Tries to inject \`@ActivityContext\` into a \`@Singleton\` and "fixes" the compile error by passing the Activity in manually
 - Marks everything \`@Singleton\` "to be safe", turning per-screen state into process-wide state
 - Treats scopes as a sharing knob only, ignoring that they define lifetime`,
@@ -2900,7 +2981,7 @@ Header(offset = { scrollState.value })
     difficulty: 'M',
     star: true,
     section: 'Jetpack',
-    title: 'LiveData vs StateFlow vs SharedFlow — pick per use case and justify.',
+    title: 'LiveData vs StateFlow vs SharedFlow: when do you use each?',
     tags: [ 'walmart', 'flow', 'stateflow', 'livedata', 'jetpack', 'coroutines', 'state', 'viewmodel', 'architecture' ],
     related: [ 'tech-140', 'tech-117', 'tech-89', 'tech-155', 'tech-108', 'tech-17', 'tech-23', 'tech-209' ],
     keyPoints: `- StateFlow: hot, always-has-value, conflated — state semantics, the default for UiState in Kotlin-first code
@@ -2917,7 +2998,9 @@ Header(offset = { scrollState.value })
 > Survives rotation without refetch, stops upstream when UI leaves, conflates rapid emissions
 
 **Follow-up:** What happens if you collect a \`SharedFlow\` with replay=0 and the event was emitted before collection started?
-> The subscriber misses it — SharedFlow with no replay doesn't cache. This is intentional for fire-once events.`,
+> The subscriber misses it — SharedFlow with no replay doesn't cache. This is intentional for fire-once events.
+
+**Follow-up:** How do you pick LiveData, StateFlow or SharedFlow per use case, and how do you justify the choice?`,
     redFlags: `- Uses LiveData + coroutines everywhere with no migration rationale
 - Collects flows in lifecycleScope without repeatOnLifecycle
 - Exposes \`MutableLiveData\`/\`MutableStateFlow\` publicly from the ViewModel
@@ -2931,7 +3014,7 @@ Header(offset = { scrollState.value })
     difficulty: 'M',
     star: true,
     section: 'Jetpack',
-    title: 'Diagnosis workflow: a Compose screen janks while scrolling — how do you find which composables over-recompose, and prove the fix?',
+    title: 'A Compose screen janks while scrolling. How do you find the cause?',
     tags: [ 'walmart', 'compose', 'performance', 'jetpack', 'state', 'profiling' ],
     related: [ 'tech-108', 'tech-120', 'tech-198', 'tech-92', 'tech-35', 'tech-115' ],
     keyPoints: `- **What triggers recomposition**: a write to snapshot state (\`mutableStateOf\`, \`derivedStateOf\` result, a \`collectAsStateWithLifecycle\` value) that a recompose scope read during composition, or a caller recomposing and passing arguments that are not equal/identical to last time.
@@ -2948,7 +3031,9 @@ Header(offset = { scrollState.value })
 > Reading state inside a lambda narrows the recomposition scope to that block, and reading it inside a layout or draw lambda skips composition entirely — only that phase re-runs.
 
 **Follow-up:** Layout Inspector shows a composable recomposing but frame times are fine. Do you fix it?
-> Not urgently. Recomposition that is cheap and skips its children costs little; spend effort where the trace shows frame-time impact.`,
+> Not urgently. Recomposition that is cheap and skips its children costs little; spend effort where the trace shows frame-time impact.
+
+**Asked as: Diagnosis workflow: a Compose screen janks while scrolling — how do you find which composables over-recompose, and prove the fix?**`,
     redFlags: `- Sprinkles \`remember\`/\`@Stable\` on every parameter by reflex instead of measuring which composables actually over-recompose
 - Profiles a debug build and "fixes" jank that does not exist in release
 - Debugs jank with logging instead of tooling`,
@@ -2960,8 +3045,8 @@ Header(offset = { scrollState.value })
     difficulty: 'M',
     star: false,
     section: 'Concurrency',
-    title: 'Cold vs hot Flows — what do stateIn/ShareIn actually solve, and what are the SharingStarted trade-offs?',
-    tags: [ 'walmart', 'flow', 'coroutines', 'kotlin', 'palo-alto' ],
+    title: 'Cold vs hot Flows: what do `stateIn` and `shareIn` solve?',
+    tags: [ 'walmart', 'flow', 'coroutines', 'kotlin', 'palo-alto', 'sharingstarted' ],
     related: [ 'tech-15', 'tech-136', 'tech-209' ],
     keyPoints: `- Cold: each collector re-runs the builder (flow { }, Retrofit-generated flows) — one upstream per collector
 - Hot: shared upstream, multi-cast (StateFlow, SharedFlow)
@@ -2973,7 +3058,9 @@ Header(offset = { scrollState.value })
 - \`stateIn\`/\`shareIn\` make it hot so one upstream run is multicast to all collectors
 - \`Eagerly\` preheats, \`Lazily\` waits for the first collector, \`WhileSubscribed(5000)\` tolerates rotation`,
     followUp: `**Follow-up:** Why does \`stateIn\` demand an initial value while \`shareIn\` doesn't?
-> \`stateIn\` produces a \`StateFlow\`, which must always hold a current value (and de-duplicates equal ones); \`shareIn\` produces a \`SharedFlow\` with configurable replay and no current value. Use \`shareIn\` for event streams or when no sensible initial state exists.`,
+> \`stateIn\` produces a \`StateFlow\`, which must always hold a current value (and de-duplicates equal ones); \`shareIn\` produces a \`SharedFlow\` with configurable replay and no current value. Use \`shareIn\` for event streams or when no sensible initial state exists.
+
+**Asked as: Cold vs hot Flows — what do stateIn/ShareIn actually solve, and what are the SharingStarted trade-offs?**`,
     redFlags: `- Thinks StateFlow is cold
 - Uses Eagerly everywhere and never stops upstream`,
   },
@@ -2984,7 +3071,7 @@ Header(offset = { scrollState.value })
     difficulty: 'M',
     star: false,
     section: 'Networking & Data',
-    title: 'How do you ship a Room schema migration safely? Destructive vs auto vs manual.',
+    title: 'How do you ship a Room schema migration safely?',
     tags: [ 'walmart', 'room', 'database', 'testing', 'palo-alto', 'migration' ],
     related: [ 'tech-19', 'tech-72', 'sd-18' ],
     keyPoints: `- Versioned migrations with Migration objects; @AutoMigration for simple adds/renames with exportSchema=true
@@ -3007,8 +3094,8 @@ Header(offset = { scrollState.value })
     difficulty: 'M',
     star: true,
     section: 'Engineering',
-    title: 'Walk through how you would build Walmart\'s CountryViewer take-home: fetch JSON, render a RecyclerView list, survive rotation, handle errors.',
-    tags: [ 'walmart', 'take-home', 'recyclerview', 'architecture', 'interview-prep' ],
+    title: 'How would you build a country-list take-home app?',
+    tags: [ 'walmart', 'take-home', 'recyclerview', 'architecture', 'interview-prep', 'countryviewer' ],
     related: [ 'tech-23', 'tech-60', 'tech-157' ],
     keyPoints: `- This is a real Walmart Android assignment (2022): fetch a country list (name, region, code, capital) → render in a RecyclerView in JSON order → robust error/edge-case handling → survive rotation AND background activity destruction. Graded on code quality of what you choose to build, not feature count
 - Architecture: ViewModel + StateFlow UiState (Loading/Success/Error), Repository over Retrofit, list in a Fragment or Compose
@@ -3019,7 +3106,9 @@ Header(offset = { scrollState.value })
 - Make every state explicit (loading, content, empty, error-with-retry) and prove it survives rotation and process death
 - Call out your trade-offs in the README; graders read the reasoning as closely as the code`,
     followUp: `**Follow-up:** The list were 100K items — what changes?
-> Paging 3 with a Room-backed boundary callback, DiffUtil recycling, image prefetch windows`,
+> Paging 3 with a Room-backed boundary callback, DiffUtil recycling, image prefetch windows
+
+**Asked as: Walk through how you would build Walmart's CountryViewer take-home: fetch JSON, render a RecyclerView list, survive rotation, handle errors.**`,
     redFlags: `- Loads JSON on the main thread or in onCreate without lifecycle handling
 - No error or empty states
 - State lost on rotation`,
@@ -3032,7 +3121,7 @@ Header(offset = { scrollState.value })
     star: false,
     section: 'Engineering',
     title: 'What does a sane Android test pyramid look like, and which tools belong at each layer?',
-    tags: [ 'walmart', 'testing', 'quality' ],
+    tags: [ 'walmart', 'testing', 'quality', 'truecaller' ],
     related: [ 'tech-25', 'tech-65', 'tech-116', 'tech-61' ],
     keyPoints: `- Unit (JVM: JUnit, Turbine for flows, coroutines runTest): ViewModels, use cases, mappers — fast, in the thousands
 - Integration: Room in-memory, MockWebServer, Hilt test components
@@ -3078,7 +3167,7 @@ Header(offset = { scrollState.value })
     difficulty: 'M',
     star: false,
     section: 'Performance & Security',
-    title: 'A screen shows memory growth on every rotation until it ANRs — how do you find and fix the leak?',
+    title: 'Memory grows on every rotation until the app ANRs. How do you find the leak?',
     tags: [ 'walmart', 'memory-leak', 'performance', 'lifecycle' ],
     related: [ 'tech-164', 'tech-62', 'tech-114' ],
     keyPoints: `- Reproduce and capture a heap dump; LeakCanary on debug builds auto-dumps and shows the reference chain
@@ -3090,7 +3179,9 @@ Header(offset = { scrollState.value })
 - Fix the owner, not the symptom — tie each registration and coroutine to the lifecycle that should end it
 - Re-measure after the fix; remaining ANR time is a separate jank problem`,
     followUp: `**Follow-up:** Fragment listener registered in onViewCreated vs onAttach — which owner?
-> viewLifecycleOwner for view-scoped work; onAttach-time registration uses the fragment lifecycle and cleans up in onDestroy`,
+> viewLifecycleOwner for view-scoped work; onAttach-time registration uses the fragment lifecycle and cleans up in onDestroy
+
+**Asked as: A screen shows memory growth on every rotation until it ANRs — how do you find and fix the leak?**`,
     redFlags: `- Fixes symptoms with restart hacks
 - Calls \`System.gc()\` or bumps \`largeHeap\` to hide the growth`,
   },
@@ -3129,7 +3220,7 @@ Header(offset = { scrollState.value })
     star: true,
     section: 'Networking & Data',
     title: 'How do you retry failed requests on a flaky mobile network without double-submitting an order?',
-    tags: [ 'networking', 'okhttp', 'resilience', 'coroutines' ],
+    tags: [ 'networking', 'okhttp', 'resilience', 'coroutines', 'truecaller' ],
     related: [ 'tech-18', 'tech-20' ],
     keyPoints: `- Classify failures first: transient (\`SocketTimeoutException\`, \`ConnectException\`, 408/429/502/503) is retryable; terminal (400/403/404) is not, and 401 belongs to the token-refresh path, not the retry loop
 - Exponential backoff with jitter — 1s, 2s, 4s plus a random offset so the whole fleet does not stampede the recovering server; honor \`Retry-After\` on 429/503
@@ -3158,8 +3249,8 @@ Header(offset = { scrollState.value })
     difficulty: 'H',
     star: false,
     section: 'Networking & Data',
-    title: 'The backend keeps evolving its JSON — how do you keep the Android client from crashing on new fields, and roll API changes out safely?',
-    tags: [ 'networking', 'serialization', 'retrofit', 'api' ],
+    title: 'How do you keep the app from crashing when the backend JSON changes?',
+    tags: [ 'networking', 'serialization', 'retrofit', 'api', 'truecaller' ],
     related: [ 'tech-18', 'tech-100', 'tech-142' ],
     keyPoints: `- Assume old APKs live forever: a client shipped six months ago cannot be force-updated, so parsing must be a tolerant reader
 - Unknown fields: kotlinx \`Json { ignoreUnknownKeys = true }\`; Gson and Moshi ignore them by default; Jackson needs \`FAIL_ON_UNKNOWN_PROPERTIES\` off or \`@JsonIgnoreProperties(ignoreUnknown = true)\`
@@ -3172,6 +3263,9 @@ Header(offset = { scrollState.value })
     answer: `- Turn on tolerant parsing (\`ignoreUnknownKeys\`) and give enums/sealed discriminators a fallback branch — unknown values must never crash an old client
 - Field additions are safe; renames, type changes, removals are breaking: deprecation windows, version headers, tolerant client ships first
 - Enforce the contract with generated models and CI schema-compat tests, and alert on deserialization errors like crashes`,
+    followUp: `**Follow-up:** How do you roll API changes out safely while the backend keeps evolving its JSON?
+
+**Asked as: The backend keeps evolving its JSON — how do you keep the Android client from crashing on new fields, and roll API changes out safely?**`,
     redFlags: `- Every DTO field non-nullable with no default — one new server enum value crashes old clients
 - Believes client and server deploy together, or that \`ignoreUnknownKeys\` alone also covers enum and discriminator breaks`,
   },
@@ -3209,7 +3303,7 @@ Header(offset = { scrollState.value })
     star: false,
     section: 'Concurrency',
     title: 'What is the main thread, and why must UI work stay on it?',
-    tags: [ 'concurrency', 'main-thread', 'ui', 'basics' ],
+    tags: [ 'concurrency', 'main-thread', 'ui', 'basics', 'truecaller' ],
     related: [ 'tech-15', 'tech-88', 'tech-9' ],
     keyPoints: `- Every Android app starts one main thread running a \`Looper\` + \`MessageQueue\`: input events, drawing callbacks, and \`Activity\`/\`Fragment\` lifecycle callbacks all execute as messages on it
 - The widget toolkit is not thread-safe: \`View\` mutation is allowed only from the thread that created the hierarchy; violating it throws \`CalledFromWrongThreadException\` from \`ViewRootImpl.checkThread()\`
@@ -3308,7 +3402,7 @@ Header(offset = { scrollState.value })
     star: true,
     section: 'Architecture',
     title: 'MVVM vs MVI — what\'s the architectural difference?',
-    tags: [ 'architecture', 'mvvm', 'mvi', 'notion', 'walmart', 'state', 'palo-alto' ],
+    tags: [ 'architecture', 'mvvm', 'mvi', 'notion', 'walmart', 'state', 'palo-alto', 'truecaller' ],
     related: [ 'tech-151', 'tech-45', 'tech-46', 'tech-102', 'tech-132' ],
     keyPoints: `- MVVM: the View observes several independent streams exposed by the ViewModel — one \`StateFlow\`/\`LiveData\` per piece of state; the screen's overall state is implicit, assembled from N separate emissions
 - MVI: the View observes a single immutable \`State\` object per screen; every user action is modeled as an \`Intent\`, run through a pure reducer, producing the next \`State\` — strictly unidirectional
@@ -3341,8 +3435,8 @@ Header(offset = { scrollState.value })
     difficulty: 'H',
     star: true,
     section: 'Concurrency',
-    title: '`supervisorScope` vs `coroutineScope`: how do you choose fail-fast vs independent failure for parallel work, and where do exceptions surface?',
-    tags: [ 'coroutines', 'concurrency', 'supervisorscope', 'exceptions', 'walmart', 'notion', 'palo-alto' ],
+    title: '`supervisorScope` vs `coroutineScope`: when do you use each?',
+    tags: [ 'coroutines', 'concurrency', 'supervisorscope', 'exceptions', 'walmart', 'notion', 'palo-alto', 'truecaller' ],
     related: [ 'tech-17', 'tech-77', 'tech-112', 'ds-46' ],
     keyPoints: `- Default structured concurrency uses a regular \`Job\`: any child's unhandled exception cancels its parent, and a cancelled parent cancels every other child — one failure takes the whole subtree down. \`coroutineScope { }\` is that **fail-fast** shape: right when the results are jointly required (load profile *and* permissions, or nothing).
 - \`supervisorScope { ... }\` (or a coroutine with a \`SupervisorJob\`) breaks upward propagation: a child failing does not cancel the supervisor or its siblings, so each direct child fails independently — right when the parts are independent (price + stock + promo widgets).
@@ -3369,7 +3463,9 @@ suspend inline fun <T> runCatchingNonCancel(block: () -> T): T? =
 - Downward cancellation is unaffected — cancelling the supervisor (or its parent) still cancels its children
 - Handle errors where they surface (handler or try/catch per \`launch\`, try/catch at \`.await()\`), and always rethrow \`CancellationException\``,
     followUp: `**Follow-up:** You \`launch\` a child inside \`supervisorScope\` and it throws, with no \`CoroutineExceptionHandler\` installed anywhere. What happens?
-> The failure is not propagated to the parent, so it goes to the child's own handler or, with none, to the thread's uncaught-exception handler — which crashes an Android app. Supervision stops sibling cancellation; it does not catch anything.`,
+> The failure is not propagated to the parent, so it goes to the child's own handler or, with none, to the thread's uncaught-exception handler — which crashes an Android app. Supervision stops sibling cancellation; it does not catch anything.
+
+**Follow-up:** Where do exceptions surface in each, and how do you choose fail-fast vs independent failure for parallel work?`,
     redFlags: `- Believes \`supervisorScope\` swallows exceptions automatically, with nothing more to do
 - Thinks supervision also blocks downward cancellation from a cancelled parent
 - Wraps independent parallel calls in \`coroutineScope\`, so one failed widget blanks the whole screen
@@ -3552,7 +3648,7 @@ suspend inline fun <T> runCatchingNonCancel(block: () -> T): T? =
     difficulty: 'H',
     star: true,
     section: 'Architecture',
-    title: 'How does Dagger work internally (component graph, codegen)?',
+    title: 'How does Dagger work internally?',
     tags: [ 'dagger', 'dependency-injection', 'internals', 'notion' ],
     related: [ 'tech-25', 'tech-156' ],
     keyPoints: `- Dagger is an annotation processor, not a reflection-based framework: at compile time it reads \`@Module\`, \`@Component\`, \`@Inject\`, \`@Provides\`/\`@Binds\` annotations and generates plain Java/Kotlin source implementing the wiring — there is no runtime graph traversal or reflection cost
@@ -3566,7 +3662,9 @@ suspend inline fun <T> runCatchingNonCancel(block: () -> T): T? =
 - When a Dagger build error appears, read it as a graph proof failure — fix the binding, don't suppress
 - Treat Hilt as Dagger with a pre-agreed component tree, not a different technology`,
     followUp: `**Follow-up:** How do you get a value that only exists at runtime (the \`Application\`, a config object) into a Dagger graph?
-> Declare it as an \`@BindsInstance\` parameter on the component's \`@Component.Factory\` (or \`Builder\`). The instance becomes a graph node without any module or \`@Provides\` method — this is how Hilt exposes the \`Application\` and \`@ApplicationContext\`.`,
+> Declare it as an \`@BindsInstance\` parameter on the component's \`@Component.Factory\` (or \`Builder\`). The instance becomes a graph node without any module or \`@Provides\` method — this is how Hilt exposes the \`Application\` and \`@ApplicationContext\`.
+
+**Follow-up:** What does Dagger's codegen produce for each component, and how is the graph built?`,
     redFlags: `- Thinks Dagger works via runtime reflection like some older DI frameworks
 - Works around a missing-binding error by making the dependency nullable or fetching it manually`,
   },
@@ -3678,7 +3776,7 @@ suspend inline fun <T> runCatchingNonCancel(block: () -> T): T? =
     difficulty: 'H',
     star: true,
     section: 'Architecture',
-    title: 'How would you build a minimal dependency-injection container from scratch? What does Dagger/Hilt automate that you\'d have to do by hand?',
+    title: 'How would you build a minimal DI container?',
     tags: [ 'di', 'dagger', 'internals', 'notion' ],
     related: [ 'tech-25', 'tech-168' ],
     keyPoints: `- Core data structure: a registry (\`Map<KClass<*>, () -> Any>\`) mapping a requested type to a provider function that knows how to construct it
@@ -3690,7 +3788,9 @@ suspend inline fun <T> runCatchingNonCancel(block: () -> T): T? =
 - A hand-rolled container is fine for a small app or a test harness; its errors just arrive late
 - Reach for Dagger/Hilt when the graph is big enough that late cycle/missing-binding failures and manual registration hurt`,
     followUp: `**Follow-up:** Why does a hand-rolled reflection-based DI container tend to be slower at app startup than Dagger?
-> Reflection-based resolution (Koin's underlying mechanism before its recent compile-time mode) walks the dependency graph and does constructor lookups via reflection at first-use time — this cost is paid at runtime, often during cold start. Dagger's generated \`Factory\` classes are plain constructor calls the JIT/AOT compiler can inline, so the graph-walking cost is paid once, at compile time, not on every app launch.`,
+> Reflection-based resolution (Koin's underlying mechanism before its recent compile-time mode) walks the dependency graph and does constructor lookups via reflection at first-use time — this cost is paid at runtime, often during cold start. Dagger's generated \`Factory\` classes are plain constructor calls the JIT/AOT compiler can inline, so the graph-walking cost is paid once, at compile time, not on every app launch.
+
+**Follow-up:** What would you have to write from scratch, and what does Dagger or Hilt automate for you?`,
     redFlags: `- Thinks DI frameworks are magic rather than mechanical registry + resolution
 - Builds the container as a global mutable map that tests share and never reset`,
   },
@@ -3701,8 +3801,8 @@ suspend inline fun <T> runCatchingNonCancel(block: () -> T): T? =
     difficulty: 'M',
     star: false,
     section: 'Architecture',
-    title: 'How would you implement a minimal Observable/data-binding primitive from scratch — what LiveData and StateFlow are actually doing underneath?',
-    tags: [ 'architecture', 'internals', 'observer-pattern', 'notion' ],
+    title: 'How would you build a minimal observable from scratch?',
+    tags: [ 'architecture', 'internals', 'observer-pattern', 'notion', 'data-binding' ],
     related: [ 'tech-136', 'tech-138' ],
     keyPoints: `- Minimum viable shape: a value holder plus a mutable list of listener callbacks; \`setValue(x)\` stores the value and iterates the listener list invoking each with the new value
 - Subscription returns a handle (or the listener reference itself) so a caller can unsubscribe — without this you leak every subscriber for the observable's lifetime, the exact bug LiveData's lifecycle-awareness exists to prevent
@@ -3713,7 +3813,11 @@ suspend inline fun <T> runCatchingNonCancel(block: () -> T): T? =
 - Name the policies that matter in production: lifecycle gating, main-thread dispatch, equality de-duplication, thread safety
 - Use that model to predict behaviour (missed events, duplicate emissions) instead of memorising API rules`,
     followUp: `**Follow-up:** Why does LiveData enforce main-thread-only \`setValue()\`, while \`postValue()\` exists as an escape hatch?
-> LiveData dispatches to observers synchronously on whatever thread called \`setValue()\` — since observers are typically UI code, that must be the main thread. \`postValue()\` exists for background threads: it posts the value update to the main thread via a Handler rather than dispatching immediately, and multiple rapid \`postValue()\` calls before the main thread catches up coalesce to just the last value.`,
+> LiveData dispatches to observers synchronously on whatever thread called \`setValue()\` — since observers are typically UI code, that must be the main thread. \`postValue()\` exists for background threads: it posts the value update to the main thread via a Handler rather than dispatching immediately, and multiple rapid \`postValue()\` calls before the main thread catches up coalesce to just the last value.
+
+**Follow-up:** What are LiveData and StateFlow actually doing underneath, as a data-binding primitive?
+
+**Asked as: How would you implement a minimal Observable/data-binding primitive from scratch — what LiveData and StateFlow are actually doing underneath?**`,
     redFlags: `- Describes LiveData/StateFlow only by their public API, with no model of what's happening inside \`setValue\`
 - Implements the listener list with a plain \`ArrayList\` and hits \`ConcurrentModificationException\` when a listener unsubscribes during dispatch`,
   },
@@ -3724,7 +3828,7 @@ suspend inline fun <T> runCatchingNonCancel(block: () -> T): T? =
     difficulty: 'M',
     star: false,
     section: 'Performance & Security',
-    title: '`SparseArray` vs `HashMap<Integer, V>` — when does the Android-specific collection actually win, and when is it a premature micro-optimization?',
+    title: '`SparseArray` vs `HashMap`: when does `SparseArray` win?',
     tags: [ 'performance', 'collections', 'memory', 'notion' ],
     related: [ 'tech-119', 'ds-10' ],
     keyPoints: `- \`HashMap<Integer, V>\` autoboxes every \`int\` key to an \`Integer\` object — each key is a separate heap allocation, plus hash-bucket overhead (array of buckets, linked/tree nodes for collisions)
@@ -3737,7 +3841,11 @@ suspend inline fun <T> runCatchingNonCancel(block: () -> T): T? =
 - It wins on memory for small-to-medium int-keyed collections; it loses on both lookup (log n vs O(1)) and insertion (O(n) array shift vs O(1) bucket insert) at scale
 - Right call for a few hundred-to-low-thousands entries under memory pressure; wrong call as a default replacement for HashMap in a hot, large, or insert-heavy path`,
     followUp: `**Follow-up:** Would you reach for SparseArray in a hot path processing tens of thousands of entries per frame?
-> No — the O(log n) binary-search lookup and O(n) insertion cost lose to HashMap's O(1) average case at that scale, even accounting for boxing overhead. SparseArray is a small/medium-collection memory optimization, not a general HashMap replacement; using it as a default "because it's Android-native" without measuring is the premature-optimization trap.`,
+> No — the O(log n) binary-search lookup and O(n) insertion cost lose to HashMap's O(1) average case at that scale, even accounting for boxing overhead. SparseArray is a small/medium-collection memory optimization, not a general HashMap replacement; using it as a default "because it's Android-native" without measuring is the premature-optimization trap.
+
+**Follow-up:** When is choosing \`SparseArray\` a premature micro-optimization?
+
+**Asked as: \`SparseArray\` vs \`HashMap<Integer, V>\` — when does the Android-specific collection actually win, and when is it a premature micro-optimization?**`,
     redFlags: `- Recommends \`SparseArray\` universally "because it's more efficient" without naming the actual tradeoff (memory vs lookup speed)`,
   },
   {
@@ -3747,7 +3855,7 @@ suspend inline fun <T> runCatchingNonCancel(block: () -> T): T? =
     difficulty: 'H',
     star: true,
     section: 'Performance & Security',
-    title: 'Walk through Android\'s memory model: what lives on the stack vs the heap, and how does ART\'s generational GC actually work?',
+    title: 'How does Android\'s memory model and garbage collection work?',
     tags: [ 'memory', 'gc', 'art', 'internals', 'notion' ],
     related: [ 'tech-119' ],
     keyPoints: `- Stack: one per thread, holds primitive local variables and object *references* (not the objects themselves) plus the call frame (return address, method parameters) — freed automatically when a method returns, no GC involvement, extremely cheap
@@ -3761,7 +3869,9 @@ suspend inline fun <T> runCatchingNonCancel(block: () -> T): T? =
 - Treat long-lived caches as old-gen citizens: size them deliberately and clear them on memory pressure
 - For bitmap-heavy OOMs, profile native memory as well as the Java heap`,
     followUp: `**Follow-up:** Why can an app OOM even when \`Runtime.getRuntime().freeMemory()\` shows headroom?
-> \`freeMemory()\` reports free space within the current Java heap allocation, not the hard per-app heap ceiling (\`getMemoryClass()\`) nor native heap usage. A large native allocation (bitmap pixel data since Oreo, or a native library leak) can exhaust the process's actual memory budget while the Java heap itself still looks fine — this is exactly why bitmap-heavy OOMs need the native heap profiler, not just a Java heap dump.`,
+> \`freeMemory()\` reports free space within the current Java heap allocation, not the hard per-app heap ceiling (\`getMemoryClass()\`) nor native heap usage. A large native allocation (bitmap pixel data since Oreo, or a native library leak) can exhaust the process's actual memory budget while the Java heap itself still looks fine — this is exactly why bitmap-heavy OOMs need the native heap profiler, not just a Java heap dump.
+
+**Asked as: Walk through Android's memory model: what lives on the stack vs the heap, and how does ART's generational GC actually work?**`,
     redFlags: `- Conflates "stack vs heap" with "AOT vs JIT" — they answer different questions (memory location vs execution strategy)
 - Allocates objects inside \`onDraw\` or \`onBindViewHolder\` and blames "the GC" for jank
 - Diagnoses bitmap OOMs purely from a Java heap dump`,
@@ -3773,7 +3883,7 @@ suspend inline fun <T> runCatchingNonCancel(block: () -> T): T? =
     difficulty: 'M',
     star: false,
     section: 'Architecture',
-    title: 'What is EventBus (pub/sub for Android)? Why has the pattern largely fallen out of favor in modern Kotlin codebases?',
+    title: 'Why has EventBus fallen out of favor?',
     tags: [ 'architecture', 'eventbus', 'notion' ],
     related: [ 'tech-136', 'tech-17' ],
     keyPoints: `- Core idea: a global singleton bus — components \`register()\` to receive events and \`post(event)\` to broadcast one, completely decoupling the publisher from any knowledge of who's listening (unlike a direct callback/interface reference)
@@ -3786,7 +3896,9 @@ suspend inline fun <T> runCatchingNonCancel(block: () -> T): T? =
 - For one-off events use a scoped \`SharedFlow\`/\`Channel\`; for state use \`StateFlow\` — both have an owner you can find
 - When migrating legacy EventBus code, replace one event type at a time behind a small interface`,
     followUp: `**Follow-up:** What's the specific leak EventBus caused that \`SharedFlow\` collected in \`lifecycleScope\` avoids by construction?
-> A \`Fragment\`/\`Activity\` calling \`EventBus.getDefault().register(this)\` in \`onStart()\` but never \`unregister()\` in the matching \`onStop()\` (or crashing before reaching it) keeps that Fragment/Activity referenced by the bus's internal subscriber map for the app's lifetime — a classic static-reference leak. \`lifecycleScope.launch { flow.collect { ... } }\` ties collection to the lifecycle automatically; when the scope is cancelled, the collector — and any reference it held — is released with it, no manual unregister step to forget.`,
+> A \`Fragment\`/\`Activity\` calling \`EventBus.getDefault().register(this)\` in \`onStart()\` but never \`unregister()\` in the matching \`onStop()\` (or crashing before reaching it) keeps that Fragment/Activity referenced by the bus's internal subscriber map for the app's lifetime — a classic static-reference leak. \`lifecycleScope.launch { flow.collect { ... } }\` ties collection to the lifecycle automatically; when the scope is cancelled, the collector — and any reference it held — is released with it, no manual unregister step to forget.
+
+**Follow-up:** Why has the pattern largely fallen out of favor, and what replaces it in Kotlin codebases?`,
     redFlags: `- Recommends EventBus for new code without acknowledging the SharedFlow/Channel alternative
 - Registers in \`onStart\` and unregisters in \`onDestroy\` — mismatched callbacks that deliver events to a stopped screen
 - Can't articulate why "totally decoupled" data flow is a debugging liability, not purely a feature`,
@@ -3798,7 +3910,7 @@ suspend inline fun <T> runCatchingNonCancel(block: () -> T): T? =
     difficulty: 'H',
     star: true,
     section: 'Performance & Security',
-    title: 'What security risks does `WebView` introduce, and how do you mitigate them — specifically `addJavascriptInterface`?',
+    title: 'What security risks does `WebView` introduce?',
     tags: [ 'webview', 'security', 'notion' ],
     related: [ 'tech-164', 'tech-171' ],
     keyPoints: `- \`addJavascriptInterface(obj, name)\` exposes a Kotlin/Java object's \`@JavascriptInterface\`-annotated methods directly to any JavaScript running inside the WebView — if that WebView ever loads untrusted or attacker-influenced content, the attacker's JS can call your native code
@@ -3823,7 +3935,7 @@ suspend inline fun <T> runCatchingNonCancel(block: () -> T): T? =
     difficulty: 'M',
     star: true,
     section: 'Patterns & Principles',
-    title: 'How does the Builder pattern show up in Android SDK classes, and when would you write your own?',
+    title: 'Where does the Builder pattern appear in Android?',
     tags: [ 'design-patterns', 'creational', 'android-sdk', 'palo-alto' ],
     related: [ 'tech-182', 'tech-183', 'tech-184' ],
     keyPoints: `- **Android SDK Builders you use daily:** \`AlertDialog.Builder\`, \`NotificationCompat.Builder\`, \`Retrofit.Builder\`, \`RoomDatabase.Builder\`, \`OkHttpClient.Builder\`, \`WorkRequest.Builder\` — all share the same fluent API shape: optional setters return \`this\`, required params go in the constructor or a \`build()\` method
@@ -3838,7 +3950,9 @@ suspend inline fun <T> runCatchingNonCancel(block: () -> T): T? =
 - Keep the built object immutable and validate everything in \`build()\`
 - Recognise SDK Builders as the reason those APIs stay source-compatible as options grow`,
     followUp: `**Follow-up:** Why doesn’t \`AlertDialog\` just use a constructor with default arguments instead of a Builder?
-> Because \`AlertDialog\` has ~15 optional configuration knobs (title, message, icon, buttons, list items, custom view, cancelable, onDismissListener, etc.). A constructor with 15 default args is unreadable at the call site — \`new AlertDialog(ctx, null, null, "Hi", null, null, true, ...)\` — and you can’t validate combinations (e.g. single-choice list + custom view is invalid). Builder groups related config, validates in \`build()\`, and reads fluently.`,
+> Because \`AlertDialog\` has ~15 optional configuration knobs (title, message, icon, buttons, list items, custom view, cancelable, onDismissListener, etc.). A constructor with 15 default args is unreadable at the call site — \`new AlertDialog(ctx, null, null, "Hi", null, null, true, ...)\` — and you can’t validate combinations (e.g. single-choice list + custom view is invalid). Builder groups related config, validates in \`build()\`, and reads fluently.
+
+**Follow-up:** Which Android SDK classes show the Builder pattern, and when would you write your own?`,
     redFlags: `- Thinks Builder is "just for Java" — Kotlin codebases still use it for complex construction (Retrofit, Room, OkHttp are Kotlin-first)
 - Creates a Builder for a class with 2-3 parameters — just use default args
 - Makes Builder methods not return \`this\`, breaking fluent chaining
@@ -3851,7 +3965,7 @@ suspend inline fun <T> runCatchingNonCancel(block: () -> T): T? =
     difficulty: 'M',
     star: true,
     section: 'Patterns & Principles',
-    title: 'Where does the Factory pattern appear in Android, and how does `ViewModelProvider.Factory` differ from a simple factory function?',
+    title: 'Where does the Factory pattern appear in Android?',
     tags: [ 'design-patterns', 'creational', 'android-sdk', 'viewmodel', 'palo-alto' ],
     related: [ 'tech-181', 'tech-183', 'tech-25' ],
     keyPoints: `- **Android SDK factories you interact with:** \`Fragment.instantiate()\` (legacy), \`FragmentFactory\` (since API 28), \`ViewModelProvider.Factory\`, \`RecyclerView.Adapter\` (creates \`ViewHolder\`s), \`ContentProvider\` (creates \`Cursor\`s), \`PagerAdapter\` (creates pages)
@@ -3863,7 +3977,9 @@ suspend inline fun <T> runCatchingNonCancel(block: () -> T): T? =
 - When you do, build on \`CreationExtras\` (or assisted injection) so \`SavedStateHandle\` keeps working
 - Use \`FragmentFactory\` whenever a Fragment needs constructor dependencies`,
     followUp: `**Follow-up:** Why can’t Hilt just inject the \`userId\` directly into the ViewModel constructor?
-> Because \`userId\` is a runtime value from a navigation argument or intent extra — it doesn’t exist at the composition root where Hilt builds the object graph. The Factory pattern lets you split: Hilt provides the long-lived dependencies (repositories, use cases) at graph-creation time, and the Factory adds the short-lived runtime args at ViewModel-creation time.`,
+> Because \`userId\` is a runtime value from a navigation argument or intent extra — it doesn’t exist at the composition root where Hilt builds the object graph. The Factory pattern lets you split: Hilt provides the long-lived dependencies (repositories, use cases) at graph-creation time, and the Factory adds the short-lived runtime args at ViewModel-creation time.
+
+**Follow-up:** How does \`ViewModelProvider.Factory\` differ from a simple factory function?`,
     redFlags: `- Implements \`ViewModelProvider.Factory\` but ignores \`CreationExtras\`, breaking SavedStateHandle and defaultArgs
 - Uses a factory function \`() -> MyViewModel\` for a VM that needs \`SavedStateHandle\` — crashes on process death/recreation
 - Passes Fragment constructor arguments directly instead of through \`FragmentFactory\` or arguments, crashing on recreation`,
@@ -3875,7 +3991,7 @@ suspend inline fun <T> runCatchingNonCancel(block: () -> T): T? =
     difficulty: 'M',
     star: true,
     section: 'Patterns & Principles',
-    title: 'How does the Decorator pattern appear in Android — `ContextWrapper`, streams, and `RecyclerView.ItemDecoration`?',
+    title: 'Where does the Decorator pattern appear in Android?',
     tags: [ 'design-patterns', 'structural', 'android-sdk', 'palo-alto' ],
     related: [ 'tech-182', 'tech-184', 'tech-185' ],
     keyPoints: `- **\`ContextWrapper\` (the classic Decorator):** wraps a base \`Context\` and delegates all calls to it, allowing you to override specific behaviors (\`getResources()\`, \`getTheme()\`, \`getPackageName()\`) without subclassing \`ContextImpl\`. Used by \`ContextThemeWrapper\` (theming), \`Activity\` (adds window/token), \`Service\`, \`Application\` — every Android component is a decorated Context
@@ -3900,7 +4016,7 @@ suspend inline fun <T> runCatchingNonCancel(block: () -> T): T? =
     difficulty: 'M',
     star: true,
     section: 'Patterns & Principles',
-    title: 'What is the Adapter pattern in Android — `ListAdapter`, `CursorAdapter`, `ArrayAdapter`, and `RecyclerView.Adapter`?',
+    title: 'Where does the Adapter pattern appear in Android?',
     tags: [ 'design-patterns', 'structural', 'android-sdk', 'recyclerview' ],
     related: [ 'tech-183', 'tech-185', 'tech-8' ],
     keyPoints: `- **\`RecyclerView.Adapter\` IS the Adapter pattern:** it adapts a data source (List, Cursor, Flow, PagingSource) to the \`RecyclerView\`’s ViewHolder protocol (\`onCreateViewHolder\`, \`onBindViewHolder\`, \`getItemCount\`). The RecyclerView doesn’t know about your data model — it only knows \`ViewHolder\` and positions
@@ -3926,7 +4042,7 @@ suspend inline fun <T> runCatchingNonCancel(block: () -> T): T? =
     difficulty: 'M',
     star: true,
     section: 'Patterns & Principles',
-    title: 'Where do Singletons actually appear in Android, and why is DI (Hilt/Koin) preferred over rolling your own?',
+    title: 'Why is DI preferred over hand-rolled Singletons in Android?',
     tags: [ 'design-patterns', 'creational', 'android-sdk', 'di', 'palo-alto', 'thread-safety' ],
     related: [ 'tech-184', 'tech-186', 'tech-175', 'tech-99', 'ds-47' ],
     keyPoints: `- **Framework Singletons you use daily:** \`Application\` subclass (process-global), \`ProcessLifecycleOwner.get()\`, \`WorkManager.getInstance(context)\`, \`MediaController.getInstance()\`, \`FirebaseAnalytics.getInstance()\`, \`Crashlytics.getInstance()\` — these are *true* Singletons enforced by the framework/process lifecycle
@@ -3949,7 +4065,9 @@ suspend inline fun <T> runCatchingNonCancel(block: () -> T): T? =
 > You get two \`RoomDatabase\` instances with separate connection pools and separate invalidation trackers: a write through one does not notify \`Flow\`/\`LiveData\` queries observing the other, so the UI goes stale, and concurrent writers can hit \`SQLITE_BUSY\`. That is why the database is provided once, as a \`@Singleton\` binding in \`SingletonComponent\` — the DI graph, not a static field, guarantees one instance.
 
 **Follow-up:** Write a thread-safe singleton in Java.
-> Private constructor plus the holder idiom: \`private static class Holder { static final Foo INSTANCE = new Foo(); } public static Foo getInstance() { return Holder.INSTANCE; }\`. The JVM initialises \`Holder\` lazily on first use and under a class-loading lock, so it is lazy and thread-safe with no \`synchronized\`. Double-checked locking also works, but only with a \`volatile\` field. In Kotlin, write \`object Foo\`.`,
+> Private constructor plus the holder idiom: \`private static class Holder { static final Foo INSTANCE = new Foo(); } public static Foo getInstance() { return Holder.INSTANCE; }\`. The JVM initialises \`Holder\` lazily on first use and under a class-loading lock, so it is lazy and thread-safe with no \`synchronized\`. Double-checked locking also works, but only with a \`volatile\` field. In Kotlin, write \`object Foo\`.
+
+**Follow-up:** Where do Singletons appear in Android, and what are the risks of rolling your own?`,
     redFlags: `- Writes \`class MySingleton { companion object { @Volatile private var INSTANCE: MySingleton? = null; fun getInstance() = INSTANCE ?: synchronized(this) { INSTANCE ?: MySingleton().also { INSTANCE = it } } } }\` in 2024 — just use \`object\` or DI
 - Keeps mutable state in a Kotlin \`object\` and then fights flaky tests that leak state into each other
 - Expects a singleton to be shared across the app's \`:remote\` processes
@@ -3962,8 +4080,8 @@ suspend inline fun <T> runCatchingNonCancel(block: () -> T): T? =
     difficulty: 'M',
     star: true,
     section: 'Patterns & Principles',
-    title: 'Single Responsibility Principle in Android — splitting a God ViewModel into Repository, Mapper, Navigator, and UseCase',
-    tags: [ 'solid-principles', 'architecture', 'viewmodel' ],
+    title: 'How does the Single Responsibility Principle apply in Android?',
+    tags: [ 'solid-principles', 'architecture', 'viewmodel', 'god-viewmodel' ],
     related: [ 'tech-187', 'tech-188' ],
     keyPoints: `- **The Android SRP violation:** a \`UserProfileViewModel\` that:
   1. Calls \`Retrofit\` to fetch user data (networking)
@@ -3987,7 +4105,9 @@ suspend inline fun <T> runCatchingNonCancel(block: () -> T): T? =
 - Split along those axes and leave the ViewModel as the thin state holder that wires them together
 - Stop splitting when a class has one reason to change — "Manager" or "And" in a name is the cue to look again`,
     followUp: `**Follow-up:** Where does the \`UserMapper\` live — in the Repository, the UseCase, or its own module?
-> In its own module (or package) — the Mapper is a pure function (DTO → Domain) with no dependencies. It’s used by the Repository (when converting network response) AND by the UseCase (when converting cached DB entity). If it lives inside Repository, the UseCase can’t reuse it without depending on Repository. If it’s separate, both depend on the pure Mapper — clean dependency direction.`,
+> In its own module (or package) — the Mapper is a pure function (DTO → Domain) with no dependencies. It’s used by the Repository (when converting network response) AND by the UseCase (when converting cached DB entity). If it lives inside Repository, the UseCase can’t reuse it without depending on Repository. If it’s separate, both depend on the pure Mapper — clean dependency direction.
+
+**Asked as: Single Responsibility Principle in Android — splitting a God ViewModel into Repository, Mapper, Navigator, and UseCase**`,
     redFlags: `- Keeps networking/DB logic in ViewModel “because it’s simpler” — survives rotation but leaks connections and duplicates work
 - Calls \`NavController.navigate()\` directly in ViewModel — couples ViewModel to navigation graph, untestable without a real NavController
 - Creates a “UserManager” that does everything — the “And” in the name is the smell
@@ -4000,7 +4120,7 @@ suspend inline fun <T> runCatchingNonCancel(block: () -> T): T? =
     difficulty: 'M',
     star: true,
     section: 'Patterns & Principles',
-    title: 'Open/Closed Principle in Android — sealed hierarchies for RecyclerView, plugin architectures, and feature modules',
+    title: 'How does the Open/Closed Principle apply in Android?',
     tags: [ 'solid-principles', 'architecture', 'recyclerview' ],
     related: [ 'tech-186', 'tech-188' ],
     keyPoints: `- **The Android OCP violation:** a \`RecyclerView.Adapter\` with a giant \`when (item.viewType) { TYPE_HEADER -> ...; TYPE_USER -> ...; TYPE_AD -> ... }\` in \`onBindViewHolder\`. Adding a 4th item type means:
@@ -4032,7 +4152,9 @@ class CompositeAdapter(private val delegates: List<ListItemAdapter<*>>) : Recycl
 - Make the extension point additive: one sealed subtype plus one delegate per variant, existing code untouched
 - Module and DI boundaries are the same idea at a larger scale: a new feature or tracker is a new module`,
     followUp: `**Follow-up:** What’s the runtime cost of the delegate-adapter approach vs a single Adapter with a when()?
-> Negligible. \`CompositeAdapter\` typically uses a \`Map<Int, ListItemAdapter<*>>\` keyed by \`viewType\` — \`onBindViewHolder\` does a map lookup (O(1)) and delegates. The \`when\` in a monolithic adapter is also O(1). The difference is compile-time safety: sealed class guarantees exhaustive handling; a \`when\` on an Int viewType can miss a case silently.`,
+> Negligible. \`CompositeAdapter\` typically uses a \`Map<Int, ListItemAdapter<*>>\` keyed by \`viewType\` — \`onBindViewHolder\` does a map lookup (O(1)) and delegates. The \`when\` in a monolithic adapter is also O(1). The difference is compile-time safety: sealed class guarantees exhaustive handling; a \`when\` on an Int viewType can miss a case silently.
+
+**Follow-up:** Where do sealed hierarchies fit in plugin architectures and feature modules?`,
     redFlags: `- Applies sealed hierarchy + delegates to a 2-item-type list that never changes — YAGNI
 - Creates a new interface for every tiny variation instead of using sealed classes
 - Thinks OCP means “never modify any class ever” — it means “extend without modifying *the code that changes frequently*”
@@ -4045,7 +4167,7 @@ class CompositeAdapter(private val delegates: List<ListItemAdapter<*>>) : Recycl
     difficulty: 'M',
     star: true,
     section: 'Patterns & Principles',
-    title: 'Liskov Substitution Principle in Android — Repository test doubles, behavioural contracts like main-safety, and ViewModel fakes',
+    title: 'How does the Liskov Substitution Principle apply in Android?',
     tags: [ 'solid-principles', 'architecture', 'testing' ],
     related: [ 'tech-187', 'tech-189', 'tech-61' ],
     keyPoints: `- **LSP in plain terms:** if code works with a \`UserRepository\` interface, it must work identically with \`FakeUserRepository\` (test), \`OfflineUserRepository\` (offline mode), and \`RealUserRepository\` (production). No “but the fake throws on this method”
@@ -4068,7 +4190,9 @@ class FakeUserRepository : UserRepository {
 - Write the contract down once as a shared test suite and run every implementation, fakes included, through it
 - Prefer interface + DI composition over deep \`Base*\` class hierarchies; there is less inherited behaviour to break`,
     followUp: `**Follow-up:** Does a MockK \`mockk<UserRepository>()\` make a test double LSP-compliant for free?
-> No. A strict \`mockk<T>()\` throws \`MockKException\` on any call you haven't stubbed with \`every { }\`; only \`mockk<T>(relaxed = true)\` returns defaults (\`0\`, \`false\`, empty, or a nested relaxed mock). Neither encodes the real behavioural contract — a relaxed mock returning an empty user for every id is still not substitutable for the real repository. A hand-written fake, by contrast, stops compiling the moment the interface gains an abstract method, which is a useful forcing function.`,
+> No. A strict \`mockk<T>()\` throws \`MockKException\` on any call you haven't stubbed with \`every { }\`; only \`mockk<T>(relaxed = true)\` returns defaults (\`0\`, \`false\`, empty, or a nested relaxed mock). Neither encodes the real behavioural contract — a relaxed mock returning an empty user for every id is still not substitutable for the real repository. A hand-written fake, by contrast, stops compiling the moment the interface gains an abstract method, which is a useful forcing function.
+
+**Follow-up:** What behavioural contracts, such as main-safety and thread safety, must a fake honour?`,
     redFlags: `- Writes a \`FakeRepository\` that throws \`NotImplementedError\` on half the methods
 - Adds a new interface method with a default body and never checks what the fake now silently inherits
 - Uses \`abstract class BaseRepository\` with concrete methods — forces subclasses into an inheritance hierarchy that violates LSP when they override incorrectly
@@ -4081,7 +4205,7 @@ class FakeUserRepository : UserRepository {
     difficulty: 'M',
     star: true,
     section: 'Patterns & Principles',
-    title: 'Interface Segregation Principle in Android — fat callbacks vs focused lambdas, LifecycleObserver, and callback fragmentation',
+    title: 'How does the Interface Segregation Principle apply in Android?',
     tags: [ 'solid-principles', 'architecture', 'callbacks' ],
     related: [ 'tech-188', 'tech-190' ],
     keyPoints: `- **The Android ISP violation:** a fat callback interface
@@ -4127,7 +4251,7 @@ typealias OnProgress = (Int) -> Unit
     difficulty: 'M',
     star: true,
     section: 'Patterns & Principles',
-    title: 'Dependency Inversion Principle in Android — Hilt modules, Repository interfaces, and why ViewModels never construct Retrofit/Room',
+    title: 'How does the Dependency Inversion Principle apply in Android?',
     tags: [ 'solid-principles', 'architecture', 'di', 'hilt' ],
     related: [ 'tech-185', 'tech-189', 'tech-45' ],
     keyPoints: `- **The Android DIP violation:** a \`UserProfileViewModel\` that does \`private val retrofit = Retrofit.Builder()...build(); private val api = retrofit.create(ApiService::class.java)\` — the ViewModel (high-level policy) depends on Retrofit/OkHttp/Room (low-level details). Changing the network lib means changing the ViewModel
@@ -4160,7 +4284,9 @@ class UserProfileViewModel @Inject constructor(
 - Let the consumer own the interface and the data layer implement it; the module arrows then follow Clean Architecture's inward rule (tech-45)
 - Swapping fakes, offline or flavor-specific implementations without touching the ViewModel is the payoff`,
     followUp: `**Follow-up:** Which SOLID principle does Dependency Injection most directly serve?
-> Dependency Inversion — DI frameworks (Hilt, Koin) are mechanical tools for wiring abstractions to implementations at the composition root, but the principle itself is about depending on interfaces, which DI just automates. You can honour DIP with hand-written constructors and no framework at all.`,
+> Dependency Inversion — DI frameworks (Hilt, Koin) are mechanical tools for wiring abstractions to implementations at the composition root, but the principle itself is about depending on interfaces, which DI just automates. You can honour DIP with hand-written constructors and no framework at all.
+
+**Follow-up:** Why should ViewModels never construct Retrofit or Room, and what breaks when they do?`,
     redFlags: `- Passes \`Retrofit\`, \`RoomDatabase\`, \`OkHttpClient\`, \`SharedPreferences\` to a ViewModel constructor
 - Defines the Repository interface in the data module (backwards — interface belongs to the consumer/domain)
 - Uses \`@Inject\` constructor on ViewModel but the provided type is a concrete class, not an interface
@@ -4173,7 +4299,7 @@ class UserProfileViewModel @Inject constructor(
     difficulty: 'E',
     star: false,
     section: 'Kotlin',
-    title: 'What is the difference between a static member and an instance member? Can a "static class" be inherited, and how does Kotlin express static?',
+    title: 'How does Kotlin express static members?',
     tags: [ 'oop', 'static', 'companion-object', 'kotlin', 'java', 'palo-alto' ],
     related: [ 'tech-170', 'tech-185', 'tech-119' ],
     keyPoints: `- **Instance member**: one copy per object, reached through an instance (\`user.name\`); every object has its own value
@@ -4186,7 +4312,9 @@ class UserProfileViewModel @Inject constructor(
 - Kotlin has no \`static\`: use a \`companion object\` or \`object\` (\`@JvmStatic\` for Java callers)
 - Whether a "static class" can be inherited depends on the language: yes for a Java static nested class unless \`final\`, no for a C# \`static class\`; in Kotlin the parent must be \`open\``,
     followUp: `**Follow-up:** Why can a static method not use instance fields?
-> It is called on the class, so there is no object (no \`this\`) whose fields it could read. It would need an instance passed in as a parameter.`,
+> It is called on the class, so there is no object (no \`this\`) whose fields it could read. It would need an instance passed in as a parameter.
+
+**Follow-up:** What is the difference between a static member and an instance member in Kotlin?`,
     redFlags: `- Says static just means "accessible without an object" and never mentions the single shared copy
 - Answers "can a static class be inherited" without asking which language
 - Keeps mutable state in a \`companion object\` and ignores thread-safety and test leakage`,
@@ -4198,7 +4326,7 @@ class UserProfileViewModel @Inject constructor(
     difficulty: 'M',
     star: false,
     section: 'Kotlin',
-    title: 'Abstract class vs interface in Kotlin, and what is a "virtual" method? What happens if a subclass does not implement every abstract member?',
+    title: 'Abstract class vs interface in Kotlin: what is the difference?',
     tags: [ 'oop', 'abstract-class', 'interface', 'dynamic-dispatch', 'kotlin', 'palo-alto' ],
     related: [ 'tech-170', 'tech-189', 'tech-193', 'tech-187' ],
     keyPoints: `- **Abstract class**: can hold state (fields, constructors) and mix implemented members with \`abstract\` ones; it cannot be instantiated and a class extends only one. It is not required to declare any abstract member
@@ -4211,7 +4339,9 @@ class UserProfileViewModel @Inject constructor(
 - "Virtual" means the override is picked by runtime type; Kotlin members are final unless marked \`open\`, \`abstract\` or \`override\`
 - A concrete subclass must implement every abstract member; otherwise it must be declared \`abstract\` too`,
     followUp: `**Follow-up:** My base class has four abstract functions and I only need two. What are my options?
-> Give the base members \`open\` default bodies, split the contract into smaller interfaces so each class implements only its own, or delegate with \`by\`. Leaving members unimplemented only compiles if the subclass is itself \`abstract\`.`,
+> Give the base members \`open\` default bodies, split the contract into smaller interfaces so each class implements only its own, or delegate with \`by\`. Leaving members unimplemented only compiles if the subclass is itself \`abstract\`.
+
+**Follow-up:** What happens if a subclass does not implement every abstract member?`,
     redFlags: `- Says an abstract class must have at least one abstract method
 - Says interfaces cannot contain any implementation (true only before Java 8, and for state)
 - Does not know Kotlin classes and members are \`final\` by default
@@ -4224,7 +4354,7 @@ class UserProfileViewModel @Inject constructor(
     difficulty: 'E',
     star: false,
     section: 'Kotlin',
-    title: 'What is polymorphism and how is it achieved? What is constructor overloading, and how does Kotlin reduce the need for it?',
+    title: 'What is polymorphism, and how does Kotlin achieve it?',
     tags: [ 'oop', 'polymorphism', 'constructors', 'kotlin', 'palo-alto' ],
     related: [ 'tech-192', 'tech-187', 'tech-181', 'tech-170' ],
     keyPoints: `- **Polymorphism**: one call, different behaviour depending on the object. **Subtype (runtime) polymorphism**: a \`Animal\` reference calls \`talk()\` and the \`Dog\` or \`Cat\` override runs, chosen by the object's actual type (dynamic dispatch). **Compile-time polymorphism**: overloading, where the compiler picks among same-named functions by their parameter types
@@ -4236,7 +4366,9 @@ class UserProfileViewModel @Inject constructor(
 - Achieve it with an \`open\` / \`abstract\` member or interface and \`override\` in each subtype
 - Constructor overloading is several constructors with different parameters; in Kotlin prefer default and named arguments, with \`@JvmOverloads\` for Java callers`,
     followUp: `**Follow-up:** Both \`speak(a: Animal)\` and \`speak(d: Dog)\` exist. Which one runs for \`speak(animal)\` when \`animal\` is declared as \`Animal\` but holds a \`Dog\`?
-> The \`Animal\` overload. Overload resolution uses the declared type at compile time; only overridden members dispatch on the runtime type.`,
+> The \`Animal\` overload. Overload resolution uses the declared type at compile time; only overridden members dispatch on the runtime type.
+
+**Follow-up:** How is polymorphism achieved in Kotlin, and how does it reduce the need for constructor overloading?`,
     redFlags: `- Defines polymorphism only as "same name, different behaviour" with no runtime vs compile-time split
 - Mixes up overloading and overriding
 - Writes five overloaded constructors in Kotlin instead of default arguments`,
@@ -4248,7 +4380,7 @@ class UserProfileViewModel @Inject constructor(
     difficulty: 'M',
     star: true,
     section: 'Patterns & Principles',
-    title: 'What is the Strategy pattern, which category is it, and where does it appear in Android?',
+    title: 'Where does the Strategy pattern appear in Android?',
     tags: [ 'design-patterns', 'behavioral', 'strategy', 'kotlin', 'palo-alto' ],
     related: [ 'tech-185', 'tech-187', 'tech-181', 'tech-182', 'tech-183' ],
     keyPoints: `- **Strategy** is a **behavioural** pattern (not creational): define a family of interchangeable algorithms behind one interface, hold one in a context object, and swap it at runtime without changing the context
@@ -4261,7 +4393,9 @@ class UserProfileViewModel @Inject constructor(
 - In Kotlin a function type or lambda is often enough; use an interface when strategies have state
 - Android examples: \`Comparator\`, \`LayoutManager\`, \`Interpolator\`, \`CoroutineDispatcher\``,
     followUp: `**Follow-up:** How is Strategy different from State?
-> Both delegate to an interchangeable object. With Strategy the client picks the algorithm and it usually stays fixed; with State the object swaps its own behaviour as its state changes, and the states usually know the transitions between them.`,
+> Both delegate to an interchangeable object. With Strategy the client picks the algorithm and it usually stays fixed; with State the object swaps its own behaviour as its state changes, and the states usually know the transitions between them.
+
+**Asked as: What is the Strategy pattern, which category is it, and where does it appear in Android?**`,
     redFlags: `- Calls Strategy a creational pattern
 - Replaces the pattern with a growing \`when (type)\` inside the context
 - Builds an interface and three classes for something one lambda would express`,
@@ -4273,7 +4407,7 @@ class UserProfileViewModel @Inject constructor(
     difficulty: 'M',
     star: true,
     section: 'Android Core',
-    title: 'What is the difference between an Intent and a PendingIntent? What do FLAG_IMMUTABLE and FLAG_MUTABLE change?',
+    title: 'Intent vs PendingIntent: what is the difference?',
     tags: [ 'intents', 'pendingintent', 'security', 'android-components', 'palo-alto' ],
     related: [ 'tech-69', 'tech-70', 'tech-33' ],
     keyPoints: `- **Intent**: a message describing an operation (action, data, target component) that *you* run now with \`startActivity\`, \`startService\` or \`sendBroadcast\`
@@ -4374,7 +4508,7 @@ fun sound(animal: Animal) {
     difficulty: 'H',
     star: true,
     section: 'Jetpack',
-    title: 'What is Compose strong skipping mode (default since Kotlin 2.0.20), and what changes about stability and lambdas?',
+    title: 'What is Compose strong skipping mode?',
     tags: [ 'compose', 'recomposition', 'stability', 'strong-skipping', 'performance' ],
     related: [ 'tech-108', 'tech-120', 'tech-138', 'tech-197' ],
     keyPoints: `- **Before**: a restartable composable was skippable only if **every** parameter was stable. One \`List<Item>\` or a class from a non-Compose module made it re-run whenever its parent did.
@@ -4400,7 +4534,9 @@ Cart(items = state.items.filter { it.inStock }, onRemove = { vm.remove(it) })
 - Lambdas inside composables are auto-remembered by their captures, so manual \`remember\` around lambdas is mostly unnecessary
 - Stability still matters for values re-created each composition, and in-place mutation now silently skips updates`,
     followUp: `**Follow-up:** Does strong skipping mean you can stop caring about \`@Immutable\` and immutable collections?
-> No. It removes the "one unstable param disables skipping" cliff, but identity only matches when the same instance is passed. Anything mapped or filtered during composition is new every time; a stable type with \`equals\` is what lets those skip.`,
+> No. It removes the "one unstable param disables skipping" cliff, but identity only matches when the same instance is passed. Anything mapped or filtered during composition is new every time; a stable type with \`equals\` is what lets those skip.
+
+**Asked as: What is Compose strong skipping mode (default since Kotlin 2.0.20), and what changes about stability and lambdas?**`,
     redFlags: `- Still claims "an unstable \`List\` parameter makes a composable non-skippable" for a Kotlin 2.0.20+ project
 - Mutates a list in place and passes the same reference, expecting the child to update
 - Wraps every lambda in \`remember\` without knowing the compiler already memoizes it`,
@@ -4412,7 +4548,7 @@ Cart(items = state.items.filter { it.inStock }, onRemove = { vm.remove(it) })
     difficulty: 'M',
     star: true,
     section: 'Android Core',
-    title: 'Targeting SDK 35 enforces edge-to-edge. What breaks, and how do you handle window insets correctly in Compose and Views?',
+    title: 'How do you handle edge-to-edge and window insets on SDK 35?',
     tags: [ 'edge-to-edge', 'insets', 'compose', 'targetsdk', 'android-15', 'ui' ],
     related: [ 'tech-64', 'tech-200', 'tech-205', 'tech-104' ],
     keyPoints: `- **The change**: on Android 15+, an app targeting SDK 35 is drawn edge-to-edge by default — content goes behind the status bar, navigation bar and display cutout. \`window.statusBarColor\` / \`navigationBarColor\` are deprecated and have no effect; the gesture bar is transparent and 3-button navigation gets a translucent scrim.
@@ -4441,7 +4577,9 @@ override fun onCreate(savedInstanceState: Bundle?) {
 - Call \`enableEdgeToEdge()\` and handle insets deliberately: \`Scaffold\` \`innerPadding\`, \`safeDrawingPadding()\`, \`imePadding()\`, or \`setOnApplyWindowInsetsListener\` in Views
 - Lists take insets as \`contentPadding\` so content scrolls under the bar but stays reachable`,
     followUp: `**Follow-up:** Why apply the navigation-bar inset as \`contentPadding\` on a \`LazyColumn\` instead of padding the list itself?
-> Padding the list shrinks its viewport, so content stops above the bar and the edge-to-edge look is lost. \`contentPadding\` keeps the viewport full-height (items scroll behind the translucent bar) while letting the last item scroll fully into view.`,
+> Padding the list shrinks its viewport, so content stops above the bar and the edge-to-edge look is lost. \`contentPadding\` keeps the viewport full-height (items scroll behind the translucent bar) while letting the last item scroll fully into view.
+
+**Follow-up:** What breaks once an app targeting SDK 35 enforces edge-to-edge, and how do you apply window insets correctly?`,
     redFlags: `- Ships the \`windowOptOutEdgeToEdgeEnforcement\` opt-out as the fix
 - Hard-codes a 24dp status-bar height instead of reading insets
 - Pads both a parent and a child with the same insets, doubling the gap`,
@@ -4490,7 +4628,7 @@ PredictiveBackHandler(enabled = drawerOpen) { progress ->
     difficulty: 'M',
     star: true,
     section: 'Android Core',
-    title: 'Foreground service types: what does Android 14+ require, and when should work not be a foreground service at all?',
+    title: 'When must you use a foreground service, and which type?',
     tags: [ 'foreground-service', 'services', 'background-work', 'android-14', 'android-15', 'targetsdk' ],
     related: [ 'tech-30', 'tech-32', 'tech-31', 'tech-205' ],
     keyPoints: `- **Requirement (targetSdk 34+)**: every foreground service declares at least one \`android:foregroundServiceType\` in the manifest and passes matching types to \`startForeground()\`. Missing type → \`MissingForegroundServiceTypeException\`.
@@ -4514,7 +4652,9 @@ ServiceCompat.startForeground(
 - \`shortService\` is time-limited (~3 min); Android 15 caps \`dataSync\` at 6h per day and blocks several types from \`BOOT_COMPLETED\`
 - Prefer WorkManager or user-initiated data transfer jobs; a foreground service is for ongoing, user-visible work`,
     followUp: `**Follow-up:** A sync service used to run as an untyped foreground service. What do you migrate it to?
-> If it is deferrable, a WorkManager worker with constraints. If the user started a large transfer, a user-initiated data transfer job. Only if it must run continuously and visibly does it stay a \`dataSync\` foreground service — and then it must handle the Android 15 timeout.`,
+> If it is deferrable, a WorkManager worker with constraints. If the user started a large transfer, a user-initiated data transfer job. Only if it must run continuously and visibly does it stay a \`dataSync\` foreground service — and then it must handle the Android 15 timeout.
+
+**Asked as: Foreground service types: what does Android 14+ require, and when should work not be a foreground service at all?**`,
     redFlags: `- Declares \`specialUse\` or several types "just in case"
 - Starts a foreground service from the background and is surprised by \`ForegroundServiceStartNotAllowedException\`
 - Uses a foreground service for work WorkManager would schedule more cheaply`,
@@ -4568,8 +4708,8 @@ suspend fun signIn(activity: Activity, requestJson: String) {
     difficulty: 'H',
     star: false,
     section: 'Engineering',
-    title: 'How do you structure Gradle build logic for a large multi-module app — convention plugins in `build-logic`, version catalogs, and configuration-cache-safe scripts?',
-    tags: [ 'gradle', 'build', 'convention-plugins', 'modularization', 'configuration-cache' ],
+    title: 'How do you structure Gradle build logic for a large app?',
+    tags: [ 'gradle', 'build', 'convention-plugins', 'modularization', 'configuration-cache', 'version-catalogs', 'multi-module' ],
     related: [ 'tech-60', 'tech-106', 'tech-102', 'tech-197' ],
     keyPoints: `- **Problem**: with 50+ modules, copy-pasted \`android { }\` blocks drift (different \`compileSdk\`, Java target, lint settings), and a cross-cutting change means editing every module.
 - **Convention plugins**: precompiled plugins such as \`myapp.android.library\`, \`myapp.android.feature\`, \`myapp.compose\` live in an **included build** (\`build-logic/\` wired with \`pluginManagement { includeBuild("build-logic") }\`). Each module's script shrinks to a \`plugins { }\` block plus its own dependencies.
@@ -4599,7 +4739,9 @@ plugins { id("myapp.android.feature") }
 - Versions live in one version catalog; the module graph is app → feature → core, with no feature-to-feature edges
 - Keep scripts configuration-cache safe: no \`allprojects\`/\`afterEvaluate\` cross-configuration, lazy \`tasks.register\` and Providers`,
     followUp: `**Follow-up:** Why do \`subprojects { }\` blocks in the root script hurt large builds?
-> They couple every module's configuration to the root script, force eager configuration of every project, and conflict with configuration caching and project isolation. Convention plugins applied explicitly by each module give the same reuse without the coupling.`,
+> They couple every module's configuration to the root script, force eager configuration of every project, and conflict with configuration caching and project isolation. Convention plugins applied explicitly by each module give the same reuse without the coupling.
+
+**Asked as: How do you structure Gradle build logic for a large multi-module app — convention plugins in \`build-logic\`, version catalogs, and configuration-cache-safe scripts?**`,
     redFlags: `- Puts version strings and shared \`android { }\` config in the root \`build.gradle\` via \`subprojects { }\`
 - Lets feature modules depend directly on each other
 - Restructures modules without measuring configuration vs execution time first`,
@@ -4611,7 +4753,7 @@ plugins { id("myapp.android.feature") }
     difficulty: 'H',
     star: true,
     section: 'Architecture',
-    title: 'How would you use Kotlin Multiplatform to share logic between Android and iOS — what do you share, and what are the real costs?',
+    title: 'What would you share with Kotlin Multiplatform, and at what cost?',
     tags: [ 'kmp', 'kotlin-multiplatform', 'ios', 'architecture', 'code-sharing' ],
     related: [ 'tech-45', 'tech-102', 'tech-197', 'tech-74', 'tech-132' ],
     keyPoints: `- **Status**: Kotlin Multiplatform has been stable since Kotlin 1.9.20, and Google supports it for sharing business logic; several Jetpack libraries publish KMP artifacts (e.g. Room, DataStore, Lifecycle/ViewModel, Collection).
@@ -4637,7 +4779,9 @@ class SessionRepository(private val api: AuthApi, private val store: SecureStore
 - Reach platform APIs through interfaces injected per platform, using \`expect\`/\`actual\` only for small pieces
 - The main cost is iOS interop (Objective-C-shaped API, Flow/suspend wrappers) and iOS engineers owning Kotlin — start with one module`,
     followUp: `**Follow-up:** Why share logic but not UI on a mature app with separate Android and iOS teams?
-> Business rules and data handling are where the two apps silently diverge and where bugs are duplicated; UI is where each platform's conventions and existing code are strongest. Sharing logic gets most of the consistency win at lower migration risk, and Compose Multiplatform can be evaluated later per screen.`,
+> Business rules and data handling are where the two apps silently diverge and where bugs are duplicated; UI is where each platform's conventions and existing code are strongest. Sharing logic gets most of the consistency win at lower migration risk, and Compose Multiplatform can be evaluated later per screen.
+
+**Asked as: How would you use Kotlin Multiplatform to share logic between Android and iOS — what do you share, and what are the real costs?**`,
     redFlags: `- Pitches KMP as "write once, ship UI everywhere" without discussing the iOS team
 - Exposes raw \`Flow\` or sealed hierarchies to Swift and ignores the interop shape
 - Uses \`expect\`/\`actual\` classes for everything instead of interfaces and DI`,
@@ -4681,7 +4825,7 @@ class SessionRepository(private val api: AuthApi, private val store: SecureStore
     difficulty: 'M',
     star: false,
     section: 'Android Core',
-    title: 'How have runtime permissions for media and notifications changed since Android 13, and when do you use the Photo Picker instead?',
+    title: 'How have media and notification permissions changed since Android 13?',
     tags: [ 'permissions', 'photo-picker', 'notifications', 'privacy', 'android-13', 'android-14' ],
     related: [ 'tech-37', 'tech-205', 'tech-82', 'tech-201' ],
     keyPoints: `- **Request flow (all versions)**: \`ActivityResultContracts.RequestPermission\` / \`RequestMultiplePermissions\`; ask in context, at the moment the feature needs it; show rationale when \`shouldShowRequestPermissionRationale()\` is true; after repeated denial the system stops prompting, so offer a path to app settings and keep the app usable.
@@ -4714,7 +4858,7 @@ pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.
     difficulty: 'M',
     star: true,
     section: 'Jetpack',
-    title: 'How does the Compose snapshot system work — read tracking, `snapshotFlow`, mutable snapshots and write conflicts?',
+    title: 'How does the Compose snapshot system work?',
     tags: [ 'compose', 'state', 'snapshot', 'snapshotflow', 'concurrency' ],
     related: [ 'tech-108', 'tech-120', 'tech-13', 'tech-136' ],
     keyPoints: `- **What it is**: every \`MutableState\` (\`mutableStateOf\`, \`mutableStateListOf\`, \`mutableStateMapOf\`) stores its value in snapshot-aware records. A **snapshot** is an isolated, consistent view of all state objects — roughly MVCC for in-memory state. There is always a **global snapshot**; code outside any explicit snapshot reads and writes that one.
@@ -4758,7 +4902,7 @@ Snapshot.withMutableSnapshot {
     difficulty: 'H',
     star: false,
     section: 'Jetpack',
-    title: 'How do custom layouts work in Compose — `Layout`, constraints, single-pass measurement, and when you need `SubcomposeLayout`?',
+    title: 'How do custom layouts work in Compose?',
     tags: [ 'compose', 'layout', 'custom-layout', 'subcomposelayout', 'performance' ],
     related: [ 'tech-44', 'tech-94', 'tech-108', 'tech-120' ],
     keyPoints: `- **Three phases**: composition (what to show) → layout (measure and place) → drawing. A custom layout lives in the layout phase, so state read only inside the placement block re-runs layout, not composition.
@@ -4808,7 +4952,7 @@ fun SimpleFlow(modifier: Modifier = Modifier, gap: Dp = 8.dp, content: @Composab
     difficulty: 'M',
     star: true,
     section: 'Concurrency',
-    title: 'One-off UI events (navigate, snackbar): `StateFlow` vs `SharedFlow` vs `Channel` — what loses events, and what should you use?',
+    title: 'How should you send one-off UI events?',
     tags: [ 'flow', 'stateflow', 'sharedflow', 'channel', 'ui-events', 'viewmodel' ],
     related: [ 'tech-136', 'tech-140', 'tech-91', 'tech-117', 'tech-46' ],
     keyPoints: `- **The problem**: some ViewModel outputs are not state but one-time actions — navigate, show a snackbar, open a dialog. They must be handled exactly once and must survive the window where nobody collects (rotation, app in background with \`repeatOnLifecycle\` stopped).
@@ -4844,7 +4988,9 @@ fun ListScreen(vm: ListViewModel, snackbar: SnackbarHostState) {
 - \`Channel\` + \`receiveAsFlow()\` buffers until one collector receives — the usual fire-and-forget choice, collected on \`Main.immediate\`
 - The architecture guidance prefers events as UI state that the UI acknowledges: survives rotation and process death, testable`,
     followUp: `**Follow-up:** Why not \`MutableSharedFlow(replay = 1)\` for navigation events?
-> Replay hands the last event to every new collector, so after rotation the screen navigates again. You would need to clear the replay cache yourself — at which point a state field with explicit acknowledgement is simpler and clearer.`,
+> Replay hands the last event to every new collector, so after rotation the screen navigates again. You would need to clear the replay cache yourself — at which point a state field with explicit acknowledgement is simpler and clearer.
+
+**Follow-up:** Which of StateFlow, SharedFlow or Channel loses events, and why?`,
     redFlags: `- Uses \`SharedFlow(replay = 0)\` for navigation and never notices events lost in the background
 - Puts a raw event in \`StateFlow\` without consuming it, so it fires again after rotation
 - Uses \`LiveData\` \`SingleLiveEvent\` hacks in new code`,
@@ -4856,7 +5002,7 @@ fun ListScreen(vm: ListViewModel, snackbar: SnackbarHostState) {
     difficulty: 'H',
     star: false,
     section: 'Performance & Security',
-    title: 'What do 16 KB memory page sizes mean for Android apps, which apps are affected, and how do you make and verify an app compatible?',
+    title: 'What do 16 KB page sizes mean for Android apps?',
     tags: [ 'native', 'ndk', 'page-size', '16kb', 'android-15', 'play-policy', 'performance' ],
     related: [ 'tech-205', 'tech-111', 'tech-114' ],
     keyPoints: `- **What changed**: Android 15 supports devices whose kernel uses **16 KB memory pages** instead of 4 KB. Larger pages mean fewer page-table entries and TLB misses; Google reports faster app launch and boot and lower launch power on such devices.
@@ -4898,7 +5044,7 @@ android {
     difficulty: 'E',
     star: false,
     section: 'AI & Tooling',
-    title: 'What should an app developer know about how LLMs work — tokens, context window, temperature, and statelessness?',
+    title: 'What should an app developer know about how LLMs work?',
     tags: [ 'ai', 'llm', 'tokens', 'context-window', 'basics' ],
     related: [ 'tech-212', 'tech-213', 'tech-217' ],
     keyPoints: `- **Tokens**: models read and write sub-word tokens, not characters or words (roughly 3–4 characters of English per token; code, non-Latin scripts and JSON cost more). Price, latency and limits are all counted in tokens.
@@ -4915,7 +5061,9 @@ android {
 - The API is stateless: the app resends history each turn, so it owns memory, trimming and persistence
 - Output is non-deterministic and can hallucinate — use low temperature, structured output and validation for anything the app acts on`,
     followUp: `**Follow-up:** Your chat feature gets slower and more expensive the longer a user chats. Why, and what do you do?
-> Every turn resends the full history, so input tokens grow linearly per turn. Cap the history (keep the last N turns), summarise older turns into a short running summary, and pull in only relevant past messages; prompt caching on the provider side cuts the cost of a stable prefix.`,
+> Every turn resends the full history, so input tokens grow linearly per turn. Cap the history (keep the last N turns), summarise older turns into a short running summary, and pull in only relevant past messages; prompt caching on the provider side cuts the cost of a stable prefix.
+
+**Asked as: What should an app developer know about how LLMs work — tokens, context window, temperature, and statelessness?**`,
     redFlags: `- Assumes the model "remembers" earlier calls on its own
 - Parses free-form model text with string matching instead of requesting and validating structured output
 - Thinks temperature 0 guarantees identical output forever`,
@@ -4927,7 +5075,7 @@ android {
     difficulty: 'M',
     star: true,
     section: 'AI & Tooling',
-    title: 'On-device vs cloud generative AI on Android — when do you use Gemini Nano (AICore / ML Kit GenAI) and when a cloud model, and how do you call a cloud model safely from an app?',
+    title: 'On-device vs cloud generative AI on Android: when do you use each?',
     tags: [ 'ai', 'gemini-nano', 'on-device', 'ml-kit', 'firebase', 'security' ],
     related: [ 'tech-211', 'tech-218', 'tech-37', 'tech-118' ],
     keyPoints: `- **On-device (Gemini Nano)**: runs through the **AICore** system service on supported devices; apps reach it through the **ML Kit GenAI APIs** (task APIs such as summarization, proofreading, rewriting and image description, plus a general prompt API).
@@ -4957,7 +5105,7 @@ android {
     difficulty: 'M',
     star: true,
     section: 'AI & Tooling',
-    title: 'How do you stream an LLM response token-by-token into a Compose UI — transport, Flow, cancellation and rendering cost?',
+    title: 'How do you stream an LLM response into a Compose UI?',
     tags: [ 'ai', 'llm', 'streaming', 'sse', 'flow', 'compose', 'okhttp' ],
     related: [ 'tech-211', 'tech-117', 'tech-89', 'tech-96', 'tech-138' ],
     keyPoints: `- **Why stream**: generation takes seconds; showing tokens as they arrive cuts *perceived* latency to time-to-first-token.
@@ -5014,7 +5162,7 @@ class ChatViewModel(private val api: ChatApi) : ViewModel() {
     difficulty: 'M',
     star: true,
     section: 'AI & Tooling',
-    title: 'What is tool (function) calling, and how does an AI agent loop work? Who actually executes the tool?',
+    title: 'How does tool calling work in an AI agent loop?',
     tags: [ 'ai', 'llm', 'tool-calling', 'function-calling', 'agents' ],
     related: [ 'tech-196', 'tech-216', 'tech-211' ],
     keyPoints: `- **Tool calling**: the app sends the model a list of tools — each a name, a description and a JSON-schema for its arguments. Instead of plain text, the model may reply with a **structured request**: "call \`getOrderStatus\` with \`{ "orderId": "A12" }\`".
@@ -5067,8 +5215,8 @@ suspend fun runAgent(userMessage: String): String {
     difficulty: 'M',
     star: false,
     section: 'AI & Tooling',
-    title: 'What is RAG (retrieval-augmented generation)? Explain embeddings, chunking and vector search, and when RAG beats fine-tuning.',
-    tags: [ 'ai', 'llm', 'rag', 'embeddings', 'vector-search' ],
+    title: 'What is RAG, and when does it beat fine-tuning?',
+    tags: [ 'ai', 'llm', 'rag', 'embeddings', 'vector-search', 'retrieval-augmented-generation' ],
     related: [ 'tech-211', 'tech-216', 'tech-217' ],
     keyPoints: `- **Problem**: the model does not know your private or recent data (help docs, a user's notes), and stuffing everything into the prompt does not fit or costs too much.
 - **RAG** = retrieve the few relevant pieces at question time and put them in the prompt, instructing the model to answer *from them* and cite them.
@@ -5085,7 +5233,11 @@ suspend fun runAgent(userMessage: String): String {
 - Pipeline: chunk → embed → vector index; at query time embed the question → nearest-neighbour (+ keyword, re-rank) → prompt
 - Use RAG for changing knowledge, fine-tuning for behaviour/format; filter retrieval by user permissions`,
     followUp: `**Follow-up:** Users ask about error code "E-4012" and RAG returns unrelated chunks. Why?
-> Embeddings capture meaning, not exact tokens, so rare identifiers match poorly. Add keyword (BM25) search and merge the results (hybrid search), or route identifier-like queries to an exact lookup.`,
+> Embeddings capture meaning, not exact tokens, so rare identifiers match poorly. Add keyword (BM25) search and merge the results (hybrid search), or route identifier-like queries to an exact lookup.
+
+**Follow-up:** Explain embeddings, chunking and vector search.
+
+**Asked as: What is RAG (retrieval-augmented generation)? Explain embeddings, chunking and vector search, and when RAG beats fine-tuning.**`,
     redFlags: `- Thinks fine-tuning is the way to teach a model frequently changing facts
 - Retrieves across all users' documents with no permission filter
 - Cannot explain what an embedding is or why chunk size matters`,
@@ -5157,8 +5309,8 @@ suspend fun runAgent(userMessage: String): String {
     difficulty: 'H',
     star: false,
     section: 'AI & Tooling',
-    title: 'How do you run a custom ML model on-device with LiteRT (formerly TensorFlow Lite) — delegates, quantization, threading and model delivery?',
-    tags: [ 'ai', 'ml', 'litert', 'tflite', 'on-device', 'performance' ],
+    title: 'How do you run a custom ML model on-device with LiteRT?',
+    tags: [ 'ai', 'ml', 'litert', 'tflite', 'on-device', 'performance', 'tensorflow-lite' ],
     related: [ 'tech-212', 'tech-98', 'tech-115', 'tech-163' ],
     keyPoints: `- **LiteRT** is Google's on-device inference runtime — the new name (2024) for TensorFlow Lite. It runs \`.tflite\` models converted from TensorFlow, and also from PyTorch and JAX via converters. For common tasks (barcode, face, text recognition, translation) prefer **ML Kit**, which packages tuned models behind a simple API.
 - **Runtime**: bundle the LiteRT library, or use the **Google Play services** runtime to keep the APK smaller and get updates without shipping them.
@@ -5179,7 +5331,9 @@ suspend fun runAgent(userMessage: String): String {
 - Accelerate with GPU/NPU delegates (NNAPI is deprecated) with CPU fallback; quantize (int8/float16) and re-check accuracy
 - Inference off the main thread, reuse one interpreter per thread, warm up, close it; deliver big models after install`,
     followUp: `**Follow-up:** The GPU delegate is slower than CPU on some devices. Why?
-> Ops the delegate does not support fall back to CPU, and every CPU↔GPU hand-off copies tensors. Small or partially-supported models can lose more on transfers than they gain. Inspect the delegate's op coverage, simplify or replace unsupported ops, or pick the delegate per device after benchmarking.`,
+> Ops the delegate does not support fall back to CPU, and every CPU↔GPU hand-off copies tensors. Small or partially-supported models can lose more on transfers than they gain. Inspect the delegate's op coverage, simplify or replace unsupported ops, or pick the delegate per device after benchmarking.
+
+**Asked as: How do you run a custom ML model on-device with LiteRT (formerly TensorFlow Lite) — delegates, quantization, threading and model delivery?**`,
     redFlags: `- Creates a new interpreter for every inference, or runs inference on the main thread
 - Starts new acceleration work on NNAPI
 - Quantizes the model and ships without measuring the accuracy drop`,
@@ -5191,7 +5345,7 @@ suspend fun runAgent(userMessage: String): String {
     difficulty: 'M',
     star: false,
     section: 'AI & Tooling',
-    title: 'How do you use AI coding assistants (Gemini in Android Studio, Copilot, Claude Code) effectively and safely on a production Android codebase?',
+    title: 'How do you use AI coding assistants safely on a production codebase?',
     tags: [ 'ai', 'tooling', 'coding-assistants', 'agents', 'code-review', 'productivity' ],
     related: [ 'tech-196', 'tech-214', 'tech-144', 'tech-84', 'tech-116' ],
     keyPoints: `- **Where they shine**: boilerplate (mappers, adapters, DI modules), test scaffolding, migrations with a clear pattern (Views → Compose, kapt → KSP), explaining unfamiliar code, crash/stack-trace triage, and drafting docs.
@@ -5209,7 +5363,9 @@ suspend fun runAgent(userMessage: String): String {
 - Give it context (AGENTS.md, existing patterns, tool access) and work in small steps it verifies with build, tests and lint
 - You own what you merge: review like a junior's PR, keep CI gates, verify new dependencies, never paste secrets`,
     followUp: `**Follow-up:** An assistant adds a Gradle dependency you have never heard of. What do you check?
-> That it exists on the expected repository under the exact group/artifact, is maintained, has a compatible licence and version, and is actually needed — models sometimes invent plausible package names, and attackers register them.`,
+> That it exists on the expected repository under the exact group/artifact, is maintained, has a compatible licence and version, and is actually needed — models sometimes invent plausible package names, and attackers register them.
+
+**Follow-up:** How do you use Gemini in Android Studio, Copilot and Claude Code effectively?`,
     redFlags: `- Merges large AI-generated diffs without reading them because "the tests pass"
 - Pastes API keys or production data into a chat assistant
 - Treats AI output as authoritative on API availability without checking the docs`,
@@ -5221,7 +5377,7 @@ suspend fun runAgent(userMessage: String): String {
     difficulty: 'M',
     star: false,
     section: 'AI & Tooling',
-    title: 'How do you brief an AI coding agent so its output is easy to verify — context, constraints, acceptance criteria?',
+    title: 'How do you brief an AI coding agent so its output is easy to verify?',
     tags: [ 'ai', 'tooling', 'coding-assistants', 'prompting', 'verification' ],
     related: [ 'tech-219', 'tech-221', 'tech-223' ],
     keyPoints: `- **Most bad AI output is a bad brief.** The model fills every gap with a plausible default — often an outdated library, a different architecture or a scope you did not ask for. Verification starts with a brief that says what "correct" means.
@@ -5252,7 +5408,7 @@ suspend fun runAgent(userMessage: String): String {
     difficulty: 'M',
     star: true,
     section: 'AI & Tooling',
-    title: 'How do you verify AI-generated Android code before merging it? Walk through your checklist.',
+    title: 'How do you verify AI-generated Android code before merging?',
     tags: [ 'ai', 'verification', 'code-review', 'coding-assistants', 'quality' ],
     related: [ 'tech-219', 'tech-222', 'tech-223', 'tech-224', 'tech-225', 'tech-89' ],
     keyPoints: `- **Mindset**: AI code is *plausible by construction* — it compiles and reads well, so bugs hide where reviewers skim. Review it more carefully than a colleague's PR, not less.
@@ -5286,7 +5442,9 @@ viewLifecycleOwner.lifecycleScope.launch {
 - Check Android hot spots (lifecycle, threading, state survival, error handling, security) and verify unfamiliar APIs against docs
 - Run the real behaviour (errors, rotation, process death, offline, a11y) and require tests that fail without the change`,
     followUp: `**Follow-up:** All tests are green on the AI's PR. Why is that not enough?
-> Green only proves the code satisfies the tests that exist. The AI may have edited or weakened tests, added tests that assert nothing meaningful, or changed code no test covers. Check the test diff first, and confirm new tests fail on the old code.`,
+> Green only proves the code satisfies the tests that exist. The AI may have edited or weakened tests, added tests that assert nothing meaningful, or changed code no test covers. Check the test diff first, and confirm new tests fail on the old code.
+
+**Follow-up:** What goes on your checklist when you verify AI-generated code?`,
     redFlags: `- "It compiles and the tests pass, so it's fine"
 - Accepts \`@Suppress\`, \`!!\` or a broad \`catch\` that the AI added to make errors disappear
 - Never runs the feature on a device before merging`,
@@ -5298,8 +5456,8 @@ viewLifecycleOwner.lifecycleScope.launch {
     difficulty: 'M',
     star: true,
     section: 'AI & Tooling',
-    title: 'How do you catch hallucinated or outdated APIs and advice in AI output, especially for fast-moving Android and Jetpack?',
-    tags: [ 'ai', 'verification', 'hallucination', 'documentation', 'deprecation' ],
+    title: 'How do you catch hallucinated APIs in AI output?',
+    tags: [ 'ai', 'verification', 'hallucination', 'documentation', 'deprecation', 'jetpack' ],
     related: [ 'tech-221', 'tech-199', 'tech-200', 'tech-197', 'tech-205' ],
     keyPoints: `- **Why it happens**: a model's knowledge stops at a training cutoff and reflects what was *common* on the internet — so it confidently recommends the popular old way, and blends similar APIs into ones that do not exist (wrong parameter names, a method from a different library version).
 - **Typical Android traps**:
@@ -5320,7 +5478,9 @@ viewLifecycleOwner.lifecycleScope.launch {
 - Compile against your real versions, treat deprecation warnings as errors, and check official reference/release notes and targetSdk behaviour changes
 - Confirm dependencies exist and are maintained; give the agent docs and your versions up front`,
     followUp: `**Follow-up:** The AI says an API "was added in API 33", your \`minSdk\` is 26. How do you check and handle it?
-> Look up "Added in API level" on the reference page; Lint's \`NewApi\` check also flags it. Then use the AndroidX compat wrapper if one exists, or guard with \`Build.VERSION.SDK_INT\` and provide a fallback.`,
+> Look up "Added in API level" on the reference page; Lint's \`NewApi\` check also flags it. Then use the AndroidX compat wrapper if one exists, or guard with \`Build.VERSION.SDK_INT\` and provide a fallback.
+
+**Follow-up:** How do you catch outdated advice, especially for fast-moving Android and Jetpack APIs?`,
     redFlags: `- Trusts the AI's version numbers or "added in" claims without checking
 - Verifies one AI's answer by asking another AI
 - Ignores deprecation warnings in freshly generated code`,
@@ -5332,7 +5492,7 @@ viewLifecycleOwner.lifecycleScope.launch {
     difficulty: 'M',
     star: true,
     section: 'AI & Tooling',
-    title: 'Why is writing the test first the strongest way to verify AI-generated code, and how do you run that loop with an agent?',
+    title: 'Why is test-first the best way to verify AI-generated code?',
     tags: [ 'ai', 'verification', 'tdd', 'testing', 'coding-assistants' ],
     related: [ 'tech-221', 'tech-224', 'tech-23', 'tech-61', 'tech-144' ],
     keyPoints: `- **Tests written after the code by the same AI tend to test what the code *does*, not what it *should* do** — they encode the bug. A test you own up front is an independent spec the AI cannot quietly reshape.
@@ -5364,7 +5524,11 @@ fun \`retry after network error shows content\`() = runTest {
 - Loop: write test → see it fail for the right reason → agent implements and runs tests → check it didn't edit the test
 - For bugs, demand a failing reproduction first; you specify the edge cases`,
     followUp: `**Follow-up:** The agent says "all tests pass" but you see it changed an assertion from \`Error\` to \`Loading\`. What now?
-> Reject the change: the requirement did not move, the implementation did. Restate that tests are read-only, and ask it to make the original assertion pass or explain why the requirement itself is wrong — that is a conversation with you, not a silent edit.`,
+> Reject the change: the requirement did not move, the implementation did. Restate that tests are read-only, and ask it to make the original assertion pass or explain why the requirement itself is wrong — that is a conversation with you, not a silent edit.
+
+**Follow-up:** How do you run a test-first verification loop with an AI agent?
+
+**Asked as: Why is writing the test first the strongest way to verify AI-generated code, and how do you run that loop with an agent?**`,
     redFlags: `- Asks the AI to "write the code and tests" in one go and trusts both
 - Never sees a new test fail before the fix
 - Doesn't diff the test files on an AI-authored PR`,
@@ -5409,7 +5573,7 @@ fun \`retry after network error shows content\`() = runTest {
     difficulty: 'M',
     star: false,
     section: 'AI & Tooling',
-    title: 'The AI says the feature is done and the build is green. How do you verify it actually works on a device?',
+    title: 'How do you verify an AI-built feature actually works on a device?',
     tags: [ 'ai', 'verification', 'manual-testing', 'accessibility', 'compose' ],
     related: [ 'tech-221', 'tech-199', 'tech-147', 'tech-138' ],
     keyPoints: `- **"Done" from an agent means "I believe it's done".** It usually has not run the app, and it cannot see the screen unless you give it a way to. Green build ≠ working feature.
@@ -5427,10 +5591,143 @@ fun \`retry after network error shows content\`() = runTest {
 - Exercise error/empty/offline states, rotation, process death, back/deep links, edge-to-edge and TalkBack; watch Logcat, Layout Inspector, LeakCanary
 - Check each acceptance criterion against the ticket, and require evidence (test report, screenshot) from the agent`,
     followUp: `**Follow-up:** Everything works until you enable "Don't keep activities", then the screen comes back empty. What did the AI likely miss?
-> State that only lived in memory — a \`remember\` instead of \`rememberSaveable\`, or ViewModel state not restored through \`SavedStateHandle\` — and no re-fetch on restore. Persist the minimal state (ids, query) and reload the rest.`,
+> State that only lived in memory — a \`remember\` instead of \`rememberSaveable\`, or ViewModel state not restored through \`SavedStateHandle\` — and no re-fetch on restore. Persist the minimal state (ids, query) and reload the rest.
+
+**Follow-up:** What does it mean when the AI says the build is green but the feature is untested?`,
     redFlags: `- Takes "implemented and verified" from the agent at face value
 - Tests only the happy path on one emulator
 - Never checks Logcat for exceptions the code swallowed`,
+  },
+  {
+    id: 'tech-226',
+    type: 'technical',
+    num: 226,
+    difficulty: 'M',
+    star: true,
+    section: 'Engineering',
+    title: 'How do you turn a product idea into an Android technical plan?',
+    tags: [ 'requirements', 'planning', 'offline', 'architecture', 'staff', 'truecaller' ],
+    related: [ 'tech-45', 'tech-74', 'tech-46', 'tech-149', 'behav-26', 'behav-81' ],
+    keyPoints: `- **Requirements — talk to the right people first**: PM (goal, success metric), design (user journeys, states), backend (API contracts, rate limits), data/analytics (events), security/legal (PII, consent). Write down what "done" means as measurable outcomes.
+- **Functional vs non-functional**: list the must-have journeys, then NFRs — latency/startup budget, data freshness, battery and data usage, min SDK and low-end devices, accessibility, privacy.
+- **Offline is a requirement, not an afterthought** — decide per journey:
+  - what must work with no network (read? write?), and how stale data may be
+  - **source of truth**: local DB (Room) that the UI observes; network only refreshes it
+  - **writes offline**: queue them (outbox table + WorkManager with a network constraint), idempotency keys, conflict policy (last-write-wins, server-wins, merge)
+  - sync triggers: app start, push, periodic, pull-to-refresh
+- **Top architecture considerations** (architecture, not just delivery constraints):
+  1. **Layering + single source of truth** — UI → ViewModel (one \`UiState\`) → repository → local/remote data sources; UDF
+  2. **Modularisation** — feature modules for build speed and team ownership; fit the existing app's structure instead of fighting it (XML vs Compose, existing navigation)
+  3. **Testability** — DI (Hilt), interfaces at the data boundary, fakes
+  4. **Observability and rollout** — analytics, crash/ANR monitoring, feature flags for staged release
+- **Delivery constraints** shape *how fast*, not *what*: team size and familiarity, existing stack, deadlines, iOS parity.
+- **Turn it into a plan**: one-page spec/HLD → ADR for contested choices → early review with stakeholders → thin vertical MVP slice (one journey end-to-end, offline included) → milestones with risks called out (unknown APIs, migrations) → estimate per milestone.`,
+    answer: `- Gather goals, journeys and NFRs from PM, design and backend; decide per journey what works offline, the source of truth and the sync/conflict policy
+- Architecture: layered UDF with a local DB as source of truth, modules that fit the existing app, DI for testability, monitoring + feature flags
+- Write a short HLD/ADR, get early buy-in, ship a thin end-to-end slice first, then milestones with named risks`,
+    followUp: `**Follow-up:** The user edits data offline on two devices. What happens when both come online?
+> Pick an explicit conflict policy per entity: last-write-wins with server timestamps for low-value fields, server-wins plus a "your change was overwritten" notice, or field-level merge. Send idempotency keys so retries never double-apply, and version each record so the server can detect the conflict.
+
+**Follow-up:** What makes a plan concrete when starting a new app, including offline?`,
+    redFlags: `- Starts coding or picks libraries before stating the goal and success metric
+- Treats offline as "we'll cache the response" with no source of truth, write queue or conflict policy
+- Lists only delivery constraints (min SDK, team size) as "architecture considerations"
+- No plan for rollout, monitoring or a first thin slice`,
+  },
+  {
+    id: 'tech-227',
+    type: 'technical',
+    num: 227,
+    difficulty: 'M',
+    star: false,
+    section: 'Architecture',
+    title: 'How do you choose an architecture pattern for a project?',
+    tags: [ 'architecture', 'mvvm', 'mvi', 'decision-making', 'adr', 'truecaller' ],
+    related: [ 'tech-157', 'tech-75', 'tech-46', 'tech-45' ],
+    keyPoints: `- **Decide on criteria, not fashion.** State them up front:
+  - **Screen complexity**: many interdependent inputs (network + user input + background updates) → MVI's single reducer pays off; simple forms → MVVM with one \`UiState\` is enough
+  - **Consistency and debuggability needs**: replayable, loggable state favours MVI
+  - **Team familiarity and review capacity**: a pattern reviewers don't know slows every PR
+  - **Existing codebase**: consistency beats a local optimum — follow the app's pattern, navigation and DI choices unless there is a migration plan
+  - **Cross-platform parity**: if iOS mirrors the architecture, pick something both can express
+- **New app**: default to Google's recommended architecture (UI layer with UDF + \`StateFlow<UiState>\`, data layer with repositories, optional domain layer) — effectively MVVM with a single state; add an intent/reducer layer only on complex screens.
+- **Existing app**: don't rewrite. New features follow the existing pattern; to move (XML/MVVM → Compose/MVI), go screen by screen: single \`UiState\` first, then intents, behind an agreed ADR.
+- **Make it a team decision**: write an ADR (context, options, decision, consequences), prototype one screen, get early buy-in from leads and adjacent teams.
+- **Revisit**: name the signal that would change the decision (e.g. state bugs from scattered streams → move that screen to MVI).`,
+    answer: `- Choose on stated criteria: screen complexity, consistency/debuggability needs, team familiarity, the existing codebase and iOS parity
+- New app: Google's recommended UDF architecture (MVVM with a single UiState), adding MVI reducers only where state is interdependent
+- Existing app: follow the current pattern and migrate screen by screen behind an ADR with early buy-in`,
+    followUp: `**Follow-up:** A senior engineer wants to rewrite the whole app to MVI. How do you respond?
+> Ask what problem it solves and for the evidence (state bugs, test pain). Propose one pilot screen with measurable criteria, an ADR and an incremental path; a big-bang rewrite stalls feature work and rarely finishes.`,
+    redFlags: `- Picks the newest pattern by default without criteria
+- Proposes rewriting an existing app's architecture for a single feature
+- Can't name what MVI adds over MVVM with a single state`,
+  },
+  {
+    id: 'tech-228',
+    type: 'technical',
+    num: 228,
+    difficulty: 'M',
+    star: true,
+    section: 'Engineering',
+    title: 'Beyond writing code, how do you keep an Android app\'s quality and robustness high?',
+    tags: [ 'quality', 'ci', 'code-review', 'monitoring', 'release', 'truecaller' ],
+    related: [ 'tech-144', 'tech-84', 'tech-116', 'tech-9', 'behav-10' ],
+    keyPoints: `- **Before merge — automated gates in CI** on every PR: build, unit tests, lint/detekt/ktlint, a few UI tests on critical journeys, dependency and API-compatibility checks. Fail fast; never "fix later".
+- **Code review as a design check**: at least one reviewer; check state handling, threading, error paths, accessibility and tests — not just style. Keep PRs small so review is real.
+- **Test strategy**: a pyramid — many fast unit tests on ViewModels/repositories with fakes, fewer integration tests, a handful of end-to-end journeys.
+- **Before release**: release checklist, QA on low-end devices and edge cases (offline, rotation, process death), Macrobenchmark/startup checks against a budget.
+- **Rollout**: Play staged rollout (1% → 10% → 100%), **feature flags** with a kill switch, server-driven config so a bad feature can be turned off without a release.
+- **In production — observe**: crash and ANR reporting (Crashlytics, Play vitals) with alerts on rate spikes, performance monitoring, analytics funnels that confirm the feature behaves as specced, structured logs for triage.
+- **Close the loop**: post-incident reviews, a regression test for every escaped bug, quality metrics (crash-free users, ANR rate) as team goals.
+- **Documentation**: ADRs, module READMEs and contributor/agent guides, so constraints aren't only in leads' heads.`,
+    answer: `- Gate every PR in CI (tests, lint/detekt, build) and use code review as a design check on small PRs
+- Release safely: staged rollout, feature flags with a kill switch, checks on low-end devices and startup budgets
+- Watch production: crash/ANR alerts, performance and analytics funnels; add a regression test for every escaped bug`,
+    followUp: `**Follow-up:** Crash-free users drops from 99.8% to 99.1% a day after a 10% rollout. What do you do?
+> Halt the staged rollout (or flip the feature flag), group crashes by version and stack, check whether the new version or a server change caused it, fix it with a regression test, then resume the rollout.`,
+    redFlags: `- Equates quality with "we have unit tests"
+- No production monitoring or way to turn a feature off without a release
+- Ships to 100% at once`,
+  },
+  {
+    id: 'tech-229',
+    type: 'technical',
+    num: 229,
+    difficulty: 'M',
+    star: false,
+    section: 'Concurrency',
+    title: 'How do you fetch three sources in parallel and update the UI once?',
+    tags: [ 'coroutines', 'async', 'parallel', 'structured-concurrency', 'state', 'truecaller' ],
+    related: [ 'tech-16', 'tech-158', 'tech-77', 'tech-113', 'tech-46' ],
+    keyPoints: `- **Run them in parallel inside one scope**, in the repository or use case:
+
+\`\`\`kotlin
+suspend fun loadDashboard(): Dashboard = coroutineScope {
+    val profile = async { api.profile() }
+    val feed = async { api.feed() }
+    val ads = async { api.ads() }
+    Dashboard(profile.await(), feed.await(), ads.await())
+}
+\`\`\`
+
+- **One UI update**: the ViewModel calls it once and sets a single \`UiState\` (\`_state.update { it.copy(dashboard = result, loading = false) }\`) — no source touches the UI on its own.
+- **Failure semantics — choose explicitly**:
+  - \`coroutineScope\`: if one fails, the others are **cancelled** and the exception propagates — all-or-nothing
+  - \`supervisorScope\` + \`runCatching\` per call (or \`Result\`): partial success — show the screen with an error slot for the missing piece
+- **Races**: independent calls share no mutable state, so there is nothing to lock. If results feed shared state, combine first and write once; use \`Mutex\` only for shared mutable state updated from several coroutines (e.g. a token refresh).
+- **Streams instead of one-shots**: if the sources are \`Flow\`s, \`combine(a, b, c) { … }\` emits one combined state whenever any of them changes.
+- **Lifecycle**: launch in \`viewModelScope\` so leaving the screen cancels all three; add \`withTimeout\` if one source can be slow.`,
+    answer: `- \`async\` the three calls inside \`coroutineScope\`, await them together and build one result
+- Emit a single \`UiState\` from the ViewModel; independent calls need no lock — combine first, then write once
+- Pick failure semantics: \`coroutineScope\` cancels siblings (all-or-nothing); \`supervisorScope\` + per-call \`Result\` gives partial results`,
+    followUp: `**Follow-up:** Why not \`GlobalScope.async\` for each call?
+> It breaks structured concurrency: the calls outlive the screen, a failure doesn't cancel siblings, and errors can stay hidden until \`await\`. Keep them children of a scope tied to the caller.
+
+**Follow-up:** What needs to happen so data fetched from network sources updates the UI exactly once, and how do you avoid races?`,
+    redFlags: `- Launches three separate coroutines that each update the UI
+- Awaits each \`async\` right after creating it, making the calls sequential
+- Can't say what happens to the other calls when one fails`,
   },
 ]
 );

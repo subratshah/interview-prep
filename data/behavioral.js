@@ -6,7 +6,7 @@ QuestionDB.register('behavioral', [
     difficulty: 'M',
     star: true,
     section: 'Ownership',
-    title: 'Tell me about a bug you owned end-to-end — from discovery to resolution.',
+    title: 'Tell me about a bug you owned end to end.',
     tags: [ 'ownership', 'debugging' ],
     related: [ 'behav-2', 'behav-3' ],
     listenFor: `- Takes full ownership (not "we fixed it" without personal action)
@@ -17,7 +17,8 @@ QuestionDB.register('behavioral', [
     starGuide: `- **S** — the bug in one line, with its user cost (crash-free rate, affected cohort, support tickets).
 - **T** — why it was yours (you shipped it, you were on-call, or you picked it up when no one did).
 - **A** — reproduce (how you got a reliable repro), isolate (the evidence that narrowed it), fix (and the alternative you rejected), verify (staged rollout, metric watched).
-- **R** — the metric back to baseline, plus the test/lint/alert that prevents the whole class of bug.`,
+- **R** — the metric back to baseline, plus the test/lint/alert that prevents the whole class of bug.
+- Interviewer follow-up: Walk me through it from discovery to resolution.`,
     redFlags: `- Vague "we" language with no personal ownership
 - No root-cause analysis — "couldn't repro, added a try/catch"
 - Fixed the symptom (null check, retry) and never asked why the state was possible
@@ -54,7 +55,7 @@ QuestionDB.register('behavioral', [
     difficulty: 'E',
     star: true,
     section: 'Ownership',
-    title: 'Tell me about a production incident you handled under pressure. What did you do first, and what changed afterwards?',
+    title: 'Tell me about a production incident you handled under pressure.',
     tags: [ 'ownership', 'incident', 'incident-response', 'post-mortem', 'production', 'walmart' ],
     related: [ 'behav-1', 'behav-56', 'behav-71', 'behav-72' ],
     listenFor: `- Quantifies the impact (users affected, crash-free rate drop, revenue or SLA hit) — not just "it was bad"
@@ -67,7 +68,8 @@ QuestionDB.register('behavioral', [
     starGuide: `- **S** — the incident in one line with its numbers: what broke, for whom, how it was detected.
 - **T** — your role (on-call, release owner, the engineer closest to the change) and the goal: stop user harm, then prevent recurrence.
 - **A** — the first 10 minutes (contain), the comms cadence you set, the diagnosis evidence, the fix and how it reached users (hotfix release vs server flag).
-- **R** — time to mitigate, final impact, and the systemic change from the postmortem that is still in place.`,
+- **R** — time to mitigate, final impact, and the systemic change from the postmortem that is still in place.
+- Interviewer follow-up: What did you do first, and what changed afterwards?`,
     redFlags: `- Panic-driven response with no prioritization — debugging before containing
 - No communication to users or stakeholders during the incident
 - No follow-up to prevent recurrence ("we fixed it and moved on")
@@ -103,7 +105,7 @@ QuestionDB.register('behavioral', [
     difficulty: 'M',
     star: true,
     section: 'Collaboration',
-    title: 'Describe a conflict with a coworker or cross-team peer. How did you resolve it?',
+    title: 'Describe a conflict with a coworker or cross-team peer.',
     tags: [ 'collaboration', 'communication', 'conflict', 'walmart', 'hr' ],
     related: [ 'behav-4', 'behav-22', 'behav-38', 'behav-72' ],
     listenFor: `- Went to the person directly and early, assuming good intent, rather than letting it fester
@@ -117,7 +119,8 @@ QuestionDB.register('behavioral', [
     starGuide: `- **S** — who, what the friction was about (prefer a technical or prioritization disagreement), and the cost of leaving it.
 - **T** — your goal: a decision both sides could live with, and a working relationship afterwards.
 - **A** — the direct conversation, what you learned about their constraints, the evidence or option that broke the deadlock, any escalation and how you framed it.
-- **R** — the decision, the state of the relationship after, and what you do differently since.`,
+- **R** — the decision, the state of the relationship after, and what you do differently since.
+- Interviewer follow-up: How did you resolve it?`,
     redFlags: `- "They were just wrong" — no empathy or attempt to understand the other perspective
 - Avoids conflict until it explodes
 - Wins the argument but loses the relationship
@@ -132,7 +135,7 @@ QuestionDB.register('behavioral', [
     difficulty: 'M',
     star: true,
     section: 'Collaboration',
-    title: 'Tell me about a time you disagreed with a product decision or said no to a feature request. How did you influence the outcome?',
+    title: 'Tell me about a time you disagreed with a product decision.',
     tags: [ 'collaboration', 'product', 'influence', 'disagreement', 'communication' ],
     related: [ 'behav-12', 'behav-41', 'behav-49', 'behav-76' ],
     listenFor: `- Engages with the underlying goal first ("what metric is this meant to move?") before arguing the solution
@@ -144,7 +147,8 @@ QuestionDB.register('behavioral', [
     starGuide: `- **S** — the decision or request as product framed it, and the goal behind it.
 - **T** — your concern (cost, risk, user harm) and why it was yours to raise.
 - **A** — how you raised it (when, with what data), the alternative you proposed with its cost, who else you brought in, and what you did once the call was made.
-- **R** — what shipped, what the data showed afterwards, and how the relationship with the PM held up.`,
+- **R** — what shipped, what the data showed afterwards, and how the relationship with the PM held up.
+- Interviewer follow-up: Have you said no to a feature request? How did you influence the outcome?`,
     redFlags: `- Always agrees with product regardless of feasibility or quality concerns
 - Says no without a reason or alternative — a dead end
 - Pushes back aggressively or emotionally; holds a grudge after the decision
@@ -209,7 +213,7 @@ QuestionDB.register('behavioral', [
     difficulty: 'M',
     star: true,
     section: 'Growth & Culture',
-    title: 'Tell me about critical feedback you received that was hard to hear. How did you respond?',
+    title: 'Tell me about critical feedback that was hard to hear.',
     tags: [ 'growth', 'feedback', 'self-awareness' ],
     related: [ 'behav-15', 'behav-16', 'behav-74' ],
     listenFor: `- Remembers specific, concrete feedback — and it is genuinely critical, ideally about how they work with people (e.g. "your reviews read as gatekeeping", "you solve it yourself instead of growing the team")
@@ -220,7 +224,8 @@ QuestionDB.register('behavioral', [
     starGuide: `- **S** — who gave it, in what context, and the words as close as you remember them.
 - **T** — why it stung, and what it put at risk (your effectiveness, a relationship, a promotion case).
 - **A** — your first reaction, how you dug into it (examples asked for, other people consulted), and the specific habit you changed.
-- **R** — the evidence it changed (later feedback, a metric, a relationship), and how you closed the loop with the giver.`,
+- **R** — the evidence it changed (later feedback, a metric, a relationship), and how you closed the loop with the giver.
+- Interviewer follow-up: How did you respond to feedback you received?`,
     redFlags: `- Cannot recall specific critical feedback, or "I've never received any" — not credible
 - Defensive — explains why the feedback was wrong rather than what they did with it
 - Acknowledged it but never changed behaviour, or the change didn't stick
@@ -233,7 +238,7 @@ QuestionDB.register('behavioral', [
     difficulty: 'M',
     star: true,
     section: 'Delivery',
-    title: 'When is code good enough to ship? Tell me about a time you balanced moving fast with quality.',
+    title: 'Tell me about a time you balanced speed with quality.',
     tags: [ 'delivery', 'quality', 'culture' ],
     related: [ 'behav-11', 'behav-53', 'behav-70' ],
     listenFor: `- Treats it as a context-dependent trade-off and names the factors: blast radius, reversibility, user-facing risk, test coverage of the risky path
@@ -244,7 +249,8 @@ QuestionDB.register('behavioral', [
     starGuide: `- **S** — the pressure to move fast (launch date, competitor, experiment window).
 - **T** — the quality risk you had to manage.
 - **A** — what you explicitly traded and what you protected, the guardrails you shipped behind (flag, staged rollout, alert), and how you told stakeholders.
-- **R** — what happened in production, and when/how the deferred work was paid back.`,
+- **R** — what happened in production, and when/how the deferred work was paid back.
+- Interviewer follow-up: When is code good enough to ship? (balancing moving fast with quality)`,
     redFlags: `- Perfectionism that blocks delivery: "I never ship unless it's fully refactored and tested"
 - No quality bar at all: "ship it, we'll fix it later" with no risk assessment or rollback path
 - Cannot articulate which factors they weigh, or treats client and server changes as equally reversible
@@ -303,7 +309,7 @@ QuestionDB.register('behavioral', [
     difficulty: 'M',
     star: true,
     section: 'Delivery',
-    title: 'Tell me about an improvement nobody asked for that you drove — for example one that raised engineering velocity.',
+    title: 'Tell me about an improvement nobody asked for that you drove.',
     tags: [ 'initiative', 'growth', 'velocity', 'leadership' ],
     related: [ 'behav-21', 'behav-35', 'behav-59' ],
     listenFor: `- Identified the problem themselves — not assigned or prompted by a manager
@@ -315,7 +321,8 @@ QuestionDB.register('behavioral', [
     starGuide: `- **S** — the recurring pain you noticed and its measured cost.
 - **T** — why you took it on without being asked, and how you made room for it.
 - **A** — the case you made, the smallest version you shipped first, how you got others to adopt it.
-- **R** — the before/after number, who benefited, and whether it is still running.`,
+- **R** — the before/after number, who benefited, and whether it is still running.
+- Interviewer follow-up: For example, one that raised engineering velocity.`,
     redFlags: `- Waits to be assigned everything — no examples of self-directed improvement work
 - "I thought about it but didn't have time" — ideas without execution
 - No measurable impact, or initiative had no lasting effect
@@ -518,7 +525,7 @@ QuestionDB.register('behavioral', [
     difficulty: 'M',
     star: true,
     section: 'Growth & Culture',
-    title: 'How do you stay current with Android and mobile development? Give a recent example.',
+    title: 'How do you stay current with Android development?',
     tags: [ 'culture', 'growth', 'android' ],
     related: [ 'behav-8', 'behav-35' ],
     listenFor: `- Specific, recent sources: Android Developers Blog and release notes, Now in Android, Google I/O / Android Dev Summit, KotlinConf, AOSP and issue-tracker threads, a few named practitioners or newsletters
@@ -528,7 +535,8 @@ QuestionDB.register('behavioral', [
     starGuide: `- **S** — the change you learned about and where you heard of it.
 - **T** — why it mattered for your app or team (a deadline, a risk, an opportunity).
 - **A** — how you evaluated it (spike, docs, sample), how you brought it into the codebase, how you shared it.
-- **R** — what changed in the product or the team's practice.`,
+- **R** — what changed in the product or the team's practice.
+- Interviewer follow-up: Give a recent example. Also cover mobile development beyond Android.`,
     redFlags: `- Generic sources only ("I read blogs") and cannot name a recent change
 - Adopts every alpha library on release with no stability or cost assessment
 - Learns but doesn't apply or share — knowledge stays siloed
@@ -541,14 +549,15 @@ QuestionDB.register('behavioral', [
     difficulty: 'H',
     star: true,
     section: 'Leadership',
-    title: 'Tell me about a time you defined the technical direction for a platform, codebase, or team. How did you get people to actually follow it?',
+    title: 'Tell me about a time you set the technical direction for a team.',
     tags: [ 'staff', 'leadership', 'technical-direction', 'influence' ],
     related: [ 'behav-21', 'behav-31', 'sd-20', 'sd-22' ],
     listenFor: '- Named a concrete decision they owned — not "we decided to use X" but what *they* drove\n- Built the case before deciding: prototyped, benchmarked, analyzed tradeoffs\n- Got buy-in from peers and senior engineers *before* mandating — persuasion before authority\n- Documented it durably (ADR, RFC, wiki) so the decision survives them leaving the team\n- Created a migration path and escape hatches — not all-or-nothing adoption\n\n**The key signal:** Can they distinguish "things I personally preferred" from "decisions that genuinely served the team"?',
     starGuide: `- **S** — the platform/codebase and the problem with the status quo (e.g. three competing architecture patterns across feature modules).
 - **T** — the direction you owned and its scope.
 - **A** — the evidence (prototype, benchmark, incident data), the RFC/ADR, the skeptics you brought along one-on-one, the reference implementation and the escape hatches.
-- **R** — adoption measured (modules/teams on the new path), the effect, and how the decision is kept current now.`,
+- **R** — adoption measured (modules/teams on the new path), the effect, and how the decision is kept current now.
+- Interviewer follow-up: How did you get people to actually follow it? (defined the direction for a platform or codebase, not just a team)`,
     redFlags: '- Mandated the decision by seniority without explanation — engineers don\'t understand why and quietly ignore it\n- Made the decision in isolation — others feel no ownership and resist passively\n- Never wrote anything down — direction lives only in their head and erodes over time\n- Confused personal preference with team benefit'
   },
   {
@@ -558,7 +567,7 @@ QuestionDB.register('behavioral', [
     difficulty: 'H',
     star: true,
     section: 'Leadership',
-    title: 'Tell me about driving a large-scale technical migration (architecture change, framework swap, platform upgrade). How did you plan it, maintain momentum, and handle resistance?',
+    title: 'Tell me about driving a large-scale technical migration.',
     tags: [ 'staff', 'leadership', 'migration', 'technical-direction' ],
     related: [ 'behav-30', 'behav-35' ],
     listenFor: `- Phased plan with clear milestones — not a big-bang rewrite that requires stopping all feature work
@@ -572,7 +581,8 @@ QuestionDB.register('behavioral', [
     starGuide: `- **S** — the migration (e.g. Views → Compose, RxJava → coroutines/Flow, monolith → feature modules, KAPT → KSP), its scale (modules, teams), and why now.
 - **T** — your role and what "done" meant (old path deleted, not just new path available).
 - **A** — the phasing, the interop strategy, how you kept momentum across teams (tracking, guard-rails, codemods), and the biggest blocker or resistance and how you resolved it.
-- **R** — percentage migrated, the measured win (build time, crash rate, velocity), and the date the old code was removed.`,
+- **R** — percentage migrated, the measured win (build time, crash rate, velocity), and the date the old code was removed.
+- Interviewer follow-up: How did you plan it, maintain momentum, and handle resistance? (architecture change, framework swap, platform upgrade)`,
     redFlags: `- Announced the migration and expected it to happen — no execution plan, no support structure
 - Froze feature development to focus on migration (unsustainable, creates org conflict)
 - Couldn't articulate why the migration was necessary — "it just felt wrong"
@@ -586,14 +596,15 @@ QuestionDB.register('behavioral', [
     difficulty: 'M',
     star: true,
     section: 'Leadership',
-    title: 'Tell me about a build-vs-buy (or build-vs-adopt-open-source) decision you drove. How did you evaluate it?',
+    title: 'Tell me about a build-vs-buy decision you drove.',
     tags: [ 'staff', 'leadership', 'build-vs-buy', 'decision-making' ],
     related: [ 'behav-30', 'behav-36' ],
     listenFor: '- Defined evaluation criteria upfront: cost, control, maintenance burden, fit — not just "this library looks good"\n- Considered total cost of ownership: build cost is obvious, long-term maintenance is what kills you\n- Timeboxed a spike/POC before deciding — theory is insufficient for complex build-vs-buy calls\n- Considered opportunity cost: what doesn\'t get built if we build this ourselves?\n- Made a defensible decision, not just the technically interesting one\n\n**Framework they should be able to name:**\n- **Build when**: core differentiator, unique requirements, OSS doesn\'t fit, maintenance burden would be low\n- **Buy/adopt OSS when**: commodity functionality, active community, team lacks deep expertise, speed matters',
     starGuide: `- **S** — the capability needed (e.g. image loading, analytics, feature flags, a networking or DI library) and the options.
 - **T** — your role in the decision and the constraint (time, team size, compliance, APK size).
 - **A** — the criteria you set up front, the timeboxed spike, total cost of ownership (licence, SDK size, startup cost, privacy review, upgrade cadence), who you involved.
-- **R** — the decision, and how it looked a year or two later.`,
+- **R** — the decision, and how it looked a year or two later.
+- Interviewer follow-up: How did you evaluate it? (or build-vs-adopt-open-source)`,
     redFlags: '- Always builds (NIH — Not Invented Here syndrome)\n- Always adopts OSS without evaluating long-term maintenance risk or fit\n- Made the decision alone — didn\'t involve infra, security, or legal where relevant\n- Chose based on hype ("everyone is using X") rather than fit for the specific problem'
   },
   {
@@ -603,14 +614,15 @@ QuestionDB.register('behavioral', [
     difficulty: 'H',
     star: true,
     section: 'Leadership',
-    title: 'Tell me about presenting a major technical investment — a rewrite, platform migration, or multi-quarter refactor — to engineering or business leadership. How did you make the case?',
+    title: 'Tell me about pitching a major technical investment to leadership.',
     tags: [ 'staff', 'leadership', 'communication', 'executive-alignment' ],
     related: [ 'behav-30', 'behav-34' ],
     listenFor: '- Translated technical language to business outcomes: "20% faster CI saves $200K/year and 2 hours per engineer per week"\n- Connected technical debt to user impact and business risk — not just developer annoyance\n- Anticipated and pre-addressed the top objections before the meeting\n- Offered options with tradeoffs — not "we must do X" but "here are three paths with different risk and cost profiles"\n- Got sponsorship from at least one senior leader before the formal presentation\n\n**A strong proposal contains:**\n- Problem statement in user/business terms (not technical terms)\n- Current cost (slowed velocity, incident frequency, engineer attrition)\n- Three paths: do nothing, minimal investment, full investment — with tradeoffs\n- Timeline, milestones, resource ask\n- Success metrics (measurable, not vague)',
     starGuide: `- **S** — the investment you proposed and the business pain behind it.
 - **T** — the audience, the decision they had to make, and their main worry (cost, risk, roadmap impact).
 - **A** — the cost of doing nothing in their terms, the options you offered (do nothing / minimal / full), the sponsor you lined up, how you handled the hardest question.
-- **R** — the decision, the resources granted, and whether the promised metrics were hit.`,
+- **R** — the decision, the resources granted, and whether the promised metrics were hit.
+- Interviewer follow-up: How did you make the case? (presenting a rewrite, platform migration, or multi-quarter refactor to engineering or business leadership)`,
     redFlags: '- Presented purely technical rationale — leadership can\'t assess it and defaults to no\n- "We need to do this because it\'s the right thing to do" — no data, no business case\n- No alternatives — came across as closed-minded or having already decided\n- Didn\'t anticipate leadership\'s main concerns (cost, timeline, risk, team impact)'
   },
   {
@@ -620,7 +632,7 @@ QuestionDB.register('behavioral', [
     difficulty: 'H',
     star: false,
     section: 'Leadership',
-    title: 'How do you approach technical debt across a large codebase with many contributors? Tell me about a time you drove a debt-reduction effort that actually stuck.',
+    title: 'Tell me about a tech-debt reduction effort that stuck.',
     tags: [ 'staff', 'leadership', 'technical-debt', 'engineering-culture' ],
     related: [ 'behav-33', 'behav-35', 'behav-53', 'behav-41' ],
     listenFor: `- Has a framework for classifying debt: deliberate (shortcut to ship) vs. inadvertent (didn't know better) vs. bit-rot (entropy, deprecated APIs, targetSdk drift)
@@ -636,7 +648,8 @@ QuestionDB.register('behavioral', [
     starGuide: `- **S** — the codebase, the contributors, and the debt that hurt most.
 - **T** — what you were trying to change: the debt itself, or the way the team handles debt.
 - **A** — how you quantified it, how you got it onto the roadmap, the cadence or allocation you set up, the guard-rails that stopped regrowth.
-- **R** — the measured improvement, and whether the process is still running without you.`,
+- **R** — the measured improvement, and whether the process is still running without you.
+- Interviewer follow-up: How do you approach technical debt across a large codebase with many contributors? (a time you drove a debt-reduction effort that actually stuck)`,
     redFlags: '- "We do quarterly debt sprints" — isolated effort, not systemic\n- No data connecting debt to business impact — "it just feels bad"\n- No prioritization — clearing everything first loses team buy-in and PM support\n- Debt stays in people\'s heads — not written down, not tracked, forgotten after the sprint'
   },
   {
@@ -646,14 +659,15 @@ QuestionDB.register('behavioral', [
     difficulty: 'H',
     star: true,
     section: 'Leadership',
-    title: 'Tell me about a time you raised the technical quality or standards for an entire team — not just one project. How did you make it stick?',
+    title: 'Tell me about raising the quality bar for a whole team.',
     tags: [ 'staff', 'leadership', 'engineering-culture', 'quality' ],
     related: [ 'behav-34', 'behav-31', 'behav-59' ],
     listenFor: '- Started with observation and data — not "I think we should do X"\n- Changed the system (processes, tooling, CI gates) not just the people — process beats willpower\n- Demonstrated, didn\'t dictate — wrote the first example, ran the first workshop, did the first review\n- Measured improvement: before/after crash rates, test coverage, review turnaround time\n- Had patience — cultural change is measured in months, not sprints\n\n**Concrete examples of raising the bar (any of these):**\n- Introduced a lint rule that eliminated a whole class of bugs\n- Added a required test coverage gate to CI\n- Created a code review checklist the whole team adopted\n- Set up a tech talk series that normalized knowledge sharing\n- Established an ADR process so architectural decisions are durable',
     starGuide: `- **S** — the team-wide quality problem and its evidence (crash clusters, review churn, flaky CI, regressions per release).
 - **T** — the standard you wanted to raise and why it had to be systemic, not one project.
 - **A** — the data you started from, the system change (lint rule, CI gate, review checklist, screenshot tests), how you demonstrated it first and earned buy-in.
-- **R** — the before/after metric, and proof it is still in place six months later.`,
+- **R** — the before/after metric, and proof it is still in place six months later.
+- Interviewer follow-up: How did you make it stick? (raised the technical standards for an entire team, not just one project)`,
     redFlags: '- Raised the bar by being more demanding in code review without explaining why — demoralized the team\n- Made process changes without buy-in — people worked around them\n- Can\'t measure the impact — "I think it\'s better now"\n- Did it for one project but it didn\'t spread — no systemic change, just local heroism'
   },
   {
@@ -663,14 +677,15 @@ QuestionDB.register('behavioral', [
     difficulty: 'M',
     star: true,
     section: 'Leadership',
-    title: 'How do you evaluate whether a technical decision will hold up over time? Give an example where your prediction was right — or wrong.',
+    title: 'How do you judge whether a technical decision will hold up over time?',
     tags: [ 'staff', 'leadership', 'decision-making', 'technical-judgment' ],
     related: [ 'behav-30', 'behav-37' ],
     listenFor: '- Has concrete dimensions, not just intuition: scalability of the model, coupling to external APIs, team\'s ability to maintain it long-term\n- Applies the \'extension test\': will adding the next feature in this area be easy or painful?\n- Has an example where they were *wrong* — this is more revealing than a success story\n- Knows when \'good enough now\' is the right call even if it won\'t scale\n\n**Framework for evaluation:**\n- **Reversibility**: how hard is it to change if wrong? Prefer reversible decisions at the start.\n- **Coupling**: does this create tight coupling to something that might change (a library version, a third-party API, a platform behavior)?\n- **Extension points**: will adding the 3rd feature in this area be as easy as the 1st?\n- **Cognitive load**: will an engineer who joins in 2 years understand why this exists without finding the Slack thread?',
     starGuide: `- **S** — the decision and the alternatives considered.
 - **T** — what you had to predict (scale, team growth, platform direction).
 - **A** — the reasoning: reversibility, coupling, the extension test, what you deliberately left out.
-- **R** — how it looked one to two years later; if wrong, what signal you missed and how you now check for it.`,
+- **R** — how it looked one to two years later; if wrong, what signal you missed and how you now check for it.
+- Interviewer follow-up: How did you evaluate it? Give an example where your prediction was right — or wrong.`,
     redFlags: '- Only has examples where they were right — no intellectual honesty\n- "I just go with my gut" — no framework, no transferable reasoning\n- Over-engineers for hypothetical scale that never materializes\n- Never revisits old decisions — treats them as permanent once made'
   },
   {
@@ -680,14 +695,15 @@ QuestionDB.register('behavioral', [
     difficulty: 'H',
     star: false,
     section: 'Leadership',
-    title: 'Tell me about a time you had to stop or reverse a technical decision that was already underway — either your own or someone else\'s.',
+    title: 'Tell me about a time you reversed a technical decision already underway.',
     tags: [ 'staff', 'leadership', 'decision-making', 'courage' ],
     related: [ 'behav-36', 'behav-30' ],
     listenFor: '- Caught it early — had signals before the full cost was sunk, didn\'t wait until launch\n- Gathered concrete evidence before raising the concern — not just intuition, not just their preference\n- Handled the conversation with empathy — the original decision-maker had to be brought along, not embarrassed\n- Proposed a clear path forward: what to do instead, how to migrate, how to recover gracefully\n- Extracted the lesson: what would have caught this earlier? What process would prevent it next time?\n\n**The key signal:** Did they have the courage to raise it even when it was socially uncomfortable? Did they bring a solution or just a complaint?',
     starGuide: `- **S** — the decision already underway, who owned it, and how much had been invested.
 - **T** — the signal that it was wrong and why you were the one to raise it.
 - **A** — the evidence you gathered, how you raised it (especially to someone senior), the alternative and recovery path you proposed, how you handled the sunk cost.
-- **R** — what was stopped or reversed, the cost saved, and the process change that would catch it earlier next time.`,
+- **R** — what was stopped or reversed, the cost saved, and the process change that would catch it earlier next time.
+- Interviewer follow-up: Stop or reverse it, either your own decision or someone else's?`,
     redFlags: '- Never had to stop a decision — suggests they either never make bold bets, or never raise concerns about others\'\n- Reversed it unilaterally without involving the original decision-makers — creates resentment\n- Raised the concern but caved under social pressure without new information\n- No post-mortem — didn\'t extract lessons to prevent it from happening again\n- Describes a very minor course-correction — not a true reversal under pressure'
   },
   {
@@ -697,14 +713,15 @@ QuestionDB.register('behavioral', [
     difficulty: 'M',
     star: true,
     section: 'Collaboration',
-    title: 'Tell me about a time you gave critical feedback to a peer. How did you approach it?',
+    title: 'Tell me about giving critical feedback to a peer.',
     tags: [ 'collaboration', 'feedback', 'communication' ],
     related: [ 'behav-4', 'behav-45' ],
     listenFor: '- Went directly to the person — not their manager, not other teammates\n- Framed feedback around specific behavior and impact, not personality: "the PR had three unhandled error paths" not "you\'re careless"\n- Was private and timely — not during a group standup or code review in front of others\n- Checked their own intent first: is this to help the person, or to vent?\n- Followed up to see whether anything changed — didn\'t treat feedback as a one-shot event\n\n**What makes feedback land:**\n- Specific example, not a pattern accusation: "In Tuesday\'s PR review..."\n- Impact: "This caused the test suite to take 40% longer"\n- Request: "In the future, could you..."',
     starGuide: `- **S** — the peer, the pattern you observed, and its impact on the team or product.
 - **T** — why it was yours to raise, and what you wanted to change.
 - **A** — when and where you raised it, the specific example + impact + request you gave, how they reacted, and the follow-up.
-- **R** — what changed in their behaviour and in the working relationship.`,
+- **R** — what changed in their behaviour and in the working relationship.
+- Interviewer follow-up: How did you approach it? (a time you gave critical feedback)`,
     redFlags: '- Went to their manager instead of talking directly first\n- Gave vague feedback: "your code quality has been low" with no specific examples\n- Never gives critical feedback because they don\'t want to damage the relationship\n- Gave feedback publicly in a way that embarrassed the person'
   },
   {
@@ -714,7 +731,7 @@ QuestionDB.register('behavioral', [
     difficulty: 'M',
     star: true,
     section: 'Ownership',
-    title: 'Tell me about a deadline you knew you would miss. How did you deliver the bad news and renegotiate the commitment?',
+    title: 'Tell me about a deadline you knew you would miss.',
     tags: [ 'ownership', 'communication', 'accountability', 'deadlines', 'stakeholders', 'negotiation' ],
     related: [ 'behav-2', 'behav-11', 'behav-40', 'behav-47', 'behav-73' ],
     listenFor: `- Communicated early — as soon as the problem was clear, not on the original delivery date
@@ -729,7 +746,8 @@ QuestionDB.register('behavioral', [
     starGuide: `- **S** — the commitment, who it was made to, and what changed.
 - **T** — when you knew it would slip and what was at stake downstream (a marketing date, a partner integration, a release train).
 - **A** — how fast you raised it, the options you brought and your recommendation, the actual conversation, and what was agreed.
-- **R** — whether you hit the revised commitment, and what you now do to see slips earlier.`,
+- **R** — whether you hit the revised commitment, and what you now do to see slips earlier.
+- Interviewer follow-up: How did you deliver the bad news and renegotiate the commitment?`,
     redFlags: `- Waited and hoped the problem would resolve itself — stakeholders heard after the miss, not before
 - Minimized the severity to avoid a difficult conversation
 - Came without a plan — dropped the news and waited for leadership to solve it
@@ -744,14 +762,15 @@ QuestionDB.register('behavioral', [
     difficulty: 'M',
     star: false,
     section: 'Delivery',
-    title: 'Tell me about a time your estimate was significantly wrong. What caused it and what did you change?',
+    title: 'Tell me about an estimate that was badly wrong.',
     tags: [ 'estimation', 'delivery', 'planning' ],
     related: [ 'behav-2', 'behav-11', 'behav-39' ],
     listenFor: '- Has a real example — meaningfully off (2x or more), not a minor rounding error\n- Identifies the root cause honestly: unknown unknowns, underestimated complexity, hidden dependencies, scope creep they didn\'t catch\n- Re-estimated as soon as reality diverged — didn\'t stay silent until the deadline passed\n- Describes a concrete change to their estimation process afterward\n- Doesn\'t frame it entirely as external factors\n\n**Common root causes worth probing:**\n- "I estimated the happy path and didn\'t account for edge cases or integration work"\n- "I hadn\'t understood the dependency on another team"\n- "The spike revealed the chosen approach was wrong"\n- "Scope expanded and I absorbed it without re-estimating"',
     starGuide: `- **S** — the work, your estimate, and the actual.
 - **T** — who relied on the estimate and what it drove (a launch date, a staffing plan).
 - **A** — when you noticed the divergence, how quickly you re-estimated and told people, and the root cause of the gap.
-- **R** — the outcome, and the concrete change to how you estimate now (spikes first, ranges with confidence, explicit buffers for integration and store review).`,
+- **R** — the outcome, and the concrete change to how you estimate now (spikes first, ranges with confidence, explicit buffers for integration and store review).
+- Interviewer follow-up: What caused it and what did you change? (significantly wrong)`,
     redFlags: '- Blames others for scope changes without acknowledging their own estimation error\n- "Estimates are always wrong" — refuses to reflect or improve\n- Never re-estimates when reality diverges — keeps working toward the original date in silence\n- Pads all estimates by 2x without being transparent about it'
   },
   {
@@ -761,14 +780,15 @@ QuestionDB.register('behavioral', [
     difficulty: 'M',
     star: true,
     section: 'Collaboration',
-    title: 'Tell me about working with a PM who consistently deprioritized technical work. How did you handle it?',
+    title: 'Tell me about a PM who kept deprioritizing technical work.',
     tags: [ 'collaboration', 'product', 'communication', 'advocacy' ],
     related: [ 'behav-6', 'behav-43' ],
     listenFor: '- Translated technical concerns into business impact: "this component causes 30% of our crashes, affecting X% of DAU"\n- Built the relationship before trying to change prioritization\n- Found a creative compromise: embedded refactors in feature work, negotiated a regular debt allocation\n- Framed technical work as an enabler: "if we fix this, the next feature in this area ships twice as fast"\n- Escalated constructively if needed — involved their engineering lead, didn\'t go around the PM',
     starGuide: `- **S** — the PM, their goals, and the technical work that kept losing.
 - **T** — what that work was costing (crashes, velocity, an upcoming targetSdk or library deadline).
 - **A** — how you translated it into their metrics, the compromise you negotiated (allocation, bundling with feature work), any escalation and how you kept the relationship.
-- **R** — what got prioritized, the measured effect, and how the PM treats technical work now.`,
+- **R** — what got prioritized, the measured effect, and how the PM treats technical work now.
+- Interviewer follow-up: How did you handle it? (working with a PM who consistently deprioritized technical work)`,
     redFlags: '- Only vented frustration to other engineers — never addressed it directly\n- Went around the PM to force prioritization — damaged the relationship\n- Framed technical needs in engineering terms the PM couldn\'t evaluate\n- Gave up and shipped increasingly fragile code without escalating'
   },
   {
@@ -778,7 +798,7 @@ QuestionDB.register('behavioral', [
     difficulty: 'E',
     star: false,
     section: 'Collaboration',
-    title: 'Tell me about working closely with a designer to implement a feature. How did you handle gaps between the spec and what was feasible?',
+    title: 'Tell me about a gap between a design spec and what was feasible.',
     tags: [ 'collaboration', 'design', 'communication' ],
     related: [ 'behav-76', 'behav-6' ],
     listenFor: `- Engaged design early — raised feasibility concerns before the spec was finalized, not after
@@ -790,7 +810,8 @@ QuestionDB.register('behavioral', [
     starGuide: `- **S** — the feature and the design spec.
 - **T** — the gap between the spec and what was feasible or complete.
 - **A** — when you raised it, the alternatives you prototyped, how you agreed the missing states, and the review loop you set up.
-- **R** — what shipped, how close it was to the intent, and what changed in how you and design work together.`,
+- **R** — what shipped, how close it was to the intent, and what changed in how you and design work together.
+- Interviewer follow-up: How did you handle gaps between the spec and what was feasible? (working closely with a designer to implement a feature)`,
     redFlags: `- Implemented designs without questioning edge cases — left gaps for users to discover
 - "Designers don't understand engineering" — dismissive rather than collaborative
 - Shipped something visually off from the spec without looping back to design
@@ -803,14 +824,15 @@ QuestionDB.register('behavioral', [
     difficulty: 'M',
     star: false,
     section: 'Leadership',
-    title: 'Tell me about a time you advocated for your team\'s needs — time for tech work, tooling, or headcount. How did you make the case?',
+    title: 'Tell me about advocating for your team\'s needs.',
     tags: [ 'advocacy', 'leadership', 'communication', 'influence' ],
     related: [ 'behav-21', 'behav-41' ],
     listenFor: '- Identified a real gap with a measurable cost: slow CI costs 2 hours per engineer per week, on-call burden is causing attrition risk\n- Translated the need into business terms leadership could assess\n- Built the case with data and found allies before escalating\n- Was specific about what they were asking for and what success looks like: "with this investment, we cut CI time by 50% and ship the backlog in Q4"\n- Escalated to the right person at the right time',
     starGuide: `- **S** — the team need (CI capacity, device lab, on-call relief, headcount) and its measured cost.
 - **T** — who could grant it and what they cared about.
 - **A** — the case in business terms, the specific ask and success metric, allies you found, and what you did after the first "no".
-- **R** — what was granted, and whether the promised improvement showed up.`,
+- **R** — what was granted, and whether the promised improvement showed up.
+- Interviewer follow-up: How did you make the case? (a time you advocated for your team's needs: time for tech work, tooling, or headcount)`,
     redFlags: '- Only vents frustration to teammates — never takes it up the chain\n- Makes vague asks: "the team is overloaded" without specifics or a proposal\n- Advocates once, hears no, and permanently drops it\n- Advocates for team comfort rather than team effectiveness'
   },
   {
@@ -837,14 +859,15 @@ QuestionDB.register('behavioral', [
     difficulty: 'M',
     star: true,
     section: 'Collaboration',
-    title: 'Tell me about a time a teammate wasn\'t meeting expectations. How did you handle it without formal authority?',
+    title: 'Tell me about a teammate who was not meeting expectations.',
     tags: [ 'collaboration', 'conflict', 'feedback', 'leadership' ],
     related: [ 'behav-38', 'behav-4' ],
     listenFor: '- Talked to the person directly and privately first — not their manager, not the broader team\n- Was specific about behavior and impact, not vague impressions\n- Gave the benefit of the doubt: asked what was going on before assuming intent\n- Gave it time to improve before escalating\n- Protected the team\'s health without throwing the person under the bus publicly\n\n**What makes it hard:** No formal authority. Others may be quietly covering for them. The root cause may be unclear expectations, personal circumstances, or role misfit — not laziness.',
     starGuide: `- **S** — what you observed (missed commitments, review quality, reliability) and its effect on the team.
 - **T** — your relationship to them (peer, tech lead without reports) and why you acted.
 - **A** — the private conversation, what you learned about the cause, the support or clearer expectations you offered, and when and how you involved their manager.
-- **R** — what changed for them and for the team.`,
+- **R** — what changed for them and for the team.
+- Interviewer follow-up: How did you handle it without formal authority? (a time a teammate wasn't meeting expectations)`,
     redFlags: '- Went to the person\'s manager without talking to them directly first\n- Covered for them indefinitely — created unfairness the team would eventually resent\n- Made it a group complaint rather than a direct conversation\n- Couldn\'t give a specific example — just a vague sense they "weren\'t contributing"'
   },
   {
@@ -871,7 +894,7 @@ QuestionDB.register('behavioral', [
     difficulty: 'M',
     star: false,
     section: 'Delivery',
-    title: 'Tell me about a time requirements changed significantly mid-project. How did you manage the impact?',
+    title: 'Tell me about requirements changing mid-project.',
     tags: [ 'delivery', 'planning', 'communication', 'scope' ],
     related: [ 'behav-11', 'behav-39', 'behav-26' ],
     listenFor: `- Immediately surfaced the impact of the change: "this adds 2 weeks and removes feature X unless we cut Y"
@@ -882,7 +905,8 @@ QuestionDB.register('behavioral', [
     starGuide: `- **S** — the project and the change (new requirement, pivot, platform policy, a partner's API change).
 - **T** — the commitment it threatened.
 - **A** — how fast you sized the impact, the options you put to stakeholders, what you salvaged, and how you recorded the new plan.
-- **R** — what shipped versus the new plan, and what you would set up earlier next time.`,
+- **R** — what shipped versus the new plan, and what you would set up earlier next time.
+- Interviewer follow-up: How did you manage the impact? (requirements changed significantly mid-project)`,
     redFlags: '- Said yes to every change without discussing timeline or scope impact\n- Delivered late without warning because they silently absorbed scope without re-estimating\n- Became rigid — treated any change as a reason to restart all planning\n- Required a formal process for even minor changes — slowed everyone down unnecessarily'
   },
   {
@@ -892,14 +916,15 @@ QuestionDB.register('behavioral', [
     difficulty: 'M',
     star: false,
     section: 'Growth & Culture',
-    title: 'Tell me about a time you were burning out or hitting an unsustainable pace. What did you do?',
+    title: 'Tell me about a time you were burning out.',
     tags: [ 'growth', 'self-awareness', 'sustainability' ],
     related: [ 'behav-15', 'behav-44' ],
     listenFor: '- Recognized the warning signs before full burnout: fatigue, loss of motivation, errors, cynicism\n- Took action: talked to their manager, reprioritized, took time off, redistributed load\n- Diagnosed the root cause: always-on on-call, too many context switches, unclear expectations, undervalued work\n- Made a systemic change — not just "I took a vacation" but "we restructured on-call" or "I learned to protect focus time"\n- Was honest with themselves and their manager about what they needed',
     starGuide: `- **S** — the period and what made the pace unsustainable (on-call load, a launch crunch, context switching).
 - **T** — what was at risk (quality, health, the team).
 - **A** — the warning signs you noticed, the conversation with your manager, what you reprioritized or handed off, the systemic fix.
-- **R** — what changed for you and for the team, and the early-warning habit you keep now.`,
+- **R** — what changed for you and for the team, and the early-warning habit you keep now.
+- Interviewer follow-up: What did you do? (or hitting an unsustainable pace)`,
     redFlags: '- Claims they\'ve never experienced workload pressure — low self-awareness\n- "Just pushed through it" with no systemic change — will hit the same wall again\n- Suffered in silence until they quit or made serious errors\n- Attributes it entirely to external factors with no reflection on what they could have controlled'
   },
   {
@@ -926,14 +951,15 @@ QuestionDB.register('behavioral', [
     difficulty: 'M',
     star: false,
     section: 'Growth & Culture',
-    title: 'Tell me about joining a new team or company. How did you build trust and establish credibility?',
+    title: 'Tell me about building trust on a new team.',
     tags: [ 'growth', 'onboarding', 'trust', 'adaptability' ],
     related: [ 'behav-7', 'behav-44' ],
     listenFor: '- Listened and observed before proposing changes — understood why things were done before suggesting improvements\n- Sought early, visible wins: identified and shipped something real before trying to shift how the team works\n- Made commitments and kept them — reliability builds trust faster than brilliance\n- Invested in one-on-ones — relationships are built individually, not just in group settings\n- Was transparent about their gaps and asked for help rather than pretending to know everything',
     starGuide: `- **S** — the new team and what you walked into.
 - **T** — what you needed to earn before you could change anything.
 - **A** — first 30 days (listen, 1:1s, small reliable deliveries), 60 days (a visible win), 90 days (the first improvement you proposed, grounded in what you learned).
-- **R** — the signal trust was there (asked into decisions, given ownership), and what you would do the same next time.`,
+- **R** — the signal trust was there (asked into decisions, given ownership), and what you would do the same next time.
+- Interviewer follow-up: How did you build trust and establish credibility? (joining a new team or company)`,
     redFlags: '- Came in immediately proposing large changes before understanding the context\n- "Just did my work" — no intentional relationship-building\n- Treated trust as automatic — didn\'t see it as something to earn\n- Focused purely on technical reputation and ignored the human relationships'
   },
   {
@@ -943,14 +969,15 @@ QuestionDB.register('behavioral', [
     difficulty: 'H',
     star: true,
     section: 'Ownership',
-    title: 'Tell me about a time you took over a project that was already in trouble. How did you assess it and what did you do?',
+    title: 'Tell me about taking over a project in trouble.',
     tags: [ 'ownership', 'leadership', 'delivery', 'accountability' ],
     related: [ 'behav-39', 'behav-46' ],
     listenFor: '- Assessed before acting — read the code, talked to the people involved, understood what "in trouble" actually meant before making changes\n- Separated technical problems from team/process problems — both usually coexist\n- Reset expectations honestly with leadership: "this will take 3 more months, not 1"\n- Set a new baseline rather than inheriting an unrealistic commitment and silently failing against it\n- Preserved the morale of the people already on the project — didn\'t make them feel blamed\n\n**The key signal:** Could they deliver hard news upward AND keep the existing team engaged? Both are required.',
     starGuide: `- **S** — the project, how it got into trouble, and the inherited commitment.
 - **T** — what you were asked to do and what you decided "rescued" meant.
 - **A** — the first two weeks of assessment (code, people, plan), the honest reset you took to leadership, the technical and process changes, how you kept the existing team engaged.
-- **R** — what shipped against the reset plan, and the team's state at the end.`,
+- **R** — what shipped against the reset plan, and the team's state at the end.
+- Interviewer follow-up: How did you assess it and what did you do? (already in trouble)`,
     redFlags: '- First move was to rewrite everything from scratch — usually wrong and demoralizing\n- Inherited unrealistic commitments and didn\'t push back — then failed to hit them\n- Blamed the previous engineers publicly — destroys trust immediately\n- Accepted the project without questioning inherited timelines and scope'
   },
   {
@@ -960,7 +987,7 @@ QuestionDB.register('behavioral', [
     difficulty: 'M',
     star: true,
     section: 'Leadership',
-    title: 'Describe a time you had to choose between paying down technical debt and shipping a feature. How did you prioritize?',
+    title: 'Tell me about choosing between tech debt and a feature.',
     tags: [ 'trade-off', 'technical-debt', 'delivery', 'prioritization' ],
     related: [ 'behav-34', 'behav-41', 'behav-10' ],
     listenFor: `- An explicit rule for the call: does the debt sit on the path of this feature (pay it now), is it a risk multiplier (crashes, data loss, security), or is it merely ugly (defer)?
@@ -971,7 +998,8 @@ QuestionDB.register('behavioral', [
     starGuide: `- **S** — the feature, its deadline, and the debt sitting in its way.
 - **T** — the decision you owned and who else had a stake (PM, other teams touching the code).
 - **A** — the rule you used, the numbers on each side, the middle path you chose, and how you recorded and communicated the deferred cost.
-- **R** — what shipped, what the debt cost in the meantime, and when it was cleared.`,
+- **R** — what shipped, what the debt cost in the meantime, and when it was cleared.
+- Interviewer follow-up: How did you prioritize? (a time you had to choose between paying down technical debt and shipping a feature)`,
     redFlags: `- No framework — just intuition, or "we always ship features first" / "we always refactor first"
 - Talks about shipping fast without mentioning tests, review, or monitoring
 - Knowingly takes shortcuts but never surfaces the debt — no ticket, no doc, no heads-up to anyone
@@ -1052,12 +1080,13 @@ QuestionDB.register('behavioral', [
     difficulty: 'E',
     star: true,
     section: 'Growth & Culture',
-    title: 'Why do you want to change jobs, and why Walmart specifically? (Verified Walmart HR question)',
+    title: 'Why do you want to change jobs, and why Walmart?',
     listenFor: '- Pull factors (growth, scope, product impact) more than push factors (escaping a bad manager)\n- Specific knowledge of Walmart Global Tech: omnichannel retail scale, millions of transactions/day, tech-forward investment, open-source presence\n- Honest, non-transactional motivation — not only compensation\n\n**Context:** Top-3 sourced HR question from Walmart interview reports (AmbitionBox)',
     starGuide: `Not a STAR story — use a three-beat shape instead:
 - **Now** — what you have done and learned in your current role (one concrete achievement).
 - **Gap** — the thing you want next that your current role cannot offer (scale, product surface, scope), phrased as a pull, never a complaint.
-- **Why here** — something concrete about this company's apps, scale, or team charter that matches that gap.`,
+- **Why here** — something concrete about this company's apps, scale, or team charter that matches that gap.
+- Interviewer follow-up: Why Walmart specifically? (verified Walmart HR question)`,
     redFlags: '- Generic answer that could apply to any company\n- Only mentions money\n- Badmouths current team',
     tags: [ 'walmart', 'motivation', 'hr' ],
     related: [ 'behav-7', 'behav-15' ]
@@ -1069,12 +1098,13 @@ QuestionDB.register('behavioral', [
     difficulty: 'H',
     star: true,
     section: 'Leadership',
-    title: 'Deep-dive on a project you owned: what would you improve, and how would you scale it? (Verified Walmart hiring-manager round format)',
+    title: 'Walk me through a project you owned end to end.',
     listenFor: '- End-to-end ownership narrative: problem, constraints, decisions, trade-offs, outcome with numbers\n- Honest critique of own design — specific improvements, not generic \'better tests\'\n- Scaling reasoning tied to real bottlenecks (data volume, team growth, release cadence)\n- Comfort being challenged — updates position when pressed with new constraints\n\n**Context:** The Walmart hiring-manager round consistently walks your current project with improve/scale follow-ups (both GfG SDE-III reports)',
     starGuide: `- **S** — the project, the users, and why it mattered; be ready to draw the architecture from memory.
 - **T** — your exact ownership boundary.
 - **A** — three key decisions, each with the alternative you rejected and why.
-- **R** — before/after metrics; then "what I'd improve" (specific) and "at 10x, what breaks first" (users, data volume, team size, release cadence).`,
+- **R** — before/after metrics; then "what I'd improve" (specific) and "at 10x, what breaks first" (users, data volume, team size, release cadence).
+- Interviewer follow-up: What would you improve, and how would you scale it? (deep-dive; verified Walmart hiring-manager round format)`,
     redFlags: '- Cannot explain own system beyond the happy path\n- Defensive when probed on trade-offs\n- Improvements are vague (\'add caching\') with no bottleneck reasoning',
     tags: [ 'walmart', 'leadership', 'hiring-manager', 'system-design', 'palo-alto' ],
     related: [ 'behav-20', 'behav-30', 'sd-86' ]
@@ -1086,12 +1116,13 @@ QuestionDB.register('behavioral', [
     difficulty: 'M',
     star: false,
     section: 'Collaboration',
-    title: 'Describe explaining a technical solution to a non-technical stakeholder. (Verified Walmart senior-track question)',
+    title: 'Describe explaining a technical solution to a non-technical stakeholder.',
     listenFor: '- Translates to business terms: cost, risk, revenue, time — not jargon\n- Checks understanding; invites questions\n- Uses analogies/visuals appropriately without condescension\n- Ties the recommendation to a decision the stakeholder needed to make\n\n**Context:** Verified from Walmart data-platform senior interview (round 3)',
     starGuide: `- **S** — the stakeholder (PM, support lead, exec, legal) and the decision they faced.
 - **T** — the technical point they needed to understand (e.g. why a forced update is needed, why offline sync takes a quarter, what a staged rollout protects).
 - **A** — how you framed it in their terms (cost, risk, time), the analogy or visual you actually used, how you checked understanding.
-- **R** — the decision it enabled, and what you would explain differently.`,
+- **R** — the decision it enabled, and what you would explain differently.
+- Source label: verified Walmart senior-track question.`,
     redFlags: `- Explains implementation details to a business audience
 - One-way lecture with no comprehension check
 - Condescending simplification, or hides the real risk to make the message easier
@@ -1124,12 +1155,13 @@ QuestionDB.register('behavioral', [
     difficulty: 'H',
     star: true,
     section: 'Delivery',
-    title: 'Tell me about a time you pulled the plug on a release mid-flight — rolling it back or halting it — and had to own the call.',
+    title: 'Tell me about a time you halted or rolled back a release mid-flight.',
     listenFor: '- Decision criteria stated concretely: error-budget burn, user-impact signal, confidence in root cause — not gut feel\n- Owns the call personally, including its cost: marketing reverted, a burned cycle, leadership pushing to press on\n- Handled countervailing pressure well — who wanted to continue, how they weighed it, how the decision stayed blameless for the author of the change\n- Follows through past the rollback: what in the pipeline or canary process let it get that far',
     starGuide: `- **S** — the release and the rollout state (e.g. 10% staged rollout on Play, a server-side feature at 25%).
 - **T** — the signal you saw and your authority to stop it.
 - **A** — the criteria you used, who wanted to continue and how you weighed it, the halt itself (halt rollout, flag off, server rollback — knowing a halted Play rollout does not remove the build from devices already updated), and how you kept it blameless.
-- **R** — what halting cost and saved, and what changed in the pipeline or canary process so the next one is caught earlier.`,
+- **R** — what halting cost and saved, and what changed in the pipeline or canary process so the next one is caught earlier.
+- Interviewer follow-up: How did you pull the plug and own the call? (a time you pulled the plug on a release mid-flight, rolling it back or halting it)`,
     redFlags: '- Story ends at the rollback with no prevention follow-up\n- Uncalibrated in either direction — rolls back at the first blip, or has never rolled anything back\n- Blames the engineer whose change tripped it instead of the decision process\n- Was not the decider and cannot say what they would have done in that seat',
     tags: [ 'delivery', 'release', 'risk', 'ownership' ],
     related: [ 'behav-3', 'behav-37' ],
@@ -1178,12 +1210,13 @@ QuestionDB.register('behavioral', [
     difficulty: 'M',
     star: false,
     section: 'Growth & Culture',
-    title: 'Tell me about a time you were passed over for a promotion or didn\'t get a role you wanted. What did you do?',
+    title: 'Tell me about being passed over for a promotion.',
     listenFor: '- Honest disappointment without lingering bitterness at the manager or panel\n- Sought out the specific gap — and can name it, which proves the feedback conversation was real\n- A concrete multi-month response: changed scope of work, found a sponsor, built visible outcomes\n- Treats the outcome as information — neither a rigged system nor a verdict on their worth',
     starGuide: `- **S** — the role or promotion and the decision.
 - **T** — what you needed to understand and change.
 - **A** — the feedback conversation (the specific gap named), the plan you agreed with your manager, the scope or sponsor you sought, the visible outcomes over six to twelve months.
-- **R** — where it led, and what you now do differently about career conversations.`,
+- **R** — where it led, and what you now do differently about career conversations.
+- Interviewer follow-up: What did you do? (or didn't get a role you wanted)`,
     redFlags: '- Blames politics or the process with zero self-assessment\n- "I just wasn\'t ready" with no follow-up action of any kind\n- Job-hopped at every setback without reflecting on the pattern\n- Cannot recall the feedback they were given',
     tags: [ 'growth', 'career', 'resilience', 'self-awareness' ],
     related: [ 'behav-9', 'behav-15', 'behav-62' ],
@@ -1196,7 +1229,7 @@ QuestionDB.register('behavioral', [
     difficulty: 'H',
     star: true,
     section: 'Leadership',
-    title: 'Walk me through a design doc or RFC you wrote that was contested. How did you drive it to a decision?',
+    title: 'Tell me about a contested design doc you drove to a decision.',
     tags: [ 'leadership', 'rfc', 'design-doc', 'technical-direction', 'influence', 'decision-making' ],
     related: [ 'behav-30', 'behav-21', 'behav-20', 'behav-36' ],
     listenFor: `- The doc framed the problem and the decision needed before the solution — goals, non-goals, constraints, and at least two real alternatives with honest trade-offs
@@ -1210,7 +1243,8 @@ QuestionDB.register('behavioral', [
     starGuide: `- **S** — the problem (e.g. choosing a navigation or state-management approach, modularization strategy, an offline-sync model, adopting KMP for shared logic) and why it needed a written decision.
 - **T** — your role as author and who had to agree.
 - **A** — how you structured the doc, who you pre-socialized it with, the strongest objection and what you changed because of it, and how you forced a decision (decider, deadline, escalation).
-- **R** — the decision, adoption since, and one thing in the doc that proved wrong.`,
+- **R** — the decision, adoption since, and one thing in the doc that proved wrong.
+- Interviewer follow-up: Walk me through a design doc or RFC you wrote that was contested. How did you drive it to a decision?`,
     redFlags: `- The doc was a sales pitch for a predetermined answer — no real alternatives, straw-man options
 - Surprised stakeholders in the review meeting; no pre-reads or one-on-ones
 - Treated every comment as an attack, or caved to the loudest reviewer without new information
@@ -1224,7 +1258,7 @@ QuestionDB.register('behavioral', [
     difficulty: 'M',
     star: true,
     section: 'Collaboration',
-    title: 'Tell me about a time design asked for something that clashed with Android platform conventions — for example a pixel-identical copy of the iOS UI. How did you handle it?',
+    title: 'Tell me about a design request that clashed with Android conventions.',
     tags: [ 'collaboration', 'design', 'android', 'platform-conventions', 'disagreement', 'accessibility' ],
     related: [ 'behav-42', 'behav-6', 'behav-78' ],
     listenFor: `- Knows the concrete conventions at stake and why they matter to users: system back and predictive back, edge-to-edge and insets, Material components and motion, top-app-bar vs. iOS navigation bar, share sheets, permission flows, TalkBack and font scaling, large screens and foldables
@@ -1235,7 +1269,8 @@ QuestionDB.register('behavioral', [
     starGuide: `- **S** — the feature and the design ask (e.g. custom back arrow that ignores system back, a bottom sheet that breaks TalkBack focus order, a fixed-size layout that breaks at large font sizes).
 - **T** — what was at risk for Android users, and the relationship you needed to keep with design.
 - **A** — how you raised it (prototype, guideline, accessibility check), the brand-vs-platform split you proposed, what you conceded.
-- **R** — what shipped, the user/quality result, and the rule the design system adopted.`,
+- **R** — what shipped, the user/quality result, and the rule the design system adopted.
+- Interviewer follow-up: How did you handle it? (a time design asked for something that clashed with Android platform conventions, for example a pixel-identical copy of the iOS UI)`,
     redFlags: `- "Android users expect Material, end of discussion" — dogmatic, no engagement with brand goals
 - Built the iOS clone silently and let users discover the broken back or accessibility behaviour
 - Cannot name a single concrete platform convention or why it matters
@@ -1248,7 +1283,7 @@ QuestionDB.register('behavioral', [
     difficulty: 'M',
     star: true,
     section: 'Collaboration',
-    title: 'Tell me about a time a backend API did not fit what the mobile client needed. How did you work it out with the backend team?',
+    title: 'Tell me about a backend API that did not fit the mobile client.',
     tags: [ 'collaboration', 'cross-team', 'backend', 'api-design', 'mobile' ],
     related: [ 'behav-58', 'behav-22', 'behav-72', 'behav-78' ],
     listenFor: `- Names the concrete mobile constraint: chatty endpoints (N calls per screen on high-latency networks), over-fetching on metered data, no pagination or cursor, unstable error contract, breaking changes that old app versions in the field cannot absorb
@@ -1259,7 +1294,8 @@ QuestionDB.register('behavioral', [
     starGuide: `- **S** — the screen or feature and the API shape that hurt it.
 - **T** — the client-side cost and the date pressure.
 - **A** — the numbers you brought, how you learned the backend team's constraints, the options you put forward, and the contract you agreed (including backward compatibility for old app versions).
-- **R** — the measured improvement and the lasting change (BFF, contract tests, API review step).`,
+- **R** — the measured improvement and the lasting change (BFF, contract tests, API review step).
+- Interviewer follow-up: How did you work it out with the backend team? (what the mobile client needed)`,
     redFlags: `- Worked around it in the client with retries, caching hacks and parallel calls, without ever raising it
 - "Backend should just do what we ask" — no interest in their constraints or other consumers
 - Ignores old app versions — proposes a breaking change with no migration path
@@ -1296,7 +1332,7 @@ QuestionDB.register('behavioral', [
     difficulty: 'H',
     star: true,
     section: 'Ownership',
-    title: 'Tell me about a launch that failed — it shipped, but did not deliver the impact you expected.',
+    title: 'Tell me about a launch that shipped but missed its expected impact.',
     tags: [ 'ownership', 'failure', 'launch', 'product', 'data' ],
     related: [ 'behav-2', 'behav-46', 'behav-17', 'behav-16' ],
     listenFor: `- Picks a genuine miss — adoption, conversion, retention or performance target missed — not a launch that "went great with minor issues"
@@ -1307,7 +1343,8 @@ QuestionDB.register('behavioral', [
     starGuide: `- **S** — the launch, the hypothesis behind it, and the target.
 - **T** — your role and your stake in its success.
 - **A** — when and how you saw it was missing, the diagnosis (data and user signal), your own share of the cause, the decision you drove next.
-- **R** — the eventual outcome (recovered, pivoted, removed) and the validation step you now do before building.`,
+- **R** — the eventual outcome (recovered, pivoted, removed) and the validation step you now do before building.
+- Interviewer follow-up: It shipped but did not deliver the impact you expected. What happened, and what did you learn?`,
     redFlags: `- Every launch they describe succeeded
 - No success metric was defined, so "failure" is a matter of opinion
 - Blames marketing, design or "users didn't get it" with no self-examination
@@ -1321,7 +1358,7 @@ QuestionDB.register('behavioral', [
     difficulty: 'M',
     star: false,
     section: 'Leadership',
-    title: 'Tell me about your involvement in hiring. How have you raised the bar as an interviewer?',
+    title: 'How have you raised the hiring bar as an interviewer?',
     tags: [ 'leadership', 'hiring', 'interviewing', 'bar-raising' ],
     related: [ 'behav-24', 'behav-35', 'behav-38' ],
     listenFor: `- Interviews against an agreed rubric and signals, and writes evidence-based feedback (what the candidate said and did), not impressions
@@ -1332,7 +1369,8 @@ QuestionDB.register('behavioral', [
     starGuide: `- **S** — the hiring context (team growth, a role you interviewed for, the loop you were part of).
 - **T** — what was wrong or missing (inconsistent signal, a weak question, hires that did not work out).
 - **A** — what you changed (rubric, question, interviewer training, debrief format) and a specific debrief where you held the line or changed your mind.
-- **R** — the effect on the loop (consistency, offer-accept, performance of hires), stated honestly.`,
+- **R** — the effect on the loop (consistency, offer-accept, performance of hires), stated honestly.
+- Interviewer follow-up: Tell me about your involvement in hiring.`,
     redFlags: `- Hires on "gut feel" or culture fit with no rubric
 - Feedback is impressions ("seemed smart", "not senior enough") with no evidence
 - Raising the bar means asking harder trivia or puzzles
