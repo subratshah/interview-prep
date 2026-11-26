@@ -38,6 +38,7 @@ firewall, not Python). Any plain static server works too (`python -m http.server
 ├── .vscode/                # launch.json + tasks.json (tracked despite the ignore rule)
 ├── components/             # HTML partials composed into index.html
 │   ├── README.md
+│   ├── bottom-nav.html
 │   ├── command-palette.html
 │   ├── detail-panel.html
 │   ├── diagram-modal.html
@@ -63,6 +64,7 @@ firewall, not Python). Any plain static server works too (`python -m http.server
 ├── skills/make-notes/     # Agent skill: source → concept notes; reference/format.md
 ├── skills/analyze-interview/ # Agent skill: transcript → cleaned transcript, graded report, playbook in gitignored .interview/; reference/{report-format,playbook}.md
 ├── skills/solve-step-by-step/ # Agent skill: router for DSA / system design / Android concepts → verified, stepwise solution ending in Kotlin; reference/{dsa,system-design,android-concepts,worked-example}.md
+├── skills/quick-answer/   # Agent skill: SD prompt or Android concept → one scannable Markdown card, reasoning inline (no file reads, no Kotlin)
 └── view/
     ├── app.js              # Main application logic (detail layout: see Architecture Notes)
     ├── style.css           # All styles (rem lengths; see Code Style)
@@ -355,7 +357,11 @@ personal stories, private links or logistics. Verify with `node --check data/not
   because "sreq" then matched "search request" and ranking could not tell the difference. Ranking
   weights title › section = tags › type/id/num (`cmdScoreDirect`), a whole-word inverted index
   (`cmdPostings` over `cmdCleanBodyText`) adds hits from every rendered answer card with a ~100-char
-  snippet, and `#tag` / `@section` tokens filter the set with Tab completion.
+  snippet, and `#tag` / `@section` tokens filter the set with Tab completion. On phones (`≤600px`)
+  the palette opens as a bottom sheet identical in behavior to the Menu sheet: it slides up with
+  `sheet-open` / slides down with `sheet-closing` (cubic-bezier easing), the scrim fades in/out
+  with `scrim-in` / `scrim-out`, a drag handle sits at the top of the panel, result cards fill the
+  sheet width, and closing waits for the `sheet-down` animation to end before hiding the overlay.
 - **Roadmap pane** — the topbar `#roadmap-btn` is a `role="switch"` (`toggleRoadmap` →
   `setRoadmapMode`, persisted in `interview-roadmap-mode`). The view is `#detail-roadmap`, a
   **sibling `.detail-inner`** of `#detail-question` inside the detail pane, so it inherits the
@@ -386,6 +392,26 @@ personal stories, private links or logistics. Verify with `node --check data/not
   palette. Opening any question ends roadmap mode; a tab switch keeps it and restarts at the top; a
   sidebar section click keeps it, scrolls to that row and fades the **row label** (`.rm-row-flash`,
   colour only — a flash that touched cell fill would fake a memory level for its duration).
+- **Phone tier** — at `max-width: 600px` (`PHONE` matchMedia in `view/app.js`) the bottom bar
+  (`components/bottom-nav.html`) replaces the focus rail and the topbar: ▤ Questions · 🔍 Search ·
+  ☰ Menu. Each button opens an Android-style modal bottom sheet — rounded top corners, a drag
+  handle, a scrim — closing on the scrim, Esc, its bar button (Search also on ‹). There is
+  deliberately **no swipe-down dismiss** (a bottom flick must not close a sheet). The detail pane
+  starts at the top of the screen; the topbar shows only as the Questions sheet's header. Touch
+  targets are ~29px (`pointer: coarse`, a deliberate 20% below the earlier 36px) and the bottom bar is
+  40px tall (`--bn-h`; icon and label are sized to fit it exactly). Search and Menu sheets wrap
+  their content, capped below the status bar; scrollbars are hidden inside sheets. Roadmap geometry
+  shrinks to `--rm-label 5.3333rem` / `--rm-cell 1.1111rem`. `--kb` tracks the on-screen keyboard
+  (only while a text field has focus) so the search sheet's input stays above it. Swipe gestures:
+  horizontal on the detail pane steps prev/next, a left-edge swipe opens the Questions sheet. The bar
+  is `display: none` above 600px. Wired by `initBottomNav` in `view/app.js` (menu rows proxy clicks
+  to `#roadmap-btn` / `#mode-toggle` / `#theme-toggle` / `#reset-memory-btn` via `data-proxy`).
+  Search and Menu sheets use `sheet-open` / `sheet-closing` and `scrim-in` / `scrim-out`; those
+  classes animate only at ≤600px without reduced motion, and `afterSheetAnimation` hides a sheet when
+  its `sheet-down` ends — or at once when no animation runs, which is what keeps the desktop palette
+  instant. The phone Search rules are id-scoped (`#cmd-overlay`, `#cmd-panel`) because the global
+  palette rules come later in `style.css`; results render in `.cmd-group` wrappers so the phone list
+  can run bottom to top with each label on its own group.
 - **No framework** — vanilla `<script>` tags (no ES modules), IIFE namespace pattern (`QuestionDB`,
   `RoadmapDB`, app state). Load order in `index.template.html` is load-bearing: `view/app.js`
   defines `window.QuestionDB` before any `/data/*.js` registers into it, and `data/roadmaps.js`
