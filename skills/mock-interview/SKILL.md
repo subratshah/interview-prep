@@ -38,7 +38,7 @@ Use this skill to run an interviewer-led mock interview or focused interview-pre
    - Ask one follow-up at a time based on the user's answer.
 
 4. **Evaluate**
-   - Compare the answer with the stored fields for its topic (schema in `AGENTS.md`):
+   - Compare the answer with the stored fields for its topic (see `data/*.js`):
      android / data-structures -> `answer` (short summary), `keyPoints` (full detail),
      `complexity` (data-structures only), `followUp`, `redFlags`;
      behavioral -> `listenFor`, `starGuide`, `redFlags`;
@@ -70,7 +70,7 @@ Use this skill to run an interviewer-led mock interview or focused interview-pre
 ## Safety and correctness
 
 - Do not invent question IDs or duplicate existing IDs.
-- Preserve the question schema in `AGENTS.md`.
+- Preserve the question schema enforced by `scripts/validate-data.mjs`.
 - Keep server and client behavior aligned around the same progress contract.
 - Keep sensitive data out of logs and question content.
 - Do not claim progress persistence or AI generation unless the relevant path is implemented and verified.
