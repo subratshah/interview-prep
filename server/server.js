@@ -193,6 +193,83 @@ function importProgress(body) {
   return { imported: true };
 }
 
+function patchProgress(body) {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    const e = new Error('request body must be a JSON object');
+    e.status = 400;
+    throw e;
+  }
+  const { ratings, seen } = body;
+  if (ratings !== undefined) {
+    if (!ratings || typeof ratings !== 'object' || Array.isArray(ratings)) {
+      const e = new Error('ratings must be an object');
+      e.status = 400;
+      throw e;
+    }
+    for (const [qid, rating] of Object.entries(ratings)) {
+      if (!(rating === null || (typeof rating === 'string' && VALID_RATINGS.has(rating)))) {
+        const e = new Error(`invalid rating for question ${qid}: ${JSON.stringify(rating)}`);
+        e.status = 400;
+        throw e;
+      }
+    }
+  }
+  if (seen !== undefined) {
+    if (!seen || typeof seen !== 'object' || Array.isArray(seen)) {
+      const e = new Error('seen must be an object');
+      e.status = 400;
+      throw e;
+    }
+    for (const [qid, flag] of Object.entries(seen)) {
+      if (typeof flag !== 'boolean') {
+        const e = new Error(`invalid seen flag for question ${qid}: ${JSON.stringify(flag)}`);
+        e.status = 400;
+        throw e;
+      }
+    }
+  }
+  const now = Date.now();
+  db.exec('BEGIN');
+  try {
+    if (ratings !== undefined) {
+      const insR = db.prepare(
+        'INSERT INTO ratings (question_id, rating, updated_at) VALUES (?, ?, ?) ' +
+        'ON CONFLICT(question_id) DO UPDATE SET rating=excluded.rating, updated_at=excluded.updated_at'
+      );
+      const delR = db.prepare('DELETE FROM ratings WHERE question_id = ?');
+      for (const [qid, rating] of Object.entries(ratings)) {
+        if (rating === null) {
+          delR.run(qid);
+        } else {
+          insR.run(qid, rating, now);
+        }
+      }
+    }
+    if (seen !== undefined) {
+      const insS = db.prepare(
+        'INSERT OR IGNORE INTO seen (question_id, seen_at) VALUES (?, ?)'
+      );
+      const delS = db.prepare('DELETE FROM seen WHERE question_id = ?');
+      for (const [qid, flag] of Object.entries(seen)) {
+        if (flag) {
+          insS.run(qid, now);
+        } else {
+          delS.run(qid);
+        }
+      }
+    }
+    db.exec('COMMIT');
+  } catch (e) {
+    try {
+      db.exec('ROLLBACK');
+    } catch (_) {
+      /* ignore rollback error */
+    }
+    throw e;
+  }
+  return { success: true };
+}
+
 // ---------------------------------------------------------------------------
 // HTTP helpers
 // ---------------------------------------------------------------------------
@@ -294,6 +371,19 @@ function serveStatic(pathname, res) {
   if (safePath !== ROOT && !safePath.startsWith(ROOT + path.sep)) {
     return sendJson(res, 404, { error: 'Not found' });
   }
+  const segments = path.relative(ROOT, safePath).split(path.sep);
+  let denied = false;
+  for (let i = 0; i < segments.length; i++) {
+    const seg = segments[i];
+    const lower = seg.toLowerCase();
+    if (seg.startsWith('.') || seg.endsWith('.') || seg.endsWith(' ') || seg.includes(':') || seg.includes('~') || (i === 0 && lower === 'server')) {
+      denied = true;
+      break;
+    }
+  }
+  if (denied) {
+    return sendJson(res, 404, { error: 'Not found' });
+  }
 
   fs.stat(safePath, (err, stat) => {
     if (err || !stat.isFile()) {
@@ -335,7 +425,7 @@ const server = http.createServer((req, res) => {
   }
   if (req.method === 'OPTIONS') {
     if (origin && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
-      res.setHeader('Access-Control-Allow-Methods', 'GET, PUT, POST, OPTIONS');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, PUT, POST, PATCH, OPTIONS');
       res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
       res.setHeader('Access-Control-Max-Age', '86400');
       res.writeHead(204);
@@ -382,6 +472,11 @@ const server = http.createServer((req, res) => {
   if (pathname === '/api/progress' && req.method === 'PUT') {
     return readJson(req, res, (body) =>
       handleApi(res, () => putProgress(body))
+    );
+  }
+  if (pathname === '/api/progress' && req.method === 'PATCH') {
+    return readJson(req, res, (body) =>
+      handleApi(res, () => patchProgress(body))
     );
   }
   if (pathname === '/api/import' && req.method === 'POST') {

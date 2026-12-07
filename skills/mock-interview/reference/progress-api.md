@@ -51,6 +51,23 @@ Body (both keys required):
 - `seen` must not contain duplicates: the second insert violates the primary key, the transaction
   rolls back and the response is `500 { "error": "Internal server error" }`. Deduplicate first.
 
+## `PATCH /api/progress`
+
+Body (either key may be absent; treat absent as `{}`):
+
+```json
+{
+  "ratings": { "tech-1": "know" },
+  "seen": { "tech-2": true }
+}
+```
+
+- **Merges deltas**: non-null ratings are upserted (updated_at = now), null ratings delete the row; seen `true` inserts (seen_at = now), seen `false` deletes. One transaction for all changes.
+- `ratings` must be a plain object whose values are `"know" | "shaky" | "review" | null`.
+- `seen` must be a plain object whose values are booleans.
+- Otherwise `400 { "error": "<message>" }`.
+- `200` -> `{ "success": true }`.
+
 ## `POST /api/import`
 
 Same body and validation as `PUT`. One-time migration of browser localStorage into an empty store.
@@ -61,7 +78,7 @@ Same body and validation as `PUT`. One-time migration of browser localStorage in
   localStorage holds `interview-ratings` / `interview-seen`; `importLocalStorageToServer` removes
   those two keys only when the response says `imported: true`.
 
-## Validation (`PUT` and `POST`)
+## Validation (`PUT`, `PATCH` and `POST`)
 
 Checked in this order; the first failure returns `400` with that message:
 
@@ -85,7 +102,7 @@ against the bank yourself before writing.
 | `413` | Request body over 5 MB | `{ "error": "Payload too large" }` |
 | `500` | Database could not be opened at startup (server keeps serving static files) | `{ "error": "Database unavailable (read-only mode)" }` |
 | `500` | Any other server-side failure | `{ "error": "Internal server error" }` |
-| `204` | `OPTIONS` from an `http(s)://localhost` or `127.0.0.1` origin (any port); allows `GET, PUT, POST, OPTIONS` and `Content-Type` | empty |
+| `204` | `OPTIONS` from an `http(s)://localhost` or `127.0.0.1` origin (any port); allows `GET, PUT, POST, PATCH, OPTIONS` and `Content-Type` | empty |
 | `405` | `OPTIONS` from any other origin | `{ "error": "origin not allowed" }` |
 | `502` | Proxy only: forwarding to the API failed | `API unavailable` (text/plain) |
 | `503` | Proxy only: the API was not ready within 5 s of being spawned | `API starting` (text/plain, `Retry-After: 1`) |

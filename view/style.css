@@ -262,6 +262,7 @@
   --imp-border: rgba(217, 119, 6, 0.35);
 
   --code-bg: #f3f4f6;
+  --code-color: #9a3412;
   --selected-bg-start: #eff6ff;
   --selected-bg-end: #dbeafe;
   --selected-border: #93c5fd;
@@ -3222,6 +3223,10 @@ body.sb-collapsed.panes-open .workspace .sidebar {
   margin-bottom: 1.25rem;
 }
 
+.empty-desc-phone {
+  display: none;
+}
+
 .empty-state .kbd-hint {
   display: flex;
   flex-wrap: wrap;
@@ -3242,6 +3247,12 @@ body.sb-collapsed.panes-open .workspace .sidebar {
   background: var(--surface2);
   border: 1px solid var(--border2);
   margin: 0 1px;
+}
+
+@media (max-width: 600px) {
+  .empty-desc-dt { display: none; }
+  .empty-desc-phone { display: inline; }
+  .empty-state .kbd-hint { display: none; }
 }
 
 .detail-inner {

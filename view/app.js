@@ -345,6 +345,64 @@ let progressSyncTimer = null;
 let progressSyncInFlight = false;
 let progressSyncQueued = false;
 
+const PROGRESS_SYNCED_KEY = 'interview-progress-synced';
+
+let synced = readSynced() || { ratings: {}, seen: new Set() };
+
+/** What changed going from `base` to the given ratings/seen. */
+function progressDelta(base, ratings, seen) {
+  const r = {};
+  const s = {};
+  for (const id of Object.keys(ratings)) if (base.ratings[id] !== ratings[id]) r[id] = ratings[id];
+  for (const id of Object.keys(base.ratings)) if (!(id in ratings)) r[id] = null;
+  for (const id of seen) if (!base.seen.has(id)) s[id] = true;
+  for (const id of base.seen) if (!seen.has(id)) s[id] = false;
+  return { ratings: r, seen: s };
+}
+
+function hasChanges(delta) {
+  return Object.keys(delta.ratings).length > 0 || Object.keys(delta.seen).length > 0;
+}
+
+function markSynced(ratings, seen) {
+  synced = { ratings: { ...ratings }, seen: new Set(seen) };
+  writeSynced(synced);
+}
+
+function readSynced() {
+  try {
+    const raw = localStorage.getItem(PROGRESS_SYNCED_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return null;
+    return {
+      ratings: typeof parsed.ratings === 'object' && !Array.isArray(parsed.ratings) ? parsed.ratings : {},
+      seen: Array.isArray(parsed.seen) ? new Set(parsed.seen.filter(id => typeof id === 'string')) : new Set(),
+    };
+  } catch (e) {
+    return null;
+  }
+}
+
+function writeSynced(s) {
+  try {
+    localStorage.setItem(PROGRESS_SYNCED_KEY, JSON.stringify({
+      ratings: s.ratings,
+      seen: Array.from(s.seen),
+    }));
+  } catch (e) {}
+}
+
+/** PATCH only the changed keys to the server. Null rating = delete, false seen = remove. */
+async function patchProgressToServer({ ratings, seen }) {
+  const response = await fetch(`${SERVER_API_BASE}/api/progress`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ratings, seen }),
+  });
+  if (!response.ok) throw new Error(`Server error: ${response.status}`);
+}
+
 function scheduleProgressSync() {
   setProgressDirty(true);
   if (progressSyncTimer !== null) return;
@@ -360,8 +418,11 @@ function runProgressSync() {
     return;
   }
   progressSyncInFlight = true;
-  saveProgressToServer({ ratings: state.ratings, seen: state.seen })
+  const sent = { ratings: { ...state.ratings }, seen: new Set(state.seen) };
+  const delta = progressDelta(synced, sent.ratings, sent.seen);
+  (hasChanges(delta) ? patchProgressToServer(delta) : Promise.resolve())
     .then(() => {
+      markSynced(sent.ratings, sent.seen);
       if (!progressSyncQueued) setProgressDirty(false);
     })
     .catch(() => {})
@@ -424,6 +485,13 @@ function purgeCollapsedCardStorage() {
 /**
  * Load progress from server, with localStorage fallback and one-time import.
  * Returns true if server was used successfully.
+ *
+ * When the dirty flag is set, a local change that never reached the API wins
+ * over the server: we apply only the local delta (local vs persisted `synced`,
+ * deletions included) on top of the server data, then PATCH that delta. With no
+ * persisted snapshot we fall back to Object.assign({}, serverRatings,
+ * localRatings) and a union of seen. The empty-server import path still works
+ * and sets `synced` too.
  */
 async function loadProgressWithServerFallback() {
   let server;
@@ -433,48 +501,50 @@ async function loadProgressWithServerFallback() {
     // Server unavailable – fallback handled by caller
     return false;
   }
-  const { ratings, seen } = server;
+  const { ratings: serverRatings, seen: serverSeen } = server;
   const localRatings = readLocalRatings();
   const localSeen = readLocalSeen();
   const localHasData = Boolean(
     (localRatings && Object.keys(localRatings).length) || (localSeen && localSeen.size)
   );
-  const serverHasData = Object.keys(ratings).length > 0 || seen.size > 0;
+  const serverHasData = Object.keys(serverRatings).length > 0 || serverSeen.size > 0;
 
   if (!serverHasData) {
     // Server is empty: one-time wholesale import of whatever localStorage held.
-    // The local copy is shown either way; if the import is refused, the next
-    // sync PUTs it instead of it being silently replaced by an empty set.
     state.ratings = localHasData ? (localRatings || {}) : {};
     state.seen = localHasData ? (localSeen || new Set()) : new Set();
     if (localHasData && !(await importLocalStorageToServer())) {
+      synced = { ratings: {}, seen: new Set() };
       scheduleProgressSync();
     } else {
+      markSynced(state.ratings, state.seen);
       setProgressDirty(false);
     }
     writeLocalProgress();
     return true;
   }
 
-  if (isProgressDirty() && localHasData) {
-    // A change made here never reached the API (server down, or the tab closed
-    // mid-PUT). Merge it in instead of dropping it: the server wins on rating
-    // conflicts, local-only ids are added, `seen` is a union. Gated on the
-    // dirty flag: localStorage is written on every save, so without the flag a
-    // rating removed (or a RESET) on another device came back from this one.
-    state.ratings = Object.assign({}, localRatings || {}, ratings);
-    state.seen = new Set(seen);
-    if (localSeen) localSeen.forEach(id => state.seen.add(id));
+  if (isProgressDirty()) {
+    const delta = progressDelta(synced, localRatings || {}, localSeen || new Set());
+    state.ratings = { ...serverRatings };
+    state.seen = new Set(serverSeen);
+    for (const [id, r] of Object.entries(delta.ratings)) {
+      if (r === null) delete state.ratings[id]; else state.ratings[id] = r;
+    }
+    for (const [id, on] of Object.entries(delta.seen)) {
+      if (on) state.seen.add(id); else state.seen.delete(id);
+    }
     try {
-      await saveProgressToServer({ ratings: state.ratings, seen: state.seen });
+      if (hasChanges(delta)) await patchProgressToServer(delta);
+      markSynced(state.ratings, state.seen);
       setProgressDirty(false);
     } catch (e) {
-      // PUT failed: still show the merge for this session; the dirty flag
-      // stays, so it retries on the next save or boot.
+      // Keep the merge on screen; the dirty flag and old snapshot make it retry.
     }
   } else {
-    state.ratings = ratings;
-    state.seen = seen;
+    state.ratings = serverRatings;
+    state.seen = serverSeen;
+    markSynced(serverRatings, serverSeen);
   }
   writeLocalProgress();
   return true;
@@ -1059,7 +1129,7 @@ function createFeedQuestionCard(q, position) {
     ${memoryCardIndicatorMarkup(q.difficulty, detailMemorySliderValueForId(q.id), memLabel)}
     <div class="qcard-stripe ${q.difficulty}" aria-hidden="true"></div>
     <div class="qcard-body">
-      <div class="qcard-title">${escapeHtml(q.title)}</div>
+      <div class="qcard-title">${titleHtml(q.title)}</div>
       <div class="qcard-footer">
         ${position ? `<span class="qcard-note-chip qcard-pos" aria-label="Question ${position}">Q${position}</span>` : ""}
         <div class="qcard-tags">${tagStr || '<span class="qcard-tag-empty"></span>'}</div>
@@ -2282,7 +2352,7 @@ function cmdNoteMatches(freeText, terms) {
     let min = Infinity;
     let max = -1;
     for (const term of terms) {
-      const re = new RegExp(`(^|[^a-z0-9])${term}(?![a-z0-9])`);
+      const re = new RegExp(`(^|[^a-z0-9])${term.replace(/\+/g, '\\+')}(?![a-z0-9])`);
       const m = re.exec(item.lower);
       if (!m) return;
       const at = m.index + m[1].length;
@@ -2429,7 +2499,7 @@ function renderMainPanel() {
   if (qvStar) qvStar.textContent = q.star ? '⭐' : '';
 
   const titleEl = document.getElementById('detail-title');
-  if (titleEl) titleEl.textContent = q.title;
+  if (titleEl) titleEl.innerHTML = titleHtml(q.title);
 
   // Render tags in the header
   const qvTags = document.getElementById('qv-tags');
@@ -3593,7 +3663,7 @@ function buildCmdSearchStructures() {
         q,
       });
       const lower = cleaned.toLowerCase();
-      const re = /[a-z0-9]+/g;
+      const re = /[a-z0-9]+[+#]*/g;
       let m;
       while ((m = re.exec(lower))) {
         let list = cmdPostings.get(m[0]);
@@ -3933,7 +4003,7 @@ function getCmdPaletteMatches(query) {
     });
   });
   direct.sort((a, b) => b.score - a.score || compareQuestionsImportanceDifficulty(a.q, b.q));
-  const terms = (freeText.toLowerCase().match(/[a-z0-9]+/g) || []).slice(0, 6);
+  const terms = (freeText.toLowerCase().match(/[a-z0-9]+[+#]*/g) || []).slice(0, 6);
   const bodyHits = cmdBodyMatches(terms, q => !directIds.has(q.id) && accept(q));
   bodyHits.sort((a, b) => b.score - a.score || compareQuestionsImportanceDifficulty(a.q, b.q));
   // Concept-note sections: no tags or sections of their own, so any #/@
@@ -4030,7 +4100,7 @@ function renderCmdResults() {
     card.setAttribute('role', 'option');
     card.setAttribute('aria-selected', 'false');
     const titleEl = card.querySelector('.qcard-title');
-    if (titleEl) titleEl.innerHTML = entry.titleHtml || escapeHtml(entry.q.title);
+    if (titleEl) titleEl.innerHTML = entry.titleHtml || titleHtml(entry.q.title);
     const footer = card.querySelector('.qcard-footer') || card.querySelector('.qcard-body');
     if (footer) {
       const tail = document.createElement('span');
@@ -4456,12 +4526,14 @@ function restoreStateFromURL() {
   if (note) {
     state.notesSelected = true;
     state.activeNoteId = note.id;
+    state.showRoadmap = false;
     if (VALID_TABS.includes(note.topic)) state.activeTab = note.topic;
     return;
   }
   if (urlParams.has('notes') && urlTab && VALID_TABS.includes(urlTab) && NotesDB.byTopic(urlTab).length) {
     state.notesSelected = true;
     state.activeNoteId = null;
+    state.showRoadmap = false;
     state.activeTab = urlTab;
     return;
   }
@@ -4480,6 +4552,7 @@ function restoreStateFromURL() {
   if (urlQuestion) {
     state.selectedId = urlQuestion;
     state.cardRevealed = state.learningMode;
+    state.showRoadmap = false;
     const questionFromUrl = getQuestionById(urlQuestion);
     if (questionFromUrl && VALID_TABS.includes(questionFromUrl.type)) {
       state.activeTab = questionFromUrl.type;
@@ -5063,6 +5136,12 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+/** Escape a title, then turn `...` spans into <code>...</code> inline code. */
+function titleHtml(t) {
+  const s = escapeHtml(String(t));
+  return s.replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+
 // ── Focus mode ─────────────────────────────────────────────────
 // Hides the sections sidebar and the feed so the detail pane takes the whole
 // workspace. Only the layout changes: ↑/↓ still walk the hidden feed, and the
@@ -5198,6 +5277,26 @@ function syncBottomNav() {
   set('bn-menu', phoneMenuOpen());
   set('bn-panes', document.body.classList.contains('panes-open'));
   set('bn-search', cmdPaletteOpen);
+  syncSheetCloser();
+}
+
+// Android Back closes the open sheet. Browsers without CloseWatcher keep their default.
+let sheetCloser = null;
+function syncSheetCloser() {
+  const open = PHONE.matches &&
+    (cmdPaletteOpen || phoneMenuOpen() || document.body.classList.contains('panes-open'));
+  if (open && !sheetCloser && window.CloseWatcher) {
+    sheetCloser = new CloseWatcher();
+    sheetCloser.onclose = () => {
+      sheetCloser = null;
+      if (cmdPaletteOpen) closeCmdPalette();
+      if (phoneMenuOpen()) setPhoneMenuOpen(false);
+      if (document.body.classList.contains('panes-open')) setPanesOpen(false);
+    };
+  } else if (!open && sheetCloser) {
+    sheetCloser.destroy();
+    sheetCloser = null;
+  }
 }
 
 /** Scroll the selected question card into view at the bottom of the feed. */
@@ -5422,30 +5521,6 @@ async function fetchProgressFromServer() {
     };
   } catch (err) {
     console.warn('Could not fetch progress from server:', err);
-    throw err;
-  }
-}
-
-/**
- * Save progress to the server.
- * @param {Object} progress - { ratings: { [id]: string }, seen: Set<string> }
- * @returns {Promise<void>}
- */
-async function saveProgressToServer({ ratings, seen }) {
-  try {
-    const response = await fetch(`${SERVER_API_BASE}/api/progress`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        ratings: ratings,
-        seen: Array.from(seen)
-      })
-    });
-    if (!response.ok) throw new Error(`Server error: ${response.status}`);
-  } catch (err) {
-    // A warning, not an error: with no API (plain static server) every save
-    // lands here by design and localStorage keeps the progress.
-    console.warn('Could not save progress to server:', err);
     throw err;
   }
 }

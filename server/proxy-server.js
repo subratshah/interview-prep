@@ -71,9 +71,22 @@ function isApiRequest(pathname) { return pathname.startsWith('/api/'); }
 
 function serveStatic(pathname, res) {
   let filePath = pathname === '/' ? '/index.html' : pathname;
-  filePath = path.join(ROOT, decodeURIComponent(filePath));
-  if (!filePath.startsWith(ROOT)) {
-    res.writeHead(403); return res.end('Forbidden');
+  filePath = path.join(ROOT, filePath);
+  if (!filePath.startsWith(ROOT + path.sep)) {
+    res.writeHead(404); return res.end('Not found');
+  }
+  const segments = path.relative(ROOT, filePath).split(path.sep);
+  let denied = false;
+  for (let i = 0; i < segments.length; i++) {
+    const seg = segments[i];
+    const lower = seg.toLowerCase();
+    if (seg.startsWith('.') || seg.endsWith('.') || seg.endsWith(' ') || seg.includes(':') || seg.includes('~') || (i === 0 && lower === 'server')) {
+      denied = true;
+      break;
+    }
+  }
+  if (denied) {
+    res.writeHead(404); return res.end('Not found');
   }
   fs.stat(filePath, (err, stats) => {
     if (err || !stats.isFile()) {
@@ -111,8 +124,14 @@ function forwardToApi(req, res) {
 }
 
 const server = http.createServer((req, res) => {
-  const url = new URL(req.url, `http://${req.headers.host}`);
-  const pathname = decodeURIComponent(url.pathname);
+  let pathname;
+  try {
+    const url = new URL(req.url, `http://${req.headers.host}`);
+    pathname = decodeURIComponent(url.pathname);
+  } catch (_) {
+    res.writeHead(400, { 'Content-Type': 'text/plain' });
+    return res.end('Bad request');
+  }
   if (isApiRequest(pathname)) {
     if (!apiProcess && !apiReady) startApi();
     if (apiReady) {

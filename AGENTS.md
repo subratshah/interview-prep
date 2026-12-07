@@ -280,8 +280,9 @@ personal stories, private links or logistics. Verify with `node --check data/not
   back-link block (one row per note; it scrolls to the first section naming the id), and the
   palette lists note sections under a "Notes" group — a section hit opens the note scrolled to
   that card, a note-title-only hit opens it at the top.
-- **Progress has two stores** — `saveRatings` / `saveSeen` write localStorage and then mirror the
-  whole set to `PUT /api/progress` on `SERVER_API_BASE` fire-and-forget (`.catch(() => {})`), while
+- **Progress has two stores** — `saveRatings` / `saveSeen` write localStorage and then mirror deltas
+  to `PATCH /api/progress` on `SERVER_API_BASE` fire-and-forget (`.catch(() => {})`); `PUT /api/progress`
+  still replaces the whole set, while
   load prefers the API and only reads localStorage when that fails
   (`loadProgressWithServerFallback`, called from `initializeApp`, with a one-time
   `POST /api/import` of whatever localStorage held). Other keys stay localStorage-only:
